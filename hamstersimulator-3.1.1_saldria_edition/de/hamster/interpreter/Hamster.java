@@ -734,6 +734,7 @@ public class Hamster {
 
 	private void checkInit(String befehl)
 			throws HamsterNichtInitialisiertException {
+		de.hamster.debugger.model.ScriptControl.checkpoint();
 		if (!this._intern_init) {
 			Workbench.getWorkbench().getSimulationController().getLogPanel()
 					.logEntry(befehl, "HamsterNichtInitialisiertException()",
@@ -756,6 +757,7 @@ public class Hamster {
 		} catch (InterruptedException exc) {
 			Thread.currentThread().interrupt();
 		}
+		de.hamster.debugger.model.ScriptControl.checkStop();
 	}
 
 	static class ArrayListIntern extends ArrayList {

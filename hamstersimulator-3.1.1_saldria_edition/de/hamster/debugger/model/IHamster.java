@@ -14,7 +14,7 @@ class HamsterThreadExcHandler implements Thread.UncaughtExceptionHandler {
 	}
 
 	public void uncaughtException(Thread t, Throwable e) {
-		if (!(e instanceof java.lang.ThreadDeath)) {
+		if (!(e instanceof ProgramStoppedError)) {
 			ham.schreib("$_dibo_intern$" + e);
 		}
 	}

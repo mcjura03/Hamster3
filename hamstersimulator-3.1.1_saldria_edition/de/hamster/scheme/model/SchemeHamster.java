@@ -115,7 +115,7 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 			initProgram();
 			js.call("start", getTerritorium());
 		} catch (Exception e) {
-			if (!de.hamster.debugger.model.DebuggerModel.isStop) {
+			if (!(de.hamster.debugger.model.DebuggerModel.isStop || de.hamster.debugger.model.ScriptControl.isStopRequested())) {
 				// Fenster mit Fehlermeldung erzeugen
 				// new SchemeExceptionPanel(e.getMessage());
 				JOptionPane.showMessageDialog(null, e.getMessage(),
@@ -143,6 +143,7 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 	 *            Java-Hamster-Standard-Befehl
 	 */
 	public static void checkBefehl(String befehl) {
+		de.hamster.debugger.model.ScriptControl.checkpoint();
 
 		SimulationModel simModel = workbench.getSimulation()
 				.getSimulationModel();
