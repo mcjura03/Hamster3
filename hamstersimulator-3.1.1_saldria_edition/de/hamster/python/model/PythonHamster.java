@@ -68,7 +68,6 @@ public class PythonHamster extends Hamster {
 			command = command + "\n";
 			interpreter.exec(command);
 
-			System.out.println(command);
 		} catch (Throwable exc) {
 			exc.printStackTrace();
 			return false;
@@ -101,7 +100,7 @@ public class PythonHamster extends Hamster {
 			initPython();
 			interpreter.exec(string);
 		} catch (Throwable e) {
-			if (!de.hamster.debugger.model.DebuggerModel.isStop) {
+			if (!(de.hamster.debugger.model.DebuggerModel.isStop || de.hamster.debugger.model.ScriptControl.isStopRequested())) {
 				JOptionPane.showMessageDialog(null, e.toString(),
 						"Python-Exception", JOptionPane.ERROR_MESSAGE, null);
 			}

@@ -340,7 +340,6 @@ public class RubyKonsole extends JFrame implements ActionListener,
 		try {
 			container = new ScriptingContainer(LocalVariableBehavior.PERSISTENT);
 			String command = "include Java\n";
-			command += "require \"hamstersimulator.jar\"\n";
 			command += "include_class \"de.hamster.ruby.model.RubyHamster\"\n";
 			command += "class Hamster < RubyHamster\n";
 			command += "end\n";

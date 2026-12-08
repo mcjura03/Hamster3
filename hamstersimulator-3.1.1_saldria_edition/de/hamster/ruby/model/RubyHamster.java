@@ -17,7 +17,6 @@ public class RubyHamster extends Hamster {
 		try {
 			container = new ScriptingContainer();
 			String command = "include Java\n";
-			command += "require \"hamstersimulator.jar\"\n";
 			command += "include_class \"de.hamster.ruby.model.RubyHamster\"\n";
 			command += "class Hamster < RubyHamster\n";
 			command += "end\n";
@@ -86,9 +85,9 @@ public class RubyHamster extends Hamster {
 			Hamster._re_init();
 			initRuby();
 			container.runScriptlet(string);
-		} catch (ThreadDeath td) {
+		} catch (de.hamster.debugger.model.ProgramStoppedError td) {
 		} catch (EvalFailedException e) {
-			if (!de.hamster.debugger.model.DebuggerModel.isStop) {
+			if (!(de.hamster.debugger.model.DebuggerModel.isStop || de.hamster.debugger.model.ScriptControl.isStopRequested())) {
 				JOptionPane.showMessageDialog(null, e.getMessage(),
 						"Ruby-Exception", JOptionPane.ERROR_MESSAGE, null);
 			}
@@ -96,7 +95,7 @@ public class RubyHamster extends Hamster {
 
 		} catch (Throwable e) {
 			System.out.println(e.getClass().getName());
-			if (!de.hamster.debugger.model.DebuggerModel.isStop) {
+			if (!(de.hamster.debugger.model.DebuggerModel.isStop || de.hamster.debugger.model.ScriptControl.isStopRequested())) {
 				JOptionPane.showMessageDialog(null, e.toString(),
 						"Ruby-Exception", JOptionPane.ERROR_MESSAGE, null);
 			}
