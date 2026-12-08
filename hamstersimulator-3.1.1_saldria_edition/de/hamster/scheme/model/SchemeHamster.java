@@ -16,7 +16,7 @@ import de.hamster.workbench.Utils;
 import de.hamster.workbench.Workbench;
 
 /**
- * Diese Klasse repräsentiert den Scheme-Hamster. Es wird die eine abgewandelte
+ * Diese Klasse reprÃ¤sentiert den Scheme-Hamster. Es wird die eine abgewandelte
  * Hamster-Klasse genutzt, die einzelne Befehle entgegennehmen kann. Dieser
  * Hamster kann mit Scheme-Programmen und einzelnen Scheme-Funktionen gesteuert
  * werden.
@@ -29,7 +29,7 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 	// Instanz des Schemehamster.
 	private static SchemeHamster ham = new SchemeHamster();
 
-	// Arbeitsbereich des Simulators, nötig um andere Komponenten zu erreichen.
+	// Arbeitsbereich des Simulators, nÃ¶tig um andere Komponenten zu erreichen.
 	private static Workbench workbench;
 
 	// Synonyme um Befehle aus den Scheme-Programmen zu codieren
@@ -74,7 +74,7 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 	}
 
 	/**
-	 * Nicht-öffentlicher Konstruktor. Es gibt nur eine Instanz des
+	 * Nicht-Ã¶ffentlicher Konstruktor. Es gibt nur eine Instanz des
 	 * Schemehamsters. *
 	 */
 	private SchemeHamster() {
@@ -181,19 +181,19 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 	}
 
 	/**
-	 * Diese Funktion bildet die Scheme-display_Funktion für den
+	 * Diese Funktion bildet die Scheme-display_Funktion fÃ¼r den
 	 * Hamster-Simulator.
 	 * 
 	 * @param obj
 	 *            Anzuzeigender Text
 	 */
 	public static void display(Object obj) {
-		// den anzuzeigenden Text der Konsole hinzufügen
+		// den anzuzeigenden Text der Konsole hinzufÃ¼gen
 		SchemeKonsole.addDisplayText(obj.toString());
 	}
 
 	public static void displayP(Object obj) {
-		// den anzuzeigenden Text der Konsole hinzufügen
+		// den anzuzeigenden Text der Konsole hinzufÃ¼gen
 		System.out.print(obj.toString());
 	}
 
@@ -202,7 +202,7 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 	}
 
 	/**
-	 * Diese Funktion bildet die Scheme-read-Funktion für den Hamster-Simulator
+	 * Diese Funktion bildet die Scheme-read-Funktion fÃ¼r den Hamster-Simulator
 	 * 
 	 * @return Eingelesenes Objekt
 	 */
@@ -246,7 +246,7 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 
 	/**
 	 * Liest das aktuelle Territorium aus dem Hamster-Simulator aus und erzeugt
-	 * daraus die benötigte Datenstruktur für den Scheme-Hamster.
+	 * daraus die benÃ¶tigte Datenstruktur fÃ¼r den Scheme-Hamster.
 	 * 
 	 * @return das Territorium als passende Liste zum Scheme-Hamster
 	 */
@@ -310,13 +310,13 @@ public class SchemeHamster extends Hamster { // dibo 18.02.2010
 		SchemePair feld = (SchemePair) terrList.getFirst();
 		int reihen = anzahlElemente(feld);
 		if (reihen != terr.getHeight()) {
-			throw new RuntimeException("falsche Territoriumsgröße");
+			throw new RuntimeException("falsche TerritoriumsgrÃ¶ÃŸe");
 		}
 		for (int r = 0; r < reihen; r++) {
 			SchemePair reihe = (SchemePair) feld.nth(r);
 			int spalten = anzahlElemente(reihe);
 			if (spalten != terr.getWidth()) {
-				throw new RuntimeException("falsche Territoriumsgröße");
+				throw new RuntimeException("falsche TerritoriumsgrÃ¶ÃŸe");
 			}
 			for (int s = 0; s < spalten; s++) {
 				SchemePair kachel = (SchemePair) reihe.nth(s);

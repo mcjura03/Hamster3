@@ -185,30 +185,30 @@ public class CompilerController implements ActionListener {
 			this.compilerTools.setButtonsVisible(false);
 			// Prolog
 		} else if (this.activeFile.getType() == HamsterFile.PROLOGPROGRAM) {
-			// Das gleiche wie oben gilt auch für Prolog-Programme..
+			// Das gleiche wie oben gilt auch fÃ¼r Prolog-Programme..
 			this.compilerTools.setButtonsVisible(false);
 			// Python
 		} else if (this.activeFile.getType() == HamsterFile.PYTHONPROGRAM) {
-			// Das gleiche wie oben gilt auch für Python-Programme..
+			// Das gleiche wie oben gilt auch fÃ¼r Python-Programme..
 			this.compilerTools.setButtonsVisible(false);
 			// Ruby
 		} else if (this.activeFile.getType() == HamsterFile.RUBYPROGRAM) {
-			// Das gleiche wie oben gilt auch für Ruby-Programme..
+			// Das gleiche wie oben gilt auch fÃ¼r Ruby-Programme..
 			this.compilerTools.setButtonsVisible(false);
 			// Scratch
 		} else if (this.activeFile.getType() == HamsterFile.SCRATCHPROGRAM) {
-			// Das gleiche wie oben gilt auch für Scratch-Programme..
+			// Das gleiche wie oben gilt auch fÃ¼r Scratch-Programme..
 			this.compilerTools.setButtonsVisible(false);
 			// FSM
 		} else if (this.activeFile.getType() == HamsterFile.FSM) {
-			// Das gleiche wie oben gilt auch für FSM-Programme..
+			// Das gleiche wie oben gilt auch fÃ¼r FSM-Programme..
 			this.compilerTools.setButtonsVisible(false);
 			// Flowchart
 		} else if (this.activeFile.getType() == HamsterFile.FLOWCHART) {
-			// Das gleiche wie oben gilt auch für Flowchart-Programme..
+			// Das gleiche wie oben gilt auch fÃ¼r Flowchart-Programme..
 			this.compilerTools.setButtonsVisible(false);
 		} else if (this.activeFile.getType() == HamsterFile.JAVASCRIPTPROGRAM) {
-			// Das gleiche wie oben gilt auch für JavaScript
+			// Das gleiche wie oben gilt auch fÃ¼r JavaScript
 			this.compilerTools.setButtonsVisible(false);
 		} else {
 			this.compilerTools.setButtonsVisible(true);

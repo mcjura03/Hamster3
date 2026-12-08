@@ -17,8 +17,8 @@ import de.hamster.scratch.gui.RenameMethodException;
 
 /**
  * Der StorageController beinhaltet alle Inhalte verschiedener Methoden. Die
- * Inhalte können anhand des Methodennamen (String) aus einer HashMap
- * herausgefunden werden. Dieser ist auch für das Speichern und Laden der
+ * Inhalte kÃ¶nnen anhand des Methodennamen (String) aus einer HashMap
+ * herausgefunden werden. Dieser ist auch fÃ¼r das Speichern und Laden der
  * Methoden aus XML Dateien verantworlich.
  * 
  * @author HackZ
@@ -50,8 +50,8 @@ public class StorageController {
 
 	/**
 	 * Das statische Attribut constatnNames wird mit verschiedenen Konstanten
-	 * gefüllt. Dies geschieht nur einmalig beim ersten Aufruf, sollte ein
-	 * weiteres ScratchPanel geöffnet werden, so sind die Varieblen bereits
+	 * gefÃ¼llt. Dies geschieht nur einmalig beim ersten Aufruf, sollte ein
+	 * weiteres ScratchPanel geÃ¶ffnet werden, so sind die Varieblen bereits
 	 * enthalten und die Funktion wird abgebrochen.
 	 */
 	private void fillConstantNames() {
@@ -135,9 +135,9 @@ public class StorageController {
 	}
 
 	/**
-	 * Liefert alle Methoden als ArrayList zurück, die geöffnet sind. Ist
+	 * Liefert alle Methoden als ArrayList zurÃ¼ck, die geÃ¶ffnet sind. Ist
 	 * sinnvoll beim Laden des Programms, um festzustellen welche Tabs offen
-	 * sind und diese im Programm zu öffnen.
+	 * sind und diese im Programm zu Ã¶ffnen.
 	 * 
 	 * @return
 	 */
@@ -175,7 +175,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Setzt fest, ob die Methode mit dem übergebenen Namen offen oder
+	 * Setzt fest, ob die Methode mit dem Ã¼bergebenen Namen offen oder
 	 * geschlossen ist.
 	 * 
 	 * @param name
@@ -203,7 +203,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Fügt eine neue void-Methode hinzu. Der name darf noch nicht vorhanden
+	 * FÃ¼gt eine neue void-Methode hinzu. Der name darf noch nicht vorhanden
 	 * sein.
 	 * 
 	 * @param name
@@ -220,7 +220,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Liefert die Methode mit dem übergebenen Namen.
+	 * Liefert die Methode mit dem Ã¼bergebenen Namen.
 	 * 
 	 * @param name
 	 *            Name der Methode
@@ -251,7 +251,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Fügt eine neue boolean-Methode hinzu. Der name darf noch nicht vorhanden
+	 * FÃ¼gt eine neue boolean-Methode hinzu. Der name darf noch nicht vorhanden
 	 * sein.
 	 * 
 	 * @param name
@@ -268,7 +268,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Liefert die Methode mit dem übergebenen Namen
+	 * Liefert die Methode mit dem Ã¼bergebenen Namen
 	 * 
 	 * @param name
 	 *            Name der Methode
@@ -312,7 +312,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Liefer die void- oder boolean-Methode mit dem übergebenen Namen.
+	 * Liefer die void- oder boolean-Methode mit dem Ã¼bergebenen Namen.
 	 * 
 	 * @param name
 	 * @return
@@ -328,7 +328,7 @@ public class StorageController {
 
 	/**
 	 * Liefert das erste ausfuehrbare Renderable aus der main-Methode, mit dem
-	 * das Programm anfängt.
+	 * das Programm anfÃ¤ngt.
 	 * 
 	 * @return
 	 */
@@ -338,16 +338,16 @@ public class StorageController {
 	}
 
 	/**
-	 * Überprüft, ob der übergebene Name noch nicht vergeben ist oder wirft eine
+	 * ÃœberprÃ¼ft, ob der Ã¼bergebene Name noch nicht vergeben ist oder wirft eine
 	 * Exception mit der passenden Fehlerbeschreibung. Es wird dabei der name
-	 * jedoch noch nicht registriert, sodern dient nur der reinen Überprüfung.
+	 * jedoch noch nicht registriert, sodern dient nur der reinen ÃœberprÃ¼fung.
 	 * 
 	 * @param name
 	 *            name eine Methode, die erstellt werden soll
 	 * @throws InvalidIdentifierException
 	 *             wird geworfen, falls
 	 *             <ol>
-	 *             <li>Der Bezeichner hat keine gültige Javakonvention.</li>
+	 *             <li>Der Bezeichner hat keine gÃ¼ltige Javakonvention.</li>
 	 *             <li>Der Bezeichner ist bereits vergeben.</li>
 	 *             <li>Der Bezeichner ist ein reserviertes Javakeyword.</li>
 	 *             </ol>
@@ -375,13 +375,13 @@ public class StorageController {
 		for (String s : StorageController.constantReserved) {
 			if (s.equals(name)) {
 				throw new InvalidIdentifierException(
-						"Keywords sind reserviert und dürfen nicht als Bezeichner verwendet werden!");
+						"Keywords sind reserviert und dÃ¼rfen nicht als Bezeichner verwendet werden!");
 			}
 		}
 	}
 
 	/**
-	 * Überprüft, ob die Methode mit dem übergebenen Namen im Programm verwendet
+	 * ÃœberprÃ¼ft, ob die Methode mit dem Ã¼bergebenen Namen im Programm verwendet
 	 * wird.
 	 * 
 	 * @param name
@@ -406,32 +406,32 @@ public class StorageController {
 	}
 
 	/**
-	 * Löscht die Methode mit dem übergebenen Namen
+	 * LÃ¶scht die Methode mit dem Ã¼bergebenen Namen
 	 * 
 	 * @param name
 	 * @throws DeleteMethodException
 	 *             wird geworfen, falls versucht wird
 	 *             <ol>
-	 *             <li>die Methode <tt>main</tt> zu löschen.</li>
-	 *             <li>eine Methode zu löschen, die in einer Anderen Methode
+	 *             <li>die Methode <tt>main</tt> zu lÃ¶schen.</li>
+	 *             <li>eine Methode zu lÃ¶schen, die in einer Anderen Methode
 	 *             noch verwendet wird.</li>
-	 *             <li>eine feste Methode oder einen Javakey zu löschen.</li>
+	 *             <li>eine feste Methode oder einen Javakey zu lÃ¶schen.</li>
 	 *             </ol>
 	 */
 	public void deleteMethod(String name) throws DeleteMethodException {
 		if (name.equals("main")) {
 			throw new DeleteMethodException(
-					"Die Methode \"main\" ist der Startpunkt des Programms und kann weder gelöscht, noch umbenannt werden!");
+					"Die Methode \"main\" ist der Startpunkt des Programms und kann weder gelÃ¶scht, noch umbenannt werden!");
 		}
 
 		if (this.inUse(name)) {
 			throw new DeleteMethodException(
 					"Die Methode "
 							+ name
-							+ " wird bereits im Programm verwendet. Es können nur nicht verwendete Methoden gelöscht werden!");
+							+ " wird bereits im Programm verwendet. Es kÃ¶nnen nur nicht verwendete Methoden gelÃ¶scht werden!");
 		}
 
-		// Versuche void Methode zu löschen
+		// Versuche void Methode zu lÃ¶schen
 		if (this.voidMethods.containsKey(name)) {
 			Method temp = this.voidMethods.get(name);
 			this.voidMethods.remove(name);
@@ -439,7 +439,7 @@ public class StorageController {
 			return;
 		}
 
-		// Versuche boolean Methode zu löschen
+		// Versuche boolean Methode zu lÃ¶schen
 		if (this.booleanMethods.containsKey(name)) {
 			Method temp = this.booleanMethods.get(name);
 			this.booleanMethods.remove(name);
@@ -449,7 +449,7 @@ public class StorageController {
 
 		// Name ist wahrscheinlich ein Key oder feste Methode (vor, linksUm...)
 		throw new DeleteMethodException(
-				"Methoden aus dem Standardwortschatz des Hamsters, sowie Javakeywörter dürfen nicht gelöscht werden!");
+				"Methoden aus dem Standardwortschatz des Hamsters, sowie JavakeywÃ¶rter dÃ¼rfen nicht gelÃ¶scht werden!");
 	}
 
 	/**
@@ -461,7 +461,7 @@ public class StorageController {
 	 *             Wird geworfen falls versucht wird
 	 *             <ol>
 	 *             <li>die Methode <tt>main</tt> umzubenennen.</li>
-	 *             <li>der neue Methodenname keine gültige Javakonvetion hat.</li>
+	 *             <li>der neue Methodenname keine gÃ¼ltige Javakonvetion hat.</li>
 	 *             <li>der neue Methodenname bereits vergeben ist.</li>
 	 *             <li>eine feste Methode oder einen Javakey umzubenennen.</li>
 	 *             </ol>
@@ -470,7 +470,7 @@ public class StorageController {
 			throws RenameMethodException {
 		if (fromName.equals("main")) {
 			throw new RenameMethodException(
-					"Die Methode \"main\" ist der Startpunkt des Programms und kann weder gelöscht, noch umbenannt werden!");
+					"Die Methode \"main\" ist der Startpunkt des Programms und kann weder gelÃ¶scht, noch umbenannt werden!");
 		}
 
 		try {
@@ -499,12 +499,12 @@ public class StorageController {
 	}
 
 	/**
-	 * Überprüft, ob die übergebene Methode existiert
+	 * ÃœberprÃ¼ft, ob die Ã¼bergebene Methode existiert
 	 * 
 	 * @param name
 	 * @return true, wenn eine selbst erstellte Methode existiert. False, wenn
 	 *         die Methode nicht existiert, oder ein Javakeyword ist oder zum
-	 *         Sprachwortschatz des Hamsters gehört
+	 *         Sprachwortschatz des Hamsters gehÃ¶rt
 	 */
 	public boolean existsMethod(String name) {
 		for (Method m : this.voidMethodsList) {
@@ -528,7 +528,7 @@ public class StorageController {
 	 * Startelement.
 	 * 
 	 * @param writer
-	 *            Der writer, der bereits das Startelement enthält.
+	 *            Der writer, der bereits das Startelement enthÃ¤lt.
 	 * @throws XMLStreamException
 	 */
 	public void toXML(XMLStreamWriter writer) throws XMLStreamException {
@@ -543,7 +543,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Lädt das Programm anhand der übergebenen NodeList. Dies sind alle
+	 * LÃ¤dt das Programm anhand der Ã¼bergebenen NodeList. Dies sind alle
 	 * Kinderelemente des Wurzelelements <tt>SCRATCHPROGRAM</tt>.
 	 * 
 	 * @param methods
@@ -584,7 +584,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Übernimmt den Inhalt des übergebenen Controllers in diesem
+	 * Ãœbernimmt den Inhalt des Ã¼bergebenen Controllers in diesem
 	 * 
 	 * @param program
 	 */
@@ -596,7 +596,7 @@ public class StorageController {
 	}
 
 	/**
-	 * Schreibt den Quellcode dieses Programms in den übergebenen Buffer als
+	 * Schreibt den Quellcode dieses Programms in den Ã¼bergebenen Buffer als
 	 * Programmcode in Hamster-Simulator Convention.
 	 * 
 	 * @param buffer

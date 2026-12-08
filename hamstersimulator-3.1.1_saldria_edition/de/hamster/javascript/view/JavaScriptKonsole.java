@@ -1,7 +1,7 @@
 package de.hamster.javascript.view;
 
 /**
- * Diese Klasse stellt eine JFrame als Konsole für JavaScript-Code dar.
+ * Diese Klasse stellt eine JFrame als Konsole fÃ¼r JavaScript-Code dar.
  */
 public class JavaScriptKonsole extends de.hamster.console.Console {
 
@@ -9,7 +9,7 @@ public class JavaScriptKonsole extends de.hamster.console.Console {
 	private static JavaScriptKonsole konsole = null;
 
 	/*
-	 * nicht-öffentlicher Konstruktor
+	 * nicht-Ã¶ffentlicher Konstruktor
 	 */
 	private JavaScriptKonsole() {
 

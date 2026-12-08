@@ -90,7 +90,7 @@ public class SimulationController implements ActionListener {
 					continue;
 				if (!simulationModel.containsHamster(i, j)) {
 					simulationModel.getTerrain().setWall(i, j, true);
-					// Entferne Körner an dieser Position..
+					// Entferne KÃ¶rner an dieser Position..
 					simulationModel.getTerrain().setCornCount(i, j, 0);
 				}
 			}

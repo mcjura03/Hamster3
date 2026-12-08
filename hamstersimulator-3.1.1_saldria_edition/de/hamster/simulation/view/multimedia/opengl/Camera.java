@@ -5,7 +5,7 @@ package de.hamster.simulation.view.multimedia.opengl;
  * 
  * Das Kameraobjekt verwaltet und berechnet die Lage der virtuellen 
  * Kamera in der Szene. Dazu benutzt sie die Position, sowie Vektoren
- * für die Richtungen hoch, rechts, sowie die blickrichtung. 
+ * fÃ¼r die Richtungen hoch, rechts, sowie die blickrichtung. 
  * 
  */
 
@@ -47,7 +47,7 @@ public class Camera {
 		
 		gl2.glPushMatrix();
 		
-		// position + richtung ergibt den viewpunkt für gluLookat
+		// position + richtung ergibt den viewpunkt fÃ¼r gluLookat
 		Vector3f viewPoint = new Vector3f(this.pos);
 		viewPoint.add(this.view);
 

@@ -31,11 +31,11 @@ import de.hamster.workbench.Workbench;
 
 /**
  * Diese Klasse ist eine Konsolen-Anwendung zur direkten Kommunikation mit dem
- * Prolog-Interpreter aus dem Hamster-Simulator. Für alle aus dem Programm
+ * Prolog-Interpreter aus dem Hamster-Simulator. FÃ¼r alle aus dem Programm
  * gestarteten, interaktiven Aktionen mit dem Prolog-Interpreter wird die
  * PrologKonsole (zur Eingabe) eingeblendet.
  * 
- * @author Andreas Schäfer
+ * @author Andreas SchÃ¤fer
  */
 public class PrologKonsole extends JFrame {
 	private static final long serialVersionUID = -3860368145942218103L;
@@ -53,7 +53,7 @@ public class PrologKonsole extends JFrame {
 	private PrologTextArea textArea;
 
 	/**
-	 * Die zum Textfeld hinzugehörige Scrollpane.
+	 * Die zum Textfeld hinzugehÃ¶rige Scrollpane.
 	 */
 	private JScrollPane textScrollPane;
 
@@ -73,12 +73,12 @@ public class PrologKonsole extends JFrame {
 	private JButton listingButton;
 
 	/**
-	 * Creep-Action Button - Äquivalent zum 'Enter' im 'trace'-Modus
+	 * Creep-Action Button - Ã„quivalent zum 'Enter' im 'trace'-Modus
 	 */
 	private JButton creepButton;
 
 	/**
-	 * Skip-Aktion Button - Springe zum nächsten Ziel (im 'trace'-Modus)
+	 * Skip-Aktion Button - Springe zum nÃ¤chsten Ziel (im 'trace'-Modus)
 	 */
 	private JButton skipButton;
 
@@ -99,26 +99,26 @@ public class PrologKonsole extends JFrame {
 	private JButton abortButton;
 
 	/**
-	 * Speichert die Startposition für die Eingabe (neuer) Befehle innerhlab des
+	 * Speichert die Startposition fÃ¼r die Eingabe (neuer) Befehle innerhlab des
 	 * Textfeldes. Die Texteingabe in der ("History") also den Bereichen vor der
 	 * letzten Startposition sollte unterbunden werden.
 	 */
 	private int lastComTextPos;
 
 	/**
-	 * Die zuletzt zum Textfeld(area) hinzugefügte Zeile.
+	 * Die zuletzt zum Textfeld(area) hinzugefÃ¼gte Zeile.
 	 */
 	private String lastAddedLine;
 
 	/**
-	 * Hilfs-Thread zur Verwaltung der "Zeilen-Präfixe". Zuständig
-	 * ausschließlich nur für optische Aufbereitung der Ausgaben in der
+	 * Hilfs-Thread zur Verwaltung der "Zeilen-PrÃ¤fixe". ZustÃ¤ndig
+	 * ausschlieÃŸlich nur fÃ¼r optische Aufbereitung der Ausgaben in der
 	 * Prolog-Konsole.
 	 */
 	private PrologKonsoleHelper helperThread;
 
 	/**
-	 * Schlater für den Tracing und Debugging Modien.
+	 * Schlater fÃ¼r den Tracing und Debugging Modien.
 	 */
 	private boolean tracing, debugging;
 
@@ -128,13 +128,13 @@ public class PrologKonsole extends JFrame {
 	private int breakLevel;
 
 	/**
-	 * Gibt an, das Ziel für das Tracing angegeben wurde, oder nicht.
+	 * Gibt an, das Ziel fÃ¼r das Tracing angegeben wurde, oder nicht.
 	 */
 	private boolean traceGoalIsSetted;
 
 	/**
 	 * Spechert eine endliche Liste der vom Benutzer eingegebenen
-	 * Konsolenbefehle. Die Größe der Liste wird durch die Konstante
+	 * Konsolenbefehle. Die GrÃ¶ÃŸe der Liste wird durch die Konstante
 	 * HISTORY_SIZE vorgegeben.
 	 */
 	private ArrayList<String> commandHistory;
@@ -145,7 +145,7 @@ public class PrologKonsole extends JFrame {
 	private static final int HISTORY_SIZE = 20;
 
 	/**
-	 * Nummer des gerade (vor)selektiernten Konsolenbefehls (Selektierung über
+	 * Nummer des gerade (vor)selektiernten Konsolenbefehls (Selektierung Ã¼ber
 	 * Nach-Oben / Nach-Unten - Taste). Negativer Wert bedeutet keine Selektion.
 	 */
 	private int commandNr = -1;
@@ -345,7 +345,7 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Fügt eine neue Zeile zur Textarea in der PrologKonsole hinzu.
+	 * FÃ¼gt eine neue Zeile zur Textarea in der PrologKonsole hinzu.
 	 */
 	public synchronized void addLine(final String line) {
 		// Speichere die letzte Konsolenzeile ab.
@@ -357,7 +357,7 @@ public class PrologKonsole extends JFrame {
 		updateGUI(new Runnable() {
 			public void run() {
 				textArea.append(line);
-				// Aktualisiere die Text-Start-Position (wichtig für die neuen
+				// Aktualisiere die Text-Start-Position (wichtig fÃ¼r die neuen
 				// Eingaben)..
 				int endPos = textArea.getDocument().getEndPosition()
 						.getOffset() - 1;
@@ -377,7 +377,7 @@ public class PrologKonsole extends JFrame {
 
 	public synchronized void execute(String command, String toConsole) {
 		/*
-		 * Halte fest, wenn beim Übergang in den Tracing-Modus die eigentliche
+		 * Halte fest, wenn beim Ãœbergang in den Tracing-Modus die eigentliche
 		 * Zielklausel, also das was anaysiert wird, mit angegeben worden ist.
 		 */
 		if (command.contains("trace,")
@@ -388,17 +388,17 @@ public class PrologKonsole extends JFrame {
 		/*
 		 * Nicht jede Anweisung soll in genau gleicher Form auf der Konsole
 		 * erscheinen. 'toConsole' gibt die von 'command' abweichende
-		 * Darstellung des Befehls für die Konsole an. In diesem Fall ist es
+		 * Darstellung des Befehls fÃ¼r die Konsole an. In diesem Fall ist es
 		 * auch kein richtiger Benutzerbefehl.
 		 */
 		if (toConsole != null) {
 			addLine(toConsole);
 		}
 		/*
-		 * Ein vom Benutzer eingetippter Befehl wird gerade ausgeführt.
+		 * Ein vom Benutzer eingetippter Befehl wird gerade ausgefÃ¼hrt.
 		 */
 		else {
-			// Füge den Benutzerbefehl der History hinzu..
+			// FÃ¼ge den Benutzerbefehl der History hinzu..
 			if (!command.contains("end_of_file")) {
 				addToHistory(command.replace(" ", ""));
 				// printHistory();
@@ -555,7 +555,7 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Führt über die SwingUtilities GUI-relevante Anweisungen aus.
+	 * FÃ¼hrt Ã¼ber die SwingUtilities GUI-relevante Anweisungen aus.
 	 * 
 	 * @param doRun
 	 *            Ein Runnuble Objekt welcher die GUI relevanten Anweisungen
@@ -611,8 +611,8 @@ public class PrologKonsole extends JFrame {
 	/**
 	 * Liefert ein String Array mit 'count' letzten Zeilen in der TextArea der
 	 * PrologKonsole. Der erste Eintrag des Arrays wird mit der letzten Zeile
-	 * der TextArea gefüllt. Alle nachfolgenden Einträge entsprechend mit den
-	 * nächst Höheren..
+	 * der TextArea gefÃ¼llt. Alle nachfolgenden EintrÃ¤ge entsprechend mit den
+	 * nÃ¤chst HÃ¶heren..
 	 * 
 	 * @param count
 	 *            Anzahl Zeilen, die geliefert werden sollten.
@@ -647,7 +647,7 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Liefert die letzte Eingabe des Benutzers. Rückgabewert kann nicht null
+	 * Liefert die letzte Eingabe des Benutzers. RÃ¼ckgabewert kann nicht null
 	 * sein, da der Text zwischen 'lastComTextPos' und dem Dokumenten-Ende
 	 * mindestens gleich "" ist.
 	 */
@@ -668,7 +668,7 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Fügt ein History-Eintrag zur Textarea der PrologKonsole hinzu.
+	 * FÃ¼gt ein History-Eintrag zur Textarea der PrologKonsole hinzu.
 	 * 
 	 * @param command
 	 *            anzuzeigender History-Eintrag.
@@ -700,10 +700,10 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Liefert den nächsten History-Eintrag (von 0 bis n) und inkrementiert den
+	 * Liefert den nÃ¤chsten History-Eintrag (von 0 bis n) und inkrementiert den
 	 * Eintrag-Zeiger.
 	 * 
-	 * @return nächster History-Eintrag.
+	 * @return nÃ¤chster History-Eintrag.
 	 */
 	public String getNextCommand() {
 		if (commandHistory.size() > 0) {
@@ -737,10 +737,10 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Fügt ein Eintrag zur History-HamsterCommand-Liste hinzu. Bei gleichen Einträgen
-	 * wird lediglich die Reihenfolge geändert. Beim Überschreiten der maximal
-	 * zulässigen Listen-Größe wird der am seltensten verwendete Eintrag
-	 * entfernt, sodass die Listen-Größe gleich bleibt.
+	 * FÃ¼gt ein Eintrag zur History-HamsterCommand-Liste hinzu. Bei gleichen EintrÃ¤gen
+	 * wird lediglich die Reihenfolge geÃ¤ndert. Beim Ãœberschreiten der maximal
+	 * zulÃ¤ssigen Listen-GrÃ¶ÃŸe wird der am seltensten verwendete Eintrag
+	 * entfernt, sodass die Listen-GrÃ¶ÃŸe gleich bleibt.
 	 * 
 	 * @param command
 	 *            Nutzer-Befehl.
@@ -748,7 +748,7 @@ public class PrologKonsole extends JFrame {
 	public void addToHistory(String command) {
 		command = command.replace("\n", "");
 		if (commandHistory.size() < HISTORY_SIZE) {
-			// Prüfe, ob bereits drin ist..
+			// PrÃ¼fe, ob bereits drin ist..
 			for (int i = 0; i < commandHistory.size(); i++) {
 				if (commandHistory.get(i).equals(command)) {
 					commandHistory.remove(i);
@@ -757,9 +757,9 @@ public class PrologKonsole extends JFrame {
 			}
 			commandHistory.add(0, command);
 		}
-		// Große ist bereits überschritten..
+		// GroÃŸe ist bereits Ã¼berschritten..
 		else {
-			// Prüfe, ob bereits drin ist..
+			// PrÃ¼fe, ob bereits drin ist..
 			boolean founded = false;
 			for (int i = 0; i < commandHistory.size(); i++) {
 				if (commandHistory.get(i).equals(command)) {
@@ -778,7 +778,7 @@ public class PrologKonsole extends JFrame {
 	}
 
 	/**
-	 * Listet die Einträge der HamsterCommand History auf der Konsole auf.
+	 * Listet die EintrÃ¤ge der HamsterCommand History auf der Konsole auf.
 	 */
 	public void printHistory() {
 		System.out.println("HamsterCommand History: ");

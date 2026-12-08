@@ -34,7 +34,7 @@ import de.hamster.fsm.model.state.StateObject;
 import de.hamster.fsm.view.ContextMenuPanel;
 
 /**
- * Klasse, die eine Transition repräsentiert.
+ * Klasse, die eine Transition reprÃ¤sentiert.
  * @author Raffaela Ferrari
  *
  */
@@ -65,7 +65,7 @@ public class TransitionObject extends FsmObject{
 	/**
 	 * Konstruktor
 	 * @param from Zustand, von wo die Transition ausgeht.
-	 * @param to Zustand, zu dem die Transition führt.
+	 * @param to Zustand, zu dem die Transition fÃ¼hrt.
 	 */
 	public TransitionObject(StateObject from, StateObject to) {
 		super();
@@ -82,7 +82,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Setzt den Zustand, zu dem die Transition führt.
+	 * Setzt den Zustand, zu dem die Transition fÃ¼hrt.
 	 * @param from Zustand
 	 */
 	public void setToState(StateObject to) {
@@ -90,7 +90,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt den Zustand zurück, zu dem die Transition führt.
+	 * Gibt den Zustand zurÃ¼ck, zu dem die Transition fÃ¼hrt.
 	 * @return
 	 */
 	public StateObject getToState() {
@@ -98,19 +98,19 @@ public class TransitionObject extends FsmObject{
 	}
 	
 	/**
-	 * Fügt eine neue Beschriftung der Transition hinzu.
-	 * @param description Beschriftung, die hinzugefügt werden soll.
+	 * FÃ¼gt eine neue Beschriftung der Transition hinzu.
+	 * @param description Beschriftung, die hinzugefÃ¼gt werden soll.
 	 */
 	public void addTransitionDescriptionObject(TransitionDescriptionObject description) {
 		this.childs.add(description);
 	}
 
 	/**
-	 * Gibt zurück, ob diese Transition ausgeführt werden kann.
-	 * @param program FsmProgram, das ausgeführt werden soll.
-	 * @return true, wenn sich eine valide Beschriftung für diese Transition findet.
-	 * @throws NoTransistionInputDefinedException wenn für eine Beschriftung kein Input definiert ist.
-	 * @throws NoTransistionOutputDefinedException wenn für eine Beschriftung kein Output definiert ist.
+	 * Gibt zurÃ¼ck, ob diese Transition ausgefÃ¼hrt werden kann.
+	 * @param program FsmProgram, das ausgefÃ¼hrt werden soll.
+	 * @return true, wenn sich eine valide Beschriftung fÃ¼r diese Transition findet.
+	 * @throws NoTransistionInputDefinedException wenn fÃ¼r eine Beschriftung kein Input definiert ist.
+	 * @throws NoTransistionOutputDefinedException wenn fÃ¼r eine Beschriftung kein Output definiert ist.
 	 */
 	public Boolean canBePerformed(FsmProgram program) {
 		matched = new ArrayList<TransitionDescriptionObject>();
@@ -135,7 +135,7 @@ public class TransitionObject extends FsmObject{
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteTransition = new JMenuItem("Transition l�schen");
+		JMenuItem deleteTransition = new JMenuItem("Transition löschen");
 		deleteTransition.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteTransition);
 
@@ -162,7 +162,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Setzt den Endpunkt der Transition, je nach dem wo der to-Zustand aufhört, falls eine existiert.
+	 * Setzt den Endpunkt der Transition, je nach dem wo der to-Zustand aufhÃ¶rt, falls eine existiert.
 	 * @param x X-Koordinate des Endpunktes.
 	 * @param y Y-Koordinate des Endpunktes.
 	 */
@@ -190,7 +190,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Setzt den Startpunkt der Transition, je nach dem wo der from-Zustand aufhört und ob er final ist.
+	 * Setzt den Startpunkt der Transition, je nach dem wo der from-Zustand aufhÃ¶rt und ob er final ist.
 	 * @param x X-Koordinate des Startpunktes.
 	 * @param y Y-Koordinate des Startpunktes.
 	 */
@@ -206,7 +206,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt den Biegpunkt zurück.
+	 * Gibt den Biegpunkt zurÃ¼ck.
 	 * @return
 	 */
 	public Point getBendPoint() {
@@ -215,7 +215,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt den Endpunkt zurück.
+	 * Gibt den Endpunkt zurÃ¼ck.
 	 * @return
 	 */
 	public Point getEndPoint() {
@@ -232,7 +232,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt die Kurve zurück, falls vorhanden, sonst null.
+	 * Gibt die Kurve zurÃ¼ck, falls vorhanden, sonst null.
 	 * @return
 	 */
 	public QuadCurve2D getCurve() {
@@ -240,7 +240,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt die kubische Kurve zurück, falls vorhanden, sonst null.
+	 * Gibt die kubische Kurve zurÃ¼ck, falls vorhanden, sonst null.
 	 * @return
 	 */
 	public CubicCurve2D getCubicCurve() {
@@ -248,7 +248,7 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * gibt den Punkt auf der Kurve zurück, der dem Bend-Punkt am nächsten ist.
+	 * gibt den Punkt auf der Kurve zurÃ¼ck, der dem Bend-Punkt am nÃ¤chsten ist.
 	 * @return
 	 */
 	public Point getClosestPointFromBendPoint() {
@@ -277,8 +277,8 @@ public class TransitionObject extends FsmObject{
 
 	/**
 	 * Gibt an, ob die Pfeilspitze getroffen wurde.
-	 * @param x X-Koordinate des zu überprüfenden Punktes.
-	 * @param y Y-Koordinate des zu überprüfenden Punktes.
+	 * @param x X-Koordinate des zu Ã¼berprÃ¼fenden Punktes.
+	 * @param y Y-Koordinate des zu Ã¼berprÃ¼fenden Punktes.
 	 * @return
 	 */
 	public boolean isArrowHeadClicked(int x, int y) {
@@ -289,7 +289,7 @@ public class TransitionObject extends FsmObject{
 	 * Markiert den BendPunkt, damit dieser beliebig gezogen werden kann.
 	 * Gibt es alternativ keinen BendPunkt, so wird der Mittelpunkt der Linie genommen.
 	 * @param mark Gibt an, ob die Transition markiert werden soll.
-	 * @return gibt true zurück, wenn diese markiert wurde.
+	 * @return gibt true zurÃ¼ck, wenn diese markiert wurde.
 	 */
 	public boolean markTransition(boolean mark) {
 		this.isMarked = mark;
@@ -301,8 +301,8 @@ public class TransitionObject extends FsmObject{
 
 	/**
 	 * Gibt an, ob der BendPunkt getroffen wurde.
-	 * @param x X-Koordinate, die überprüft werden soll.
-	 * @param y Y-Koordinate, die überprüft werden soll.
+	 * @param x X-Koordinate, die Ã¼berprÃ¼ft werden soll.
+	 * @param y Y-Koordinate, die Ã¼berprÃ¼ft werden soll.
 	 * @return true, wenn der BendPunkt getroffen wurde.
 	 */
 	public boolean isClickedOnBendPoint(int x, int y) {
@@ -361,7 +361,7 @@ public class TransitionObject extends FsmObject{
 			 p = curve.getPathIterator(null, 1.0);
 		}
 
-		//Berechnung die Punkte für den Pfeilvektor gegen Ende der Kurve
+		//Berechnung die Punkte fÃ¼r den Pfeilvektor gegen Ende der Kurve
         double nextToLastXCoordinate = 0;
         double nextToLastYCoordinate = 0;
         double lastXCoordinate = fromState.getXCoordinate();
@@ -381,8 +381,8 @@ public class TransitionObject extends FsmObject{
                 double vectorStartX = - nextToLastXCoordinate + lastXCoordinate;
                 double vectorStartY = - nextToLastYCoordinate + lastYCoordinate;
                 
-                //Einheitsvektor aus u bestimmen, dafür benötigt man zunächst die Länge des Vektors
-                // dann teilt man den X und Y durch diese Länge
+                //Einheitsvektor aus u bestimmen, dafÃ¼r benÃ¶tigt man zunÃ¤chst die LÃ¤nge des Vektors
+                // dann teilt man den X und Y durch diese LÃ¤nge
                 double length = Math.sqrt(vectorStartX*vectorStartX + vectorStartY*vectorStartY);
                 vectorStartX /= length;
                 vectorStartY /= length;
@@ -392,12 +392,12 @@ public class TransitionObject extends FsmObject{
         }
         
         //Vektor bestimmen in Richtung (nextToLastXCoordinate,nextToLastYCoordinate)
-        //weil das letzte Stück der Linie mit der Spitze überzeichnet werden soll
+        //weil das letzte StÃ¼ck der Linie mit der Spitze Ã¼berzeichnet werden soll
         double vectorX = nextToLastXCoordinate - lastXCoordinate;
         double vectorY = nextToLastYCoordinate - lastYCoordinate;
         
-        //Einheitsvektor aus u bestimmen, dafür benötigt man zunächst die Länge des Vektors
-        // dann teilt man den X und Y durch diese Länge
+        //Einheitsvektor aus u bestimmen, dafÃ¼r benÃ¶tigt man zunÃ¤chst die LÃ¤nge des Vektors
+        // dann teilt man den X und Y durch diese LÃ¤nge
         double length = Math.sqrt(vectorX*vectorX + vectorY*vectorY);
         vectorX /= length;
         vectorY /= length;
@@ -410,7 +410,7 @@ public class TransitionObject extends FsmObject{
 	        //Endpunkt definieren
 	        setEndPoint(vectorX, vectorY);
 	
-	        //Linie überarbeiten
+	        //Linie Ã¼berarbeiten
 	        if(this.parent.equals(toState)) {
 	        	cubicCurve = new CubicCurve2D.Double(this.xStart, this.yStart, this.xStart-80, 
 	        			this.yStart+70, this.xStart+100, this.yStart+70, this.endX, this.endY);
@@ -463,10 +463,10 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Berechnet den Punkt auf der Kurve, der dem Bend-Punkt am nächsten ist
+	 * Berechnet den Punkt auf der Kurve, der dem Bend-Punkt am nÃ¤chsten ist
 	 */
 	private void setClosestPointOnCurveToBendPoint() {
-		//Berechnung die Punkte für den Pfeilvektor gegen Ende der Kurve
+		//Berechnung die Punkte fÃ¼r den Pfeilvektor gegen Ende der Kurve
         double closestYPoint = this.xStart;
         double closestXPoint = this.yStart;
         double lastXCoordinate = 0;
@@ -524,12 +524,12 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Methode für die Transformation des Endlichen Automaten in ein imperatives Java-Program.
+	 * Methode fÃ¼r die Transformation des Endlichen Automaten in ein imperatives Java-Program.
 	 * @param buffer Buffer, indem der SourceCode geschrieben wird.
-	 * @param indentation Einrückfaktor
-	 * @param numbering Gibt den Zustandsübergang an.
+	 * @param indentation EinrÃ¼ckfaktor
+	 * @param numbering Gibt den ZustandsÃ¼bergang an.
 	 * @param begin Gibt an, ob es das erste Mal ist, wenn diese Methode ausgerufen wird.
-	 * @param states Gibt alle Zustände an.
+	 * @param states Gibt alle ZustÃ¤nde an.
 	 */
 	public int writeSourceCode(StringBuffer buffer, int indentation, int numbering, boolean begin,
 			CopyOnWriteArrayList<StateObject> states) {
@@ -602,8 +602,8 @@ public class TransitionObject extends FsmObject{
 	}
 
 	/**
-	 * Methode, um aus der Xml-Repräsentation des endlichen Automaten Objecte zu generieren.
-	 * @param descriptionsElement Mit diesem Element können die entsprechenden Xml-Elemente ausgelesen werden,
+	 * Methode, um aus der Xml-ReprÃ¤sentation des endlichen Automaten Objecte zu generieren.
+	 * @param descriptionsElement Mit diesem Element kÃ¶nnen die entsprechenden Xml-Elemente ausgelesen werden,
 	 * um das TransitionObject zu erstellen.
 	 */
 	public void loadProgramm(Element descriptionsElement) {

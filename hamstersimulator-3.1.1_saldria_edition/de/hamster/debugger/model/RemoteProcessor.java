@@ -43,7 +43,7 @@ public class RemoteProcessor implements InstructionProcessor, Runnable {
 	private InstructionProcessor processor;
 
 	/**
-	 * Über dieses Attribut wird dem RemoteProcessor signalisiert, dass die
+	 * Ãœber dieses Attribut wird dem RemoteProcessor signalisiert, dass die
 	 * Ausfuehrunge des Programms beendet wird.
 	 */
 	boolean terminate;

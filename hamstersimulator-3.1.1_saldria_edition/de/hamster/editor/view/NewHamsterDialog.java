@@ -106,7 +106,7 @@ public class NewHamsterDialog extends JDialog {
 		}
 		// Prolog
 		if (Utils.PROLOG) {
-			// Pr�fe nochmals nach, ob der Prolog-Interpreter
+			// Prüfe nochmals nach, ob der Prolog-Interpreter
 			// auch wirklich auffindbar ist..
 			try {
 				Runtime runtime = Runtime.getRuntime();

@@ -28,7 +28,7 @@ public class LightPositional extends LightAbstract {
 		gl2.glLightfv( GL2.GL_LIGHT0 + this.glLightId, GL2.GL_AMBIENT,  this.ambient.getData(), 0  );
 		gl2.glLightfv( GL2.GL_LIGHT0 + this.glLightId, GL2.GL_DIFFUSE,  this.diffuse.getData(), 0  );
 
-		this.pos[3] = 1f;// immer für positional...
+		this.pos[3] = 1f;// immer fÃ¼r positional...
 
 		gl2.glLightfv( GL2.GL_LIGHT0 + this.glLightId, GL2.GL_POSITION, this.pos, 0 );
 

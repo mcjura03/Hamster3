@@ -62,7 +62,7 @@ public class OrBooleanObject extends BooleanObject {
 				+ this.textWidth;
 		int h = OrBooleanObject.MIN_HEIGHT;
 
-		// Update breiten und Höhen der DockingBoxen
+		// Update breiten und HÃ¶hen der DockingBoxen
 		for (int i = 0; i < this.maxChilds; i++) {
 			if (this.childs.get(i) != null) {
 				BoundingBox temp = this.childs.get(i).getGlobalBounding();
@@ -118,7 +118,7 @@ public class OrBooleanObject extends BooleanObject {
 			leftBool = (Boolean) this.childs.get(0).perform(program);
 		}
 		
-		if (leftBool) { // u.U. frühzeitiger Ausstieg
+		if (leftBool) { // u.U. frÃ¼hzeitiger Ausstieg
 			return true;
 		}
 

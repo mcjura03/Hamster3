@@ -11,7 +11,7 @@ import de.hamster.scratch.Renderable.RType;
  * beinhaltet. Desweiteren hat die DockingBox einen
  * RType, der von der selben Enumeration wie die
  * Renderable RType ist, so dass nur gleiche Typen
- * angedockt werden können.
+ * angedockt werden kÃ¶nnen.
  * @author HackZ
  *
  */
@@ -21,7 +21,7 @@ public class DockingBox extends BoundingBox {
 	private RType rType;
 	
 	/**
-	 * Erstellt eine neue Docking Box mit den übergebenen
+	 * Erstellt eine neue Docking Box mit den Ã¼bergebenen
 	 * Parametern.
 	 * @param x
 	 * x-Koordinate der BoundingBox.
@@ -30,13 +30,13 @@ public class DockingBox extends BoundingBox {
 	 * @param width
 	 * Breite der BoundingBox.
 	 * @param height
-	 * Höhe der BoundingBox.
+	 * HÃ¶he der BoundingBox.
 	 * @param dockX
 	 * x-Koordinate des Andockpunktes.
 	 * @param dockY
 	 * y-Koordinate des Andockpunktes.
 	 * @param rType
-	 * Typ der Elemente, die engedockt werden können.
+	 * Typ der Elemente, die engedockt werden kÃ¶nnen.
 	 */
 	public DockingBox(int x, int y, int width, int height, int dockX, int dockY, RType rType) {
 		super(x, y, width, height);
@@ -46,8 +46,8 @@ public class DockingBox extends BoundingBox {
 	}
 
 	/**
-	 * Ändert die x-Koordinate des Andockpunktes auf
-	 * den übergebenen Wert.
+	 * Ã„ndert die x-Koordinate des Andockpunktes auf
+	 * den Ã¼bergebenen Wert.
 	 * @param dockX
 	 */
 	public void setDockX(int dockX) {
@@ -63,8 +63,8 @@ public class DockingBox extends BoundingBox {
 	}
 
 	/**
-	 * Ändert die y-Koordinate des Andockpunktes auf
-	 * den übergebenen Wert.
+	 * Ã„ndert die y-Koordinate des Andockpunktes auf
+	 * den Ã¼bergebenen Wert.
 	 * @param dockY
 	 */
 	public void setDockY(int dockY) {
@@ -81,7 +81,7 @@ public class DockingBox extends BoundingBox {
 	
 	/**
 	 * Liefert den Typ der Elemente, die angedockt
-	 * werden können.
+	 * werden kÃ¶nnen.
 	 * @return
 	 */
 	public RType getType() {

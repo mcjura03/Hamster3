@@ -15,8 +15,8 @@ import de.hamster.scratch.elements.voids.FunctionResultException;
 
 /**
  * Die Klasse Method speichert alle Inhalte einer Methode. Die komplette
- * Definition einer Methode und die zu- sätzlichen Inhalte, die im
- * Bearbeitungsfenster angezeigt werden, jedoch nicht für die Ausführung
+ * Definition einer Methode und die zu- sÃ¤tzlichen Inhalte, die im
+ * Bearbeitungsfenster angezeigt werden, jedoch nicht fÃ¼r die AusfÃ¼hrung
  * notwendig sind.
  * 
  * @author HackZ
@@ -33,7 +33,7 @@ public class Method {
 	private boolean selected = false;
 
 	/**
-	 * Erstelle eine neue Methode mit dem übergebenen Namen und Typ
+	 * Erstelle eine neue Methode mit dem Ã¼bergebenen Namen und Typ
 	 * 
 	 * @param name
 	 *            Name der Methode
@@ -125,7 +125,7 @@ public class Method {
 	}
 
 	/**
-	 * Liefert, ob der Tab dieser Methode geöffnet ist
+	 * Liefert, ob der Tab dieser Methode geÃ¶ffnet ist
 	 * 
 	 * @return
 	 */
@@ -134,7 +134,7 @@ public class Method {
 	}
 
 	/**
-	 * Setzt fest, ob der Tab dieser Methode geöffnet ist
+	 * Setzt fest, ob der Tab dieser Methode geÃ¶ffnet ist
 	 * 
 	 * @param opened
 	 */
@@ -151,9 +151,9 @@ public class Method {
 	}
 
 	/**
-	 * Fragt ab, ob das Element mit dem übergebenen Namen in dieser Methode in
+	 * Fragt ab, ob das Element mit dem Ã¼bergebenen Namen in dieser Methode in
 	 * irgendeiner Art verwendet wird. Dies ist notwendig, um das Element zu
-	 * löschen, denn es darf nirgendwo verwendet worden sein.
+	 * lÃ¶schen, denn es darf nirgendwo verwendet worden sein.
 	 * 
 	 * @param name
 	 *            Name des Elements, nach dem gesucht werden soll
@@ -225,8 +225,8 @@ public class Method {
 	}
 
 	/**
-	 * Lädt die Methode anhand der übergebenen NodeList im DOM-Baum. Dafür
-	 * müssen alle Kinderknoten des Elements <tt>METHOD</tt> übergeben werden
+	 * LÃ¤dt die Methode anhand der Ã¼bergebenen NodeList im DOM-Baum. DafÃ¼r
+	 * mÃ¼ssen alle Kinderknoten des Elements <tt>METHOD</tt> Ã¼bergeben werden
 	 * 
 	 * @param childNodes
 	 */
@@ -255,8 +255,8 @@ public class Method {
 	}
 
 	/**
-	 * Findet in den übergebenen Kinbderelementen eines DOM-Baums, das Element
-	 * <tt>ROOTELEMENT</tt> und gibt dessen Kinderelemente zurück.
+	 * Findet in den Ã¼bergebenen Kinbderelementen eines DOM-Baums, das Element
+	 * <tt>ROOTELEMENT</tt> und gibt dessen Kinderelemente zurÃ¼ck.
 	 * 
 	 * @param childNodes
 	 *            Kinderelemente von <tt>METHOD</tt>
@@ -271,7 +271,7 @@ public class Method {
 	}
 
 	/**
-	 * Lädt alle Elemente des Renderstacks
+	 * LÃ¤dt alle Elemente des Renderstacks
 	 * 
 	 * @param child
 	 *            ein <tt>RENDERSTACK</tt> aus <tt>METHOD</tt>
@@ -292,7 +292,7 @@ public class Method {
 	}
 
 	/**
-	 * Schreibt den Inhalt dieser Methode in den übergebenen Buffer
+	 * Schreibt den Inhalt dieser Methode in den Ã¼bergebenen Buffer
 	 * als Programmcode in Hamster-Simulator Convention.
 	 * @param buffer
 	 */

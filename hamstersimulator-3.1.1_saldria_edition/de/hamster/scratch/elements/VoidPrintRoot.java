@@ -172,7 +172,7 @@ public class VoidPrintRoot extends Renderable {
 
 	@Override
 	public Object performImplementation(ScratchProgram program) throws FunctionResultException {
-		// Kann nicht ausgeführt werden
+		// Kann nicht ausgefÃ¼hrt werden
 		return null;
 	}
 

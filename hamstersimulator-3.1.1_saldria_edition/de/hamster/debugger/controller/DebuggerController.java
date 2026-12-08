@@ -111,10 +111,10 @@ public class DebuggerController implements ActionListener, ChangeListener {
 				model.stepInto(activeFile);
 			} else if (model.getState() == DebuggerModel.NOT_RUNNING) {
 				// Martin + Python + Ruby + JavaScript
-				// Falls ein Scheme- oder Python Programm ausgeführt wird muss
+				// Falls ein Scheme- oder Python Programm ausgefÃ¼hrt wird muss
 				// der
 				// start-Funktion
-				// die workbench mit übergeben werden.
+				// die workbench mit Ã¼bergeben werden.
 				if ((activeFile.getType() == HamsterFile.SCHEMEPROGRAM
 						|| activeFile.getType() == HamsterFile.PYTHONPROGRAM || activeFile
 						.getType() == HamsterFile.RUBYPROGRAM || activeFile
@@ -128,7 +128,7 @@ public class DebuggerController implements ActionListener, ChangeListener {
 				model.stepInto(activeFile);
 			}
 		} else if (e.getActionCommand() == ACTION_STEPOVER) {
-			// gar nicht möglich / implementiert
+			// gar nicht mÃ¶glich / implementiert
 			if (activeFile != null
 					&& (activeFile.getType() == HamsterFile.SCRATCHPROGRAM ||
 							activeFile.getType() == HamsterFile.FSM ||
@@ -148,8 +148,8 @@ public class DebuggerController implements ActionListener, ChangeListener {
 					.getType() == HamsterFile.JAVASCRIPTPROGRAM)
 					&& workbench.ensureSaved(activeFile)) {
 				// Martin Python + JavaScript
-				// Falls ein Scheme- oder Python Programm ausgeführt wird muss
-				// der start-Funktion die workbench mit übergeben werden.
+				// Falls ein Scheme- oder Python Programm ausgefÃ¼hrt wird muss
+				// der start-Funktion die workbench mit Ã¼bergeben werden.
 				model.setEnabled(false); // dibo 290710
 				model.start(activeFile, workbench);
 				// Scratch

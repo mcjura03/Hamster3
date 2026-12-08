@@ -26,7 +26,7 @@ import de.hamster.fsm.model.transition.input.EpsilonBooleanObject;
 import de.hamster.fsm.model.transition.output.EpsilonFunctionObject;
 
 /**
- * Dialog zur Auswahl des Inputs und des Outputs einer Beschriftung eines Zustandüberganges
+ * Dialog zur Auswahl des Inputs und des Outputs einer Beschriftung eines ZustandÃ¼berganges
  * @author Raffaela Ferrari
  *
  */
@@ -42,7 +42,7 @@ public class TransitionDescriptionDialog extends JDialog {
 	/**
 	 * privater Konstruktor
 	 * @param parent Panel, das nach dem Dialog neu gezeichnet werden muss.
-	 * @param description Das Object, zu dem der Input und Output hinzugefügt werden soll.
+	 * @param description Das Object, zu dem der Input und Output hinzugefÃ¼gt werden soll.
 	 */
 	private TransitionDescriptionDialog(FsmAutomataPanel parent,TransitionDescriptionObject description) {
 		this.parent = parent;
@@ -59,7 +59,7 @@ public class TransitionDescriptionDialog extends JDialog {
 		GridBagConstraints c = new GridBagConstraints();
 		
 
-		JLabel header = new JLabel("Beschriftung f�r die Transition von '" + 
+		JLabel header = new JLabel("Beschriftung für die Transition von '" + 
 				((TransitionObject)description.getParentRenderable()).getParentRenderable().getName() + "' nach '" 
 				+ ((TransitionObject)description.getParentRenderable()).getToState().getName() + "'");
 		c.gridwidth = GridBagConstraints.REMAINDER;
@@ -101,8 +101,8 @@ public class TransitionDescriptionDialog extends JDialog {
 
 	/**
 	 * InputPanel
-	 * @return Panel, dass das große Panel um die auswählbaren und tatsächlich ausgewählten Objekte
-	 * für den Input umschließt sowie die dazugehörigen Überschriften.
+	 * @return Panel, dass das groÃŸe Panel um die auswÃ¤hlbaren und tatsÃ¤chlich ausgewÃ¤hlten Objekte
+	 * fÃ¼r den Input umschlieÃŸt sowie die dazugehÃ¶rigen Ãœberschriften.
 	 */
 	private JPanel getInputPanel() {
 		JPanel input = new JPanel(new BorderLayout());
@@ -111,7 +111,7 @@ public class TransitionDescriptionDialog extends JDialog {
 
 		JLabel selectableObjects = new JLabel("Testbefehle und Operatoren", JLabel.CENTER);
 		dummy.add(selectableObjects, BorderLayout.WEST);
-	    JLabel selection = new JLabel("ausgew�hlte Bedingung", JLabel.CENTER);
+	    JLabel selection = new JLabel("ausgewählte Bedingung", JLabel.CENTER);
 	    dummy.add(selection, BorderLayout.EAST);
 	    
 	    dadInputPanel = new DragAndDropJPanel(FsmUtils.getAllInputObjects(), 
@@ -124,8 +124,8 @@ public class TransitionDescriptionDialog extends JDialog {
 
 	/**
 	 * OutputPanel
-	 * @return Panel, dass das große Panel um die auswählbaren und tatsächlich ausgewählten Objekte
-	 * für den Output umschließt sowie die dazugehörigen Überschriften.
+	 * @return Panel, dass das groÃŸe Panel um die auswÃ¤hlbaren und tatsÃ¤chlich ausgewÃ¤hlten Objekte
+	 * fÃ¼r den Output umschlieÃŸt sowie die dazugehÃ¶rigen Ãœberschriften.
 	 */
 	private JPanel getOutputPanel() {
 		JPanel output = new JPanel(new BorderLayout());
@@ -134,7 +134,7 @@ public class TransitionDescriptionDialog extends JDialog {
 		JLabel selectableObjects = new JLabel("Befehle", JLabel.CENTER);
 		dummy.add(selectableObjects, BorderLayout.WEST);
 	    
-	    JLabel selection = new JLabel("ausgew�hlte Befehlssequenz", JLabel.CENTER);
+	    JLabel selection = new JLabel("ausgewählte Befehlssequenz", JLabel.CENTER);
 	    dummy.add(selection, BorderLayout.EAST);
 	    
 	    LinkedList<FsmObject> selectedInput = new LinkedList<FsmObject>();
@@ -149,9 +149,9 @@ public class TransitionDescriptionDialog extends JDialog {
 	}
 
 	/**
-	 * Statische Methode, der einen neuen TransitionDescriptionDialog zurückgibt
+	 * Statische Methode, der einen neuen TransitionDescriptionDialog zurÃ¼ckgibt
 	 * @param parent Panel, das nach dem Dialog neu gezeichnet werden muss.
-	 * @param description Das Object, zu dem der Input und Output hinzugefügt werden soll.
+	 * @param description Das Object, zu dem der Input und Output hinzugefÃ¼gt werden soll.
 	 * @return neuer TransitionDescriptionDialog
 	 */
 	public static TransitionDescriptionDialog createTransitionDescriptionDialog(FsmAutomataPanel parent,
@@ -160,7 +160,7 @@ public class TransitionDescriptionDialog extends JDialog {
 	}
 
 	/**
-	 * Methode, die ausgeführt wird, wenn der Dialog durch Fensterschließen oder Abbrechen beendet wird
+	 * Methode, die ausgefÃ¼hrt wird, wenn der Dialog durch FensterschlieÃŸen oder Abbrechen beendet wird
 	 */
 	private void cancelDialog() {
 		setVisible(false);
@@ -176,7 +176,7 @@ public class TransitionDescriptionDialog extends JDialog {
 
 	/**
 	 * Handler, der auf das Klicken des Abbrechen-Buttons reagiert und den Dialog mit 
-	 * Standardantworten abbricht (EpsilonObjekte), wenn keine Objekte bisher ausgewählt wurden
+	 * Standardantworten abbricht (EpsilonObjekte), wenn keine Objekte bisher ausgewÃ¤hlt wurden
 	 * @author Raffaela Ferrari
 	 *
 	 */
@@ -192,7 +192,7 @@ public class TransitionDescriptionDialog extends JDialog {
 
 	/**
 	 * Handler, der auf das Klicken des Fertug-Buttons reagiert und der TransitionDescription
-	 * die selektierten Objekte für den Input und Output hinzufügt.
+	 * die selektierten Objekte fÃ¼r den Input und Output hinzufÃ¼gt.
 	 * @author Raffaela Ferrari
 	 *
 	 */
@@ -229,7 +229,7 @@ public class TransitionDescriptionDialog extends JDialog {
 	}
 
 	/**
-	 * Gibt die GlassPane für diesen Dialog zurück
+	 * Gibt die GlassPane fÃ¼r diesen Dialog zurÃ¼ck
 	 */
 	public DragAndDropGlassPane getDialogGlassPane() {
 		return this.dialogGlassPane;

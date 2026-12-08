@@ -3,9 +3,9 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /**
  * @author chris
  *  
- * Faces (hier: Dreiecke) f¸r das neue Objektformat. Enthalten die Indizes auf die
- * im Keyframe definierten Vertices und Texturkoordinaten. Zus‰tzlich hat jedes Face
- * auch einen Facenormal, der die Ausrichtung der Fl‰che angibt.
+ * Faces (hier: Dreiecke) f√ºr das neue Objektformat. Enthalten die Indizes auf die
+ * im Keyframe definierten Vertices und Texturkoordinaten. Zus√§tzlich hat jedes Face
+ * auch einen Facenormal, der die Ausrichtung der Fl√§che angibt.
  * 
  */
 

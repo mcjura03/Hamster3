@@ -300,24 +300,24 @@ public class DebuggerModel implements Runnable {
 
 						/*
 						 * Merke sich den alten Zustand des Territoriums vor,
-						 * damit die M�glichkeit des Zur�cksetzens genutzt
+						 * damit die Möglichkeit des Zurücksetzens genutzt
 						 * werden kann.
 						 */
 						Workbench.getWorkbench().getSimulation().getSimulationModel().start();
 						/*
-						 * �berpr�fe, ob der Prolog-Prozess noch
-						 * ordnungsgem�� l�uft und starte ihn gegebenfalls
+						 * Überprüfe, ob der Prolog-Prozess noch
+						 * ordnungsgemäß läuft und starte ihn gegebenfalls
 						 * neu..
 						 */
 						PrologController.get().ensurePrologEngineIsRunning();
 						/*
 						 * Initialisiere den PrologHamster neu. Dabei wird die
-						 * Prolog-Datenbank aufger�umt und das aktuelle
+						 * Prolog-Datenbank aufgeräumt und das aktuelle
 						 * Territorium neu importiert.
 						 */
 						PrologHamster.get().initPrologHamster();
 						/*
-						 * L�dt das Benutzerprogramm und startet die
+						 * Lädt das Benutzerprogramm und startet die
 						 * 'main.'-Prozedur.
 						 */
 						PrologHamster.get().start(DebuggerModel.this.currentFile);

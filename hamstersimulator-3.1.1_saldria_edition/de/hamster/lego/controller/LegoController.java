@@ -68,7 +68,7 @@ public class LegoController implements ActionListener {
 	}
         
         /**
-	 * Setzt den neuen Wert von activeFile und übergibt diesen auch 
+	 * Setzt den neuen Wert von activeFile und Ã¼bergibt diesen auch 
          * gleich der Viewkomponente.
 	 * 
 	 * @param activeFile

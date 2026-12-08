@@ -13,8 +13,8 @@ import de.hamster.scratch.elements.BooleanObject;
 import de.hamster.scratch.elements.voids.FunctionResultException;
 
 /**
- * Das BooleanMethodObject ist das Hauptelement für alle boolschen
- * Ausdrücke.
+ * Das BooleanMethodObject ist das Hauptelement fÃ¼r alle boolschen
+ * AusdrÃ¼cke.
  * @author HackZ
  *
  */

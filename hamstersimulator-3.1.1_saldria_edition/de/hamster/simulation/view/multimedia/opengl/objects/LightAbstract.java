@@ -3,7 +3,7 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /**
  * @author chris 
  * 
- * Basisklasse für Lichter.
+ * Basisklasse fÃ¼r Lichter.
  */
 
 import de.hamster.simulation.view.multimedia.opengl.material.Color;

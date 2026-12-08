@@ -301,7 +301,7 @@ public class EditorController implements TreeSelectionListener, ActionListener,
 		if (type == (char) -1) {
 			return;
 		} else if (type == HamsterFile.SCHEMEKONSOLE) {
-			// SchemeKonsole �ffnen
+			// SchemeKonsole Öffnen
 			SchemeHamster.setWorkbench(this.workbench);
 			SchemeKonsole.getSchemeKonsole().setVisible(true);
 		} else if (type == HamsterFile.SCRATCHPROGRAM) {

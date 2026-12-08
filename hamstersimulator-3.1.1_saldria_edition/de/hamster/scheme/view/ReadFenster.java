@@ -13,7 +13,7 @@ import javax.swing.JTextField;
 import de.hamster.workbench.Utils;
 
 /**
- * Diese Klasse stellt ein Fenster dar, welches eine Eingabe für die read-Funktion in Scheme
+ * Diese Klasse stellt ein Fenster dar, welches eine Eingabe fÃ¼r die read-Funktion in Scheme
  * entgegen nimmt.
  * @author momo
  *

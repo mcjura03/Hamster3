@@ -1,7 +1,7 @@
 package de.hamster.fsm.view;
 
 /**
- * Exception, die ausgelöst wird, wenn bei der Ausführung kein gültiger Übergang gefunden wurde.
+ * Exception, die ausgelÃ¶st wird, wenn bei der AusfÃ¼hrung kein gÃ¼ltiger Ãœbergang gefunden wurde.
  * @author Raffaela Ferrari
  *
  */
@@ -14,15 +14,15 @@ public class NoTransitionFoundException extends Exception{
 	
 	/**
 	 * Konstruktor
-	 * @param stateName Name des Zustands, für den keine Transition gefunden wurde.
+	 * @param stateName Name des Zustands, fÃ¼r den keine Transition gefunden wurde.
 	 */
 	public NoTransitionFoundException(String stateName) {
-		this.message = "Es wurde f�r den Zustand " + stateName + " keine g�ltige Transition gefunden"
+		this.message = "Es wurde für den Zustand " + stateName + " keine gültige Transition gefunden"
 				+ " und " + stateName + " ist kein Endzustand!";
 	}
 
 	/**
-	 * Gibt den Exception-Text zurück
+	 * Gibt den Exception-Text zurÃ¼ck
 	 */
 	public String getMessage() {
 		return this.message;

@@ -27,8 +27,8 @@ import de.hamster.workbench.Utils;
 import de.hamster.workbench.Workbench;
 
 /**
- * Diese Klasse stellt eine JFrame als Konsole fürs Scheme-Code dar. Es besteht
- * aus einem eingabe und einem ausgabe felt und nimmt sämtliche Scheme-Befehle
+ * Diese Klasse stellt eine JFrame als Konsole fÃ¼rs Scheme-Code dar. Es besteht
+ * aus einem eingabe und einem ausgabe felt und nimmt sÃ¤mtliche Scheme-Befehle
  * entgegen und bearbeitet sie. Dabei kann auch der Hamster im Simulator
  * gesteuert werden, da der Scheme-Hamster mit seinem JScheme-Interpreter
  * genutzt wird.
@@ -53,7 +53,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 	static JScrollPane out;
 
 	// ein Speicher um ausgaben der display-Funktionen am ende wiedergeben zu
-	// können
+	// kÃ¶nnen
 	static String displaySpeicher;
 
 	static JButton submit;
@@ -72,7 +72,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 	JPopupMenu menu;
 
 	/*
-	 * nicht-öffentlicher Konstruktor
+	 * nicht-Ã¶ffentlicher Konstruktor
 	 */
 	private SchemeKonsole() {
 
@@ -141,7 +141,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 	}
 
 	/**
-	 * Diese Funktion löscht den Inhalt des Eingabe- und Ausgabe-Felds
+	 * Diese Funktion lÃ¶scht den Inhalt des Eingabe- und Ausgabe-Felds
 	 */
 	public static void clear() {
 		input.setText("");
@@ -171,7 +171,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 	}
 
 	/**
-	 * Fügt dem Speicher die die display-Funktionen text hinzu.
+	 * FÃ¼gt dem Speicher die die display-Funktionen text hinzu.
 	 * 
 	 * @param text
 	 *            Auszugebener Text
@@ -272,14 +272,14 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 	}
 
 	/**
-	 * Führt die entsprechenden Funktion be einer Eingabe aus.
+	 * FÃ¼hrt die entsprechenden Funktion be einer Eingabe aus.
 	 */
 	static void doInputMartin() {
 		new Thread() {
 			public void run() {
 				try {
 					// Falls mehrere Befehle eingegeben wurden, sollen alle
-					// einzeln ausgeführt werden
+					// einzeln ausgefÃ¼hrt werden
 					int klammerAuf = 0;
 					int klammerZu = 0;
 					String tmpInput = SchemeKonsole.getInput().getText();
@@ -295,7 +295,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 							break;
 						}
 						// Falls ein Befehl beendet ist soll er auch sofort
-						// ausgeführt werden
+						// ausgefÃ¼hrt werden
 						if (i == tmpInput.length() - 1) {
 							Object erg = null;
 							String befehl = "";
@@ -309,7 +309,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 									i = -1;
 								}
 
-								// code ausführen
+								// code ausfÃ¼hren
 								initKonsole();
 								erg = SchemeHamster.getJS().eval(befehl);
 
@@ -376,7 +376,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 	public static Thread hamsterThread = null;
 
 	/**
-	 * Führt die entsprechenden Funktion be einer Eingabe aus.
+	 * FÃ¼hrt die entsprechenden Funktion be einer Eingabe aus.
 	 */
 	static void doInput() {
 		hamsterThread = new Thread() {
@@ -387,7 +387,7 @@ public class SchemeKonsole extends JFrame implements ActionListener,
 					String tmpInput = SchemeKonsole.getInput().getText().trim();
 					befehl = tmpInput.replaceAll("\n", "");
 
-					// code ausführen
+					// code ausfÃ¼hren
 					initKonsole();
 					isRunning = true;
 					Workbench.getWorkbench().getDebuggerController()

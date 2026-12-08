@@ -18,7 +18,7 @@ import de.hamster.fsm.model.transition.TransitionDescriptionObject;
 import de.hamster.fsm.model.transition.TransitionObject;
 
 /**
- * Dialog, indem zwei Zustände aus den zur Verfügung stehenden ausgewählt
+ * Dialog, indem zwei ZustÃ¤nde aus den zur VerfÃ¼gung stehenden ausgewÃ¤hlt
  * werden, zwischen denen dann eine Transition gezogen wird.
  * 
  * @author Raffaela Ferrari
@@ -36,16 +36,16 @@ public class FsmCreateTransitionDialog extends JDialog {
 	 * Privater Konstruktor
 	 * 
 	 * @param parentPanel
-	 *            {@link FsmPanel} über den die auswählbaren States geholt
+	 *            {@link FsmPanel} Ã¼ber den die auswÃ¤hlbaren States geholt
 	 *            werden.
 	 * @param x
-	 *            X-Koordinate, an dem der Dialog geöffnet werden soll
+	 *            X-Koordinate, an dem der Dialog geÃ¶ffnet werden soll
 	 * @param y
-	 *            Y-Koordinate, an dem der Dialog geöffnet werden soll
+	 *            Y-Koordinate, an dem der Dialog geÃ¶ffnet werden soll
 	 */
 	private FsmCreateTransitionDialog(final FsmPanel parentPanel, int x, int y) {
 		this.parentPanel = parentPanel;
-		String description = "Zustands�bergang definieren";
+		String description = "Zustandsübergang definieren";
 		Label fromStateLabel = new Label("Von Zustand:");
 		Label toStateLabel = new Label("Zum Zustand:");
 		JPanel panel = new JPanel(new BorderLayout());
@@ -135,15 +135,15 @@ public class FsmCreateTransitionDialog extends JDialog {
 	}
 
 	/**
-	 * Statische Methode, die einen neuen FsmCreateTransitionDialog zurückgibt.
+	 * Statische Methode, die einen neuen FsmCreateTransitionDialog zurÃ¼ckgibt.
 	 * 
 	 * @param parentPanel
-	 *            {@link FsmPanel} über den die auswählbaren States geholt
+	 *            {@link FsmPanel} Ã¼ber den die auswÃ¤hlbaren States geholt
 	 *            werden.
 	 * @param x
-	 *            X-Koordinate, an dem der Dialog geöffnet werden soll
+	 *            X-Koordinate, an dem der Dialog geÃ¶ffnet werden soll
 	 * @param y
-	 *            Y-Koordinate, an dem der Dialog geöffnet werden soll
+	 *            Y-Koordinate, an dem der Dialog geÃ¶ffnet werden soll
 	 * @return FsmCreateTransitionDialog
 	 */
 	public static FsmCreateTransitionDialog createFsmCreateTransitionDialog(

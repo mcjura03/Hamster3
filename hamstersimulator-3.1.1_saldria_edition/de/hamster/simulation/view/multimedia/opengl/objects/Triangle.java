@@ -3,7 +3,7 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /** 
  * @author chris
  * 
- * Verwaltet ein Dreieck. (für alte Meshversion)
+ * Verwaltet ein Dreieck. (fÃ¼r alte Meshversion)
  */
 
 import de.hamster.simulation.view.multimedia.opengl.math.Vector2f;

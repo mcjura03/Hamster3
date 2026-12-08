@@ -8,8 +8,8 @@ import com.jogamp.opengl.GLAutoDrawable;
 /**
  * @author chris
  * 
- * Material, definiert die Oberfl‰cheneigenschaften von 3D-objekten.
- * Enth‰lt Farben und Texturen und wird im MaterialCOntroller verwaltet.  
+ * Material, definiert die Oberfl√§cheneigenschaften von 3D-objekten.
+ * Enth√§lt Farben und Texturen und wird im MaterialCOntroller verwaltet.  
  */
 public class Material {
 
@@ -24,7 +24,7 @@ public class Material {
     // exponent der shininess (glanz) (0-100) 
 	private float shininess = 0.1f;
     
-    // TODO: Material multitexturing-f‰hig machen.
+    // TODO: Material multitexturing-f√§hig machen.
     private int[] textureSet = new int[] {};
     
     private MaterialController mC;

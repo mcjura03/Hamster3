@@ -16,7 +16,7 @@ import de.hamster.simulation.view.multimedia.opengl.math.Vector3f;
 /**
  * @author chris
  *
- * Laderoutinen f¸r das ASE Format, wie es aus 3D-Studio MAX exportiert werden kann.
+ * Laderoutinen f√ºr das ASE Format, wie es aus 3D-Studio MAX exportiert werden kann.
  */
 public class ASEFormat {
 	
@@ -81,7 +81,7 @@ public class ASEFormat {
 				
 		line = readLine();
 		
-		// wir gehen die datei durch. dabei ignorieren wir unnˆtige teile und parsen nur
+		// wir gehen die datei durch. dabei ignorieren wir unn√∂tige teile und parsen nur
 		// die interessanten:
 		while (line != null) {
 			
@@ -105,7 +105,7 @@ public class ASEFormat {
 	   
 	private static void parseMaterials() {
 				
-		// wir z‰hlen die geschweiften klammern mit:
+		// wir z√§hlen die geschweiften klammern mit:
 		int blockCounter = 0;
 			
 		// wir loopen, bis wir mit return ganz raus gehen:
@@ -128,7 +128,7 @@ public class ASEFormat {
 			if (line.contains("}")) blockCounter --;
 			if (blockCounter == 0) return;			
 			
-			// nun noch die n‰chste zeile lesen:
+			// nun noch die n√§chste zeile lesen:
 			line = readLine();			
 		}
 		
@@ -137,7 +137,7 @@ public class ASEFormat {
 	
 	private static void parseGeomObject() {
 		
-		// wir z‰hlen die geschweiften klammern mit:
+		// wir z√§hlen die geschweiften klammern mit:
 		int blockCounter = 0;
 		
 		// wir loopen, bis wir mit return ganz raus gehen:
@@ -168,7 +168,7 @@ public class ASEFormat {
 			if (line.contains("}")) blockCounter --;
 			if (blockCounter == 0) return;
 			
-			// sonst die n‰chste zeile lesen:
+			// sonst die n√§chste zeile lesen:
 			line = readLine();			
 		}
 		
@@ -177,7 +177,7 @@ public class ASEFormat {
 	
 	private static void parseMesh() {
 		
-		// wir z‰hlen die geschweiften klammern mit:
+		// wir z√§hlen die geschweiften klammern mit:
 		int blockCounter = 0;
 		
 		// wir loopen, bis wir mit return ganz raus gehen:
@@ -198,7 +198,7 @@ public class ASEFormat {
 			if (line.contains("}")) blockCounter --;
 			if (blockCounter == 0) return;
 			
-			// sonst die n‰chste zeile lesen:
+			// sonst die n√§chste zeile lesen:
 			line = readLine();			
 		}
 		
@@ -380,7 +380,7 @@ public class ASEFormat {
 	
 	private static void parseMaterial(Material m) {
 				
-		// wir z‰hlen die geschweiften klammern mit:
+		// wir z√§hlen die geschweiften klammern mit:
 		int blockCounter = 0;
 		
 		// wir loopen, bis wir mit return ganz raus gehen:
@@ -438,14 +438,14 @@ public class ASEFormat {
 			if (line.contains("}")) blockCounter --;
 			if (blockCounter == 0) return;
 			
-			// sonst die n‰chste zeile lesen:
+			// sonst die n√§chste zeile lesen:
 			line = readLine();			
 		}
 	}
 
 	private static void parseTexture(Material m) {
 		
-		// wir z‰hlen die geschweiften klammern mit:
+		// wir z√§hlen die geschweiften klammern mit:
 		int blockCounter = 0;
 		
 		// wir loopen, bis wir mit return ganz raus gehen:
@@ -470,7 +470,7 @@ public class ASEFormat {
 			if (line.contains("}")) blockCounter --;
 			if (blockCounter == 0) return;
 			
-			// sonst die n‰chste zeile lesen:
+			// sonst die n√§chste zeile lesen:
 			line = readLine();			
 		}
 	}
@@ -492,7 +492,7 @@ public class ASEFormat {
 				}
 				m = obj.meshes.get(submesh);
 				
-				// auf jeden fall einen neuen keyframe erstellen und einf¸gen:
+				// auf jeden fall einen neuen keyframe erstellen und einf√ºgen:
 				k = new Keyframe(m);
 				m.addKeyframe(k);
 				

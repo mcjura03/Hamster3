@@ -34,9 +34,9 @@ public class Test {
 //
 ///**
 // * Von dieser Klasse erbt das Hamster-Programm, das auf den NXT-Baustein geladen 
-// * werden soll. Da leJOS NXJ zum gegenwärtigen Zeitpunkt noch keine  
-// * GarbageCollection unterstützt und um das Datenvolumen möglichst gering zu 
-// * halten, sind alle Variablen, die für den Betrieb unerlässlich sind global 
+// * werden soll. Da leJOS NXJ zum gegenwÃ¤rtigen Zeitpunkt noch keine  
+// * GarbageCollection unterstÃ¼tzt und um das Datenvolumen mÃ¶glichst gering zu 
+// * halten, sind alle Variablen, die fÃ¼r den Betrieb unerlÃ¤sslich sind global 
 // * definiert.
 // *
 // * @author Christian
@@ -45,7 +45,7 @@ public class Test {
 //        
 //        
 //        /*
-//         * Der Berührungssensor.
+//         * Der BerÃ¼hrungssensor.
 //         */
 //        static TouchSensor touch  = new TouchSensor(SensorPort.S1);
 //        
@@ -65,12 +65,12 @@ public class Test {
 //        static Pilot pilot = new Pilot(54, 115, Motor.B, Motor.A);
 //        
 //        /*
-//         * Wert für den Mittelpunkt
+//         * Wert fÃ¼r den Mittelpunkt
 //         */
 //        static final int BLACK = 39;
 //        
 //        /*
-//         * Wert für die Hintergrundsfläche
+//         * Wert fÃ¼r die HintergrundsflÃ¤che
 //         */
 //        static final int WHITE = 52;
 //        
@@ -310,7 +310,7 @@ public class Test {
 //                }
 //                pilot.stop();
 //                pilot.travel(-70);
-//                Motor.C.rotate(70);     //Greifer öffnen
+//                Motor.C.rotate(70);     //Greifer Ã¶ffnen
 //                pilot.travel(-80);
 //                //Greifer schliessen
 //                Motor.C.setSpeed(300);
@@ -334,7 +334,7 @@ public class Test {
 //        }
 //        
 //        public static void _intern_take_corn_003() {
-//                Motor.C.rotate(70);     //Greifer öffnen
+//                Motor.C.rotate(70);     //Greifer Ã¶ffnen
 //                pilot.setSpeed(300);
 //                pilot.forward();
 //                while(!touch.isPressed()) {

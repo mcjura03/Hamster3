@@ -46,7 +46,7 @@ import de.hamster.fsm.model.transition.VoidObject;
 
 /**
  * Das JPanel, in dem der Automat gezeichnet wird. Grafisch gesehen ist es das
- * Herzstück des Programms.
+ * HerzstÃ¼ck des Programms.
  * 
  * @author Raffaela Ferrari
  * 
@@ -69,7 +69,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	private BufferedImage image;
 	private Dimension area;
 
-	// Temoräre Elemente
+	// TemorÃ¤re Elemente
 	private RenderableObject temp;
 	private FsmObject tempHover;
 	private TransitionObject tmpTransition;
@@ -100,7 +100,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Gibt das zugehörige FsmPanel zurück.
+	 * Gibt das zugehÃ¶rige FsmPanel zurÃ¼ck.
 	 * 
 	 * @return FsmPanel
 	 */
@@ -109,8 +109,8 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Öffnet ein Kontextmenu an der spezifierten Stelle, wenn der EditMode
-	 * ausgewählt wurde.
+	 * Ã–ffnet ein Kontextmenu an der spezifierten Stelle, wenn der EditMode
+	 * ausgewÃ¤hlt wurde.
 	 * 
 	 * @param x
 	 *            X-Koordinate der spezifizierten Stelle.
@@ -147,11 +147,11 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Öffnet ein KontextMenü für ein spezifisches Objekt mit bestimmten
+	 * Ã–ffnet ein KontextMenÃ¼ fÃ¼r ein spezifisches Objekt mit bestimmten
 	 * JMenuItem an einer spezifizierten Position.
 	 * 
 	 * @param object
-	 *            Objekt, für das das KontextMenu geöffnet werden soll
+	 *            Objekt, fÃ¼r das das KontextMenu geÃ¶ffnet werden soll
 	 * @param menuItems
 	 *            JMenuItems, die im Kontextmenu angezeigt werden sollen.
 	 * @param x
@@ -166,38 +166,38 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 			for (JMenuItem menuItem : menuItems) {
 				popup.add(menuItem);
 			}
-			// Menü anzeigen
+			// MenÃ¼ anzeigen
 			popup.show(this, x, y);
 		}
 	}
 
 	/**
-	 * Gibt die JMenuItems für das FsmAutomataPanel zurück
+	 * Gibt die JMenuItems fÃ¼r das FsmAutomataPanel zurÃ¼ck
 	 * 
 	 * @param x
-	 *            X-Koordinate, die für das Erstellen von Zuständen,
-	 *            Kommentaren bzw. Transitionen benötigt wird.
+	 *            X-Koordinate, die fÃ¼r das Erstellen von ZustÃ¤nden,
+	 *            Kommentaren bzw. Transitionen benÃ¶tigt wird.
 	 * @param y
-	 *            Y-Koordinate, die für das Erstellen von Zuständen,
-	 *            Kommentaren bzw. Transitionen benötigt wird.
+	 *            Y-Koordinate, die fÃ¼r das Erstellen von ZustÃ¤nden,
+	 *            Kommentaren bzw. Transitionen benÃ¶tigt wird.
 	 * @return Liste an JMenuItems
 	 */
 	private List<JMenuItem> getContextMenuItems(int x, int y) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem createState = new JMenuItem("Zustand hinzuf�gen");
+		JMenuItem createState = new JMenuItem("Zustand hinzufügen");
 		createState.setActionCommand("state");
 		createState
 				.addActionListener(new CreateObjectInConttextMenu(this, x, y));
 		menuItemList.add(createState);
 
-		JMenuItem createTransition = new JMenuItem("Transition hinzuf�gen");
+		JMenuItem createTransition = new JMenuItem("Transition hinzufügen");
 		createTransition.setActionCommand("transition");
 		createTransition.addActionListener(new CreateObjectInConttextMenu(this,
 				x, y));
 		menuItemList.add(createTransition);
 
-		JMenuItem createComment = new JMenuItem("Kommentar hinzuf�gen");
+		JMenuItem createComment = new JMenuItem("Kommentar hinzufügen");
 		createComment.setActionCommand("comment");
 		createComment.addActionListener(new CreateObjectInConttextMenu(this, x,
 				y));
@@ -219,14 +219,14 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Öffnet ein Input-Feld an der gegebenen Position
+	 * Ã–ffnet ein Input-Feld an der gegebenen Position
 	 * 
 	 * @param text
 	 *            Text, der in dem Input-Feld angezeigt werden soll.
 	 * @param x
-	 *            X-Koordinate, an dem das Input-Feld geöffnet werden soll.
+	 *            X-Koordinate, an dem das Input-Feld geÃ¶ffnet werden soll.
 	 * @param y
-	 *            Y-Koordinate, an dem das Input-Feld geöffnet werden soll.
+	 *            Y-Koordinate, an dem das Input-Feld geÃ¶ffnet werden soll.
 	 * @return
 	 */
 	public void setInputField(String text, int x, int y) {
@@ -240,12 +240,12 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Öffnet den Dialog, um eine neue Transition erstellen zu können.
+	 * Ã–ffnet den Dialog, um eine neue Transition erstellen zu kÃ¶nnen.
 	 * 
 	 * @param x
-	 *            X-Koordinate, an dem der Dialog geöffnet werden soll.
+	 *            X-Koordinate, an dem der Dialog geÃ¶ffnet werden soll.
 	 * @param y
-	 *            Y-Koordinate, an dem der Dialog geöffnet werden soll.
+	 *            Y-Koordinate, an dem der Dialog geÃ¶ffnet werden soll.
 	 */
 	public void setCreateTransitionField(int x, int y) {
 		FsmCreateTransitionDialog.createFsmCreateTransitionDialog(this.panel,
@@ -253,8 +253,8 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt ein JPanel für die Zeit des Hovers über einem Input oder Output,
-	 * damit alle Elemente betrachtet werden können.
+	 * Setzt ein JPanel fÃ¼r die Zeit des Hovers Ã¼ber einem Input oder Output,
+	 * damit alle Elemente betrachtet werden kÃ¶nnen.
 	 * 
 	 * @param x
 	 *            X-Koordinate, an der das JPanel kreiert wird.
@@ -308,7 +308,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt das Eingabefeld für Kommentare und Zustände zusrück
+	 * Setzt das Eingabefeld fÃ¼r Kommentare und ZustÃ¤nde zusrÃ¼ck
 	 */
 	public void resetInputField() {
 		this.inputField.removeActionListener(this);
@@ -341,7 +341,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Gibt das BufferedImage von dieses FsmAutomataPanel zurück. Dieses
+	 * Gibt das BufferedImage von dieses FsmAutomataPanel zurÃ¼ck. Dieses
 	 * beinhaltet alle in diesem Panel gezeichneten Elemente.
 	 * 
 	 * @return BufferedImage
@@ -397,7 +397,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt den vom Input-Field erhaltenen Text für ein Element als Name
+	 * Setzt den vom Input-Field erhaltenen Text fÃ¼r ein Element als Name
 	 * (Zustand) oder als Text(Kommentar).
 	 */
 	@Override
@@ -406,9 +406,9 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Löscht das Input-Field ohne einen Kommentar zu erstellen bzw. modifieren
-	 * oder Zustand umzubenennen. Dafür muss das FsmAutomataPanel wieder frei
-	 * gegeben werden uns bestimmte temporäre Objekte gelöscht werden.
+	 * LÃ¶scht das Input-Field ohne einen Kommentar zu erstellen bzw. modifieren
+	 * oder Zustand umzubenennen. DafÃ¼r muss das FsmAutomataPanel wieder frei
+	 * gegeben werden uns bestimmte temporÃ¤re Objekte gelÃ¶scht werden.
 	 */
 	@Override
 	public void keyPressed(KeyEvent e) {
@@ -432,7 +432,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt den Inhalt des Eingabefeldes ggf. für ein Objekt
+	 * Setzt den Inhalt des Eingabefeldes ggf. fÃ¼r ein Objekt
 	 */
 	public void setInputFieldValueForObject() {
 		if (this.inputField != null) {
@@ -444,10 +444,10 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt den Menü-Modus.
+	 * Setzt den MenÃ¼-Modus.
 	 * 
 	 * @param mode
-	 *            Modus in dem sich das Menü befindet.
+	 *            Modus in dem sich das MenÃ¼ befindet.
 	 */
 	public void setModeType(FsmMenuMode mode) {
 		this.menuMode = mode;
@@ -455,8 +455,8 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 
 	/**
 	 * Setzt einen Klick im FsmAutomataPanel um. Dabei handelt es sich nur um
-	 * Klicks, bei denen einer der Menüpunkte ungleich des EditModus vorher
-	 * ausgewählt wurde.
+	 * Klicks, bei denen einer der MenÃ¼punkte ungleich des EditModus vorher
+	 * ausgewÃ¤hlt wurde.
 	 * 
 	 * @param e
 	 *            MouseEvent, aus dem die Position de Klicks ausgelesen werden
@@ -546,8 +546,8 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 
 	/**
 	 * Setzt einen Doppelklick im FsmAutomataPanel um. Dabei handelt es sich nur
-	 * um Doppelklicks, bei denen der Menüpunkt des Editierens vorher
-	 * ausgewählt wurde.
+	 * um Doppelklicks, bei denen der MenÃ¼punkt des Editierens vorher
+	 * ausgewÃ¤hlt wurde.
 	 * 
 	 * @param e
 	 *            MouseEvent, aus dem die Position de Klicks ausgelesen werden
@@ -627,10 +627,10 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	 * Markiert einen Zustand bzw. Kommentar schon beim Anklicken im EditMode
 	 * 
 	 * @param startX
-	 *            X-Koordinate des zu überprüfenden Punktes auf Kommentar bzw.
+	 *            X-Koordinate des zu Ã¼berprÃ¼fenden Punktes auf Kommentar bzw.
 	 *            Zustand
 	 * @param startY
-	 *            Y-Koordinate des zu überprüfenden Punktes auf Kommentar bzw.
+	 *            Y-Koordinate des zu Ã¼berprÃ¼fenden Punktes auf Kommentar bzw.
 	 *            Zustand
 	 */
 	public Point doPressMode(int startX, int startY) {
@@ -668,7 +668,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 
 	/**
 	 * Setzt einen Ziehen im FsmAutomataPanel um. Dabei handelt es sich um
-	 * Ziehbewegungen, die entweder für die Erzeugung von Transitionen im
+	 * Ziehbewegungen, die entweder fÃ¼r die Erzeugung von Transitionen im
 	 * entsprechenden Modus oder im Editiermodus vollzogen werden.
 	 * 
 	 * @param startX
@@ -815,7 +815,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 
 	/**
 	 * Setzt ein Loslassen im FsmAutomataPanel um. Dabei handelt es sich um
-	 * Loslass- Bewegungen, die entweder für die Erzeugung von Transitionen im
+	 * Loslass- Bewegungen, die entweder fÃ¼r die Erzeugung von Transitionen im
 	 * entsprechenden Modus oder im Editiermodus vollzogen werden.
 	 * 
 	 * @param startX
@@ -909,8 +909,8 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Fügt, wenn angeklickt, einen Zustand zu der Liste der angeklickten
-	 * Zustände hinzu.
+	 * FÃ¼gt, wenn angeklickt, einen Zustand zu der Liste der angeklickten
+	 * ZustÃ¤nde hinzu.
 	 * 
 	 * @param x
 	 *            X-Koordinate, auf die geklickt wurde.
@@ -937,7 +937,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt den Namen bzw. den Text für in diesem Bezug editierbare Elemente
+	 * Setzt den Namen bzw. den Text fÃ¼r in diesem Bezug editierbare Elemente
 	 * neu.
 	 * 
 	 * @param text
@@ -983,7 +983,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 							JOptionPane
 									.showMessageDialog(
 											null,
-											"Der Name enth�lt ung�ltige Zeichen!\nErlaubt sind nur Buchstaben und Ziffern!",
+											"Der Name enthält ungültige Zeichen!\nErlaubt sind nur Buchstaben und Ziffern!",
 											"Endlicher Automat-Exception",
 											JOptionPane.ERROR_MESSAGE, null);
 						}
@@ -1054,10 +1054,10 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Setzt das temporäre Objekt von außen, z.B. in Handlern.
+	 * Setzt das temporÃ¤re Objekt von auÃŸen, z.B. in Handlern.
 	 * 
 	 * @param temp
-	 *            temporäres Object, welches gesetzt werden soll.
+	 *            temporÃ¤res Object, welches gesetzt werden soll.
 	 */
 	public void setTempObject(RenderableObject temp) {
 		this.temp = temp;
@@ -1081,7 +1081,7 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	}
 
 	/**
-	 * Überprüft, ob ScrollBars benötigt werden und legt diese ggf. fest.
+	 * ÃœberprÃ¼ft, ob ScrollBars benÃ¶tigt werden und legt diese ggf. fest.
 	 */
 	public void updateBounds() {
 		boolean changed = false;
@@ -1122,8 +1122,8 @@ public class FsmAutomataPanel extends JPanel implements ActionListener,
 	 * zeichnen.
 	 * 
 	 * @param element
-	 *            RenderableObject, für den diese Berechnung gerade
-	 *            durchgeführt werden soll.
+	 *            RenderableObject, fÃ¼r den diese Berechnung gerade
+	 *            durchgefÃ¼hrt werden soll.
 	 */
 	private void getDistance(RenderableObject element) {
 		if (this.farthestX < element.getXCoordinate() + element.getWidth()) {

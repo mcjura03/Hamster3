@@ -25,7 +25,7 @@ public class LegoTools /*implements Observer*/ {
         private UploadAction uploadAction = new UploadAction();
         
         /**
-         * Diese Komponente löst das Kompilieren der Lego-Classdatei, das Übertragen 
+         * Diese Komponente lÃ¶st das Kompilieren der Lego-Classdatei, das Ãœbertragen 
          * in den Zielcode und das Hochladen auf den NXT aus.
          */
         public class UploadAction extends ForwardAction {
@@ -39,7 +39,7 @@ public class LegoTools /*implements Observer*/ {
         
         
         /**
-	 * Der Konstruktor fügt den Button ein.
+	 * Der Konstruktor fÃ¼gt den Button ein.
 	 * 
 	 * @param model
 	 *            Das Model der Lego-Komponente

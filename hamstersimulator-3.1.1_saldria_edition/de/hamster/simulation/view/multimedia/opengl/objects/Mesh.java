@@ -15,7 +15,7 @@ import de.hamster.simulation.view.multimedia.opengl.math.Vector3f;
 /**
  * @author chris
  * 
- * Mesh, enthält die Gitterstruktur des 3D-(Unter-)Objekts. Diese werden in den Keyframes verwaltet
+ * Mesh, enthÃ¤lt die Gitterstruktur des 3D-(Unter-)Objekts. Diese werden in den Keyframes verwaltet
  * die jeweils ein Morph-Target darstellen. Die Steuerung der Animation geschieht im Obj,
  * da ein 3D-Objekt mehrere dieser Meshes enthalten kann. 
  *
@@ -29,7 +29,7 @@ public class Mesh {
 	private boolean buffersCreated = false;	
 	private int numVertices;
 		
-	// die vertexbuffer für opengl, diese enthalten jeweils den aktuell interpolierten keyframe: 
+	// die vertexbuffer fÃ¼r opengl, diese enthalten jeweils den aktuell interpolierten keyframe: 
 	private ByteBuffer currentVertices;
 	private ByteBuffer currentNormals;
 	private ByteBuffer currentTexCoords;
@@ -57,7 +57,7 @@ public class Mesh {
 		if (!buffersCreated) this.createBuffers();
 		
 		if (this.numberOfKeyframes() > 1 && obj != null) {			
-			// falls die animation läuft oder noch nix interpoliert wurde:
+			// falls die animation lÃ¤uft oder noch nix interpoliert wurde:
 			if (obj.animating && obj.animations.size() > 0) this.interpolate(gl2, time, obj);
 		}
 		
@@ -99,16 +99,16 @@ public class Mesh {
 		this.numVertices = k.numberOfTriangles()*3;
 		this.buffersCreated = true;
 		
-		// auf jeden fall die buffer initial mit dem ersten keyframe füllen
+		// auf jeden fall die buffer initial mit dem ersten keyframe fÃ¼llen
 		// bei sgtatischen objekten ist dies das einzige mal, das es geschieht,
-		// bei animierten dagegen wird in jedem frame nach dem interpolieren neu gefüllt.
+		// bei animierten dagegen wird in jedem frame nach dem interpolieren neu gefÃ¼llt.
 		fillBuffers(0);
 
 	}
 	
 	private void fillBuffers(int k) {
 		
-		// übertrage die vertices, die normals und die texturkoords in die buffer:
+		// Ã¼bertrage die vertices, die normals und die texturkoords in die buffer:
 		Vector3f v; 
 
 
@@ -188,12 +188,12 @@ public class Mesh {
 		long timeToInterpolate = time - obj.lastTime;
 		long timeLeftFromLastKeyframe = obj.currentAnimation.getLastDelay() - obj.timeSinceLastKeyframe;
 						
-		// wenn wir mehr zeit darstellen müssen, als der gerade offenen keyframe
-		// dauert, dann müssen wir folglich mindestens einen überspringen:
+		// wenn wir mehr zeit darstellen mÃ¼ssen, als der gerade offenen keyframe
+		// dauert, dann mÃ¼ssen wir folglich mindestens einen Ã¼berspringen:
 		while (timeLeftFromLastKeyframe < timeToInterpolate) {			
 			
-			// die animation anweisen, zum nächsten Keyframe zu springen:
-			// die gibt uns eine aktualisierte Angabe über die aktuelle Animation.
+			// die animation anweisen, zum nÃ¤chsten Keyframe zu springen:
+			// die gibt uns eine aktualisierte Angabe Ã¼ber die aktuelle Animation.
 			// entweder springen wir zu einer ganz ani, oder zum nachfolger der aktuellen
 			// oder wie bleibn in der gleichen, jedenfalls ist dies hier der aktuelle index:
 			obj.currentAnimation = obj.currentAnimation.skipThisKeyframe();
@@ -201,7 +201,7 @@ public class Mesh {
 			// da wir dieses keyframe quasi grade erst beginnen, ist keine zeit seitdem verstrichen:
 			obj.timeSinceLastKeyframe = 0;
 			
-			// wir haben durch das springen zum nächsten frame gewissermaßen die restzeit des alten
+			// wir haben durch das springen zum nÃ¤chsten frame gewissermaÃŸen die restzeit des alten
 			// abgearbeitet, also ziehen wir sie von der zeit, die noch abzuarbeiten ist, ab:
 			timeToInterpolate -= timeLeftFromLastKeyframe;
 			
@@ -209,14 +209,14 @@ public class Mesh {
 			// die dauer des neuen lastKeyframes:
 			timeLeftFromLastKeyframe = obj.currentAnimation.getLastDelay();
 			
-			// wenn die schleife nun von neuem beginnt, wird sie prüfen, ob wir immer 
-			// noch mehr zeit zu überbrücken haben, als der nun aktuelle keyframe dauert.
+			// wenn die schleife nun von neuem beginnt, wird sie prÃ¼fen, ob wir immer 
+			// noch mehr zeit zu Ã¼berbrÃ¼cken haben, als der nun aktuelle keyframe dauert.
 			// wenn nicht, dann ist die schleife zuende und wir haben sowohl den aktuellen
-			// last-keyframe, als auch eine aktuelle zeit, die in diesem keyframe zu überbrücken ist.
+			// last-keyframe, als auch eine aktuelle zeit, die in diesem keyframe zu Ã¼berbrÃ¼cken ist.
 			
 		}
 		
-		// so, wenn wir hier sind, ist der teil oder genau der rest eines keyframes zu überbrücken:
+		// so, wenn wir hier sind, ist der teil oder genau der rest eines keyframes zu Ã¼berbrÃ¼cken:
 		
 		// so. nun ist der ausgangskeyframe in lastKeyframeIndex gesichert.
 		// wir holen den ausgangskeyframe:

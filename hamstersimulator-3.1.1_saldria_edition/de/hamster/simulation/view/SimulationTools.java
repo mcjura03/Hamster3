@@ -392,8 +392,8 @@ public class SimulationTools implements MouseListener, MouseMotionListener {
 	
 	// Prolog
 	/**
-	 * Aktiviert / Deaktiviert die M�glichkeit zum Editieren im Territorium des 
-	 * Simulationssfensters. Das Editieren soll w�hrend der Ausf�hrung eines 
+	 * Aktiviert / Deaktiviert die Möglichkeit zum Editieren im Territorium des 
+	 * Simulationssfensters. Das Editieren soll während der Ausführung eines 
 	 * Prolog-Programms unterbunden werden.
 	 */
 	public void setSimulationPanelListenerEnabled(boolean value)

@@ -4,8 +4,8 @@ package de.hamster.simulation.view.multimedia.opengl;
  * @author chris
  * @date 05.2007
  * 
- * Der OpenGLListener, der die Callbacks für die Steuerung der 3D-Ausgabe
- * implementiert. Er ist auch Keyboard- und Maus-Listener für den
+ * Der OpenGLListener, der die Callbacks fÃ¼r die Steuerung der 3D-Ausgabe
+ * implementiert. Er ist auch Keyboard- und Maus-Listener fÃ¼r den
  * 3D-Canvas.
  */
 
@@ -91,7 +91,7 @@ public class OpenGLEventListener implements GLEventListener, KeyListener,
 		this.animator = a;
 		this.simModel = simModel;
 		this.debModel = debModel;
-		// listener anhängen:
+		// listener anhÃ¤ngen:
 		this.canvas.addKeyListener(this);
 		this.canvas.addMouseListener(this);
 		this.canvas.addMouseMotionListener(this);
@@ -114,7 +114,7 @@ public class OpenGLEventListener implements GLEventListener, KeyListener,
 
 		long time = System.currentTimeMillis();
 
-		// wir füttern die kamera mit den korrekten werten
+		// wir fÃ¼ttern die kamera mit den korrekten werten
 		this.scene.setPerspectiveCamPosition(this.perspectiveAngle,
 				this.perspectiveRotate, this.perspectiveDist,
 				this.perspectiveTranslateX, this.perspectiveTranslateY);

@@ -41,7 +41,7 @@ import de.hamster.scratch.gui.TabOpenedHandler;
 import de.hamster.scratch.gui.TabPanel;
 
 /**
- * Diese Klasse ist die Herzst�ck GUI des Programms. Diese Klasse ist das
+ * Diese Klasse ist die Herzstück GUI des Programms. Diese Klasse ist das
  * Hauptpanel auf dem alles gerendert wird und das die interne Logik
  * zusammenfasst. Das Panel muss an der richtigen Stelle im Hamster-Programm
  * eingebunden werden.
@@ -143,9 +143,9 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Liefert alle Elemente, die am RootElement h�ngen als Bild zur�ck. Sollten
+	 * Liefert alle Elemente, die am RootElement hängen als Bild zurück. Sollten
 	 * keine Elemente am RootElement angedockt sein, so wird null
-	 * zur�ckgeliefert.
+	 * zurückgeliefert.
 	 * 
 	 * @return Bild der Elemente oder null.
 	 */
@@ -233,7 +233,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Setzt die zugeordnete TextArea (nicht ver�ndern)
+	 * Setzt die zugeordnete TextArea (nicht verändern)
 	 */
 	public void setTextArea(TextArea area) {
 		this.textArea = area;
@@ -256,7 +256,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Liefert die zugeordnete TextArea (nicht ver�ndern)
+	 * Liefert die zugeordnete TextArea (nicht verändern)
 	 */
 	public TextArea getTextArea() {
 		return this.textArea;
@@ -280,8 +280,8 @@ public class ScratchPanel extends JPanel implements MouseListener,
 
 	/**
 	 * Wird aufgerufen, wenn ein Scratch-Programm gestartet bzw. beendet wird.
-	 * W�hrend einer Programm-Ausf�hrung sollte das Programm nicht ver�ndert
-	 * werden k�nnen (locked == true)
+	 * Während einer Programm-Ausführung sollte das Programm nicht verändert
+	 * werden können (locked == true)
 	 */
 	public void setLocked(boolean locked) {
 		// begin dibo 290710
@@ -300,8 +300,8 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Da beim Docken mehrere Parameter zur�ckgeliefert werden m�ssten, wird
-	 * diese Methode verwendet, um w�hrend des dockVorgang berechnet, an welches
+	 * Da beim Docken mehrere Parameter zurückgeliefert werden müssten, wird
+	 * diese Methode verwendet, um während des dockVorgang berechnet, an welches
 	 * Objekt angedockt werden kann.
 	 * 
 	 * @param r
@@ -451,7 +451,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * F�gt das �bergebene Renderable hinzu, so dass dieses im HauptFenster
+	 * Fügt das übergebene Renderable hinzu, so dass dieses im HauptFenster
 	 * angezeigt wird.
 	 * 
 	 * @param r
@@ -463,11 +463,11 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * F�gt ein Renderable an Position x, y in der Elementenliste hinzu und
-	 * f�hrt gleichzeitig ein mouseDown Event aus
+	 * Fügt ein Renderable an Position x, y in der Elementenliste hinzu und
+	 * führt gleichzeitig ein mouseDown Event aus
 	 * 
 	 * @param r
-	 *            Das Renderable, das hinzugef�gt werden soll
+	 *            Das Renderable, das hinzugefügt werden soll
 	 * @param x
 	 *            Koordinate x
 	 * @param y
@@ -514,8 +514,8 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Liefert die Gesamth�he aller Elemente. Notwendig, um die ScrollBars so
-	 * anzupassen, dass diese bis zu der maximalen H�he gescrollt werden k�nnen.
+	 * Liefert die Gesamthöhe aller Elemente. Notwendig, um die ScrollBars so
+	 * anzupassen, dass diese bis zu der maximalen Höhe gescrollt werden können.
 	 * 
 	 * @return
 	 */
@@ -542,7 +542,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	/**
 	 * Liefert die Gesamtbreite aller Elemente. Notwendig, um die ScrollBars so
 	 * anzupassen, dass diese bis zu der maximalen Breite gescrollt werden
-	 * k�nnen.
+	 * können.
 	 * 
 	 * @return
 	 */
@@ -567,7 +567,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Berechnet die notwendige Breite und H�he f�r die Darstellung aller
+	 * Berechnet die notwendige Breite und Höhe für die Darstellung aller
 	 * Elemente und zeigt die Scroll- balken, falls notwendig.
 	 */
 	private void updateScrollbars() {
@@ -584,7 +584,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Passt die H�hen und Breiten der ScrollBars an.
+	 * Passt die Höhen und Breiten der ScrollBars an.
 	 */
 	private void updateScrollbarsIntern() {
 		if (this.getHeight() == 0) {
@@ -619,15 +619,15 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Pr�ft, ob der �bergebene JavaIdentifier f�r eine neue Methode m�glich
+	 * Prüft, ob der übergebene JavaIdentifier für eine neue Methode möglich
 	 * ist.
 	 * 
 	 * @param name
-	 *            Name f�r eine neue Methode.
+	 *            Name für eine neue Methode.
 	 * @throws InvalidIdentifierException
 	 *             wird geworfen, falls
 	 *             <ol>
-	 *             <li>Der Bezeichner hat keine g�ltige Javakonvention.</li>
+	 *             <li>Der Bezeichner hat keine gültige Javakonvention.</li>
 	 *             <li>Der Bezeichner ist bereits vergeben.</li>
 	 *             <li>Der Bezeichner ist ein reserviertes Javakeyword.</li>
 	 *             </ol>
@@ -676,7 +676,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * �ffnet einen Tab mit dem �bergebenen Namen.
+	 * Öffnet einen Tab mit dem übergebenen Namen.
 	 * 
 	 * @param name
 	 */
@@ -692,7 +692,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * �ffnet ein ContextMenu an der �bergebenen Position
+	 * Öffnet ein ContextMenu an der übergebenen Position
 	 * 
 	 * @param x
 	 *            x-Koordinate des Menus.
@@ -715,7 +715,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * �ffnet ein ContextMenu an der �bergebenen Position, das das �bergebene
+	 * Öffnet ein ContextMenu an der übergebenen Position, das das übergebene
 	 * Renderable bearbeiten soll.
 	 * 
 	 * @param elem
@@ -733,7 +733,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 
 		boolean en = this.getStorageController().existsMethod(elem.getName());
 
-		MenuItem temp = new MenuItem("�ffnen", new OpenClickHandler(
+		MenuItem temp = new MenuItem("Öffnen", new OpenClickHandler(
 				elem.getName()));
 		temp.setEnabled(en);
 		items.add(temp);
@@ -743,7 +743,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 		renameItem.setEnabled(en);
 		items.add(renameItem);
 
-		String delName = elementList ? "L�schen" : "Entfernen";
+		String delName = elementList ? "Löschen" : "Entfernen";
 		ClickHandler delHandler = elementList ? new DeleteClickHandler(
 				elem.getName()) : new RemoveClickHandler(elem);
 		MenuItem deleteItem = new MenuItem(delName, delHandler);
@@ -956,10 +956,10 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * L�scht die Methode mit dem �bergebenen Namen.
+	 * Löscht die Methode mit dem übergebenen Namen.
 	 * 
 	 * @param name
-	 *            Name der Methode, die gel�scht werden soll.
+	 *            Name der Methode, die gelöscht werden soll.
 	 */
 	private void onDelete(String name) {
 		int confirmResult = JOptionPane
@@ -967,8 +967,8 @@ public class ScratchPanel extends JPanel implements MouseListener,
 						null,
 						"Soll die Methode \""
 								+ name
-								+ "\" gel�scht werden? Dieser Vorgang kann nicht r�ckg�ngig gemacht werden!",
-						"L�schen", JOptionPane.YES_NO_OPTION);
+								+ "\" gelöscht werden? Dieser Vorgang kann nicht rückgängig gemacht werden!",
+						"Löschen", JOptionPane.YES_NO_OPTION);
 
 		if (confirmResult == JOptionPane.YES_OPTION) {
 			try {
@@ -1032,7 +1032,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 
 	// dibo 13.08.2010
 	/**
-	 * Auslagerung des �bergebenen Elementes in eine Prozedur oder Funktion
+	 * Auslagerung des übergebenen Elementes in eine Prozedur oder Funktion
 	 */
 	public void onSwap(Renderable elem, RType rType) {
 		new SwapFunctionFrame(this, rType, elem);
@@ -1184,10 +1184,10 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Diese Klasse ist der LocationChangeHandler f�r den vertikalen
+	 * Diese Klasse ist der LocationChangeHandler für den vertikalen
 	 * Scrollbalken. Die darin enthaltene Methode onLocationChange() wird
 	 * aufgerufen, sobald sich die Position des vertikalen Scrollbalkens
-	 * ver�ndert. Dabei wird der sichtbare Bereich abh�ngig von der Position des
+	 * verändert. Dabei wird der sichtbare Bereich abhängig von der Position des
 	 * Scrollbakens verschoben.
 	 * 
 	 * @author HackZ
@@ -1211,10 +1211,10 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Diese Klasse ist der LocationChangeHandler f�r den horizontalen
+	 * Diese Klasse ist der LocationChangeHandler für den horizontalen
 	 * Scrollbalken. Die darin enthaltene Methode onLocationChange() wird
 	 * aufgerufen, sobald sich die Position des horizontalen Scrollbalkens
-	 * ver�ndert. Dabei wird der sichtbare Bereich abh�ngig von der Position des
+	 * verändert. Dabei wird der sichtbare Bereich abhängig von der Position des
 	 * Scrollbakens verschoben.
 	 * 
 	 * @author HackZ
@@ -1238,9 +1238,9 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Dieser ClickHandler wird an das ContextMenu �bergeben und die darin
+	 * Dieser ClickHandler wird an das ContextMenu übergeben und die darin
 	 * enthaltene Methode onClick wird aufgerufen, wenn auf das MenuItem
-	 * "�ffnen" geklickt wurde und somit ein neues Tab ge�ffnet werden soll.
+	 * "Öffnen" geklickt wurde und somit ein neues Tab geöffnet werden soll.
 	 * 
 	 * @author HackZ
 	 * 
@@ -1259,9 +1259,9 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Dieser ClickHandler wird an das ContextMenu �bergeben und die darin
+	 * Dieser ClickHandler wird an das ContextMenu übergeben und die darin
 	 * enthaltene Methode onClick wird aufgerufen, wenn auf das MenuItem
-	 * "umbenennen" geklickt wurde. Dies soll das RenameFrame �ffnen, wo der
+	 * "umbenennen" geklickt wurde. Dies soll das RenameFrame Öffnen, wo der
 	 * andere Name eingegeben werden soll.
 	 * 
 	 * @author HackZ
@@ -1281,9 +1281,9 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Dieser ClickHandler wird an das ContextMenu �bergeben und die darin
+	 * Dieser ClickHandler wird an das ContextMenu übergeben und die darin
 	 * enthaltene Methode onClick wird aufgerufen, wenn auf das MenuItem
-	 * "l�schen" geklickt wurde. Dies soll das Element mit dem Namen l�schen,
+	 * "löschen" geklickt wurde. Dies soll das Element mit dem Namen löschen,
 	 * wenn es nirgendwo gebraucht wurde.
 	 * 
 	 * @author HackZ
@@ -1303,7 +1303,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Dieser ClickHandler wird an das ContextMenu �bergeben und die darin
+	 * Dieser ClickHandler wird an das ContextMenu übergeben und die darin
 	 * enthaltene Methode onClick wird aufgerufen, wenn auf das MenuItem
 	 * "entfernen" geklickt wurde. Dies soll das Element vom Panel entfernen.
 	 * 
@@ -1325,7 +1325,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 
 	// dibo 13.08.2010
 	/**
-	 * Dieser ClickHandler wird an das ContextMenu �bergeben und die darin
+	 * Dieser ClickHandler wird an das ContextMenu übergeben und die darin
 	 * enthaltene Methode onClick wird aufgerufen, wenn auf das MenuItem
 	 * "auslagern" geklickt wurde.
 	 * 
@@ -1348,7 +1348,7 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Dieser Handler sorgt daf�r, dass neu ge�ffnete Tabs im StorageController
+	 * Dieser Handler sorgt dafür, dass neu geöffnete Tabs im StorageController
 	 * als offen markiert werden und geschlossene Tabs als geschlossen. Das
 	 * enablet auch den Speichernbutton, da die offenen Tabs mitgespeichert
 	 * werden.
@@ -1364,9 +1364,9 @@ public class ScratchPanel extends JPanel implements MouseListener,
 	}
 
 	/**
-	 * Dieser Handler wird an den StorageController �bergeben, der die darin
-	 * enthaltene Methode nextMethod aufruft, falls bei Schrittweiser Ausf�hrung
-	 * der Tab ge�nder werden soll.
+	 * Dieser Handler wird an den StorageController übergeben, der die darin
+	 * enthaltene Methode nextMethod aufruft, falls bei Schrittweiser Ausführung
+	 * der Tab geänder werden soll.
 	 * 
 	 * @author HackZ
 	 * 

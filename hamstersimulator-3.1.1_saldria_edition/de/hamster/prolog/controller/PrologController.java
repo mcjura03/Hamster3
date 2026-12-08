@@ -30,12 +30,12 @@ import de.hamster.workbench.Workbench;
  * Der PrologController realisiert und verwaltet die Kommunikation des
  * Hamstersimulators mit einem im extern gestarteten Java-Prozess eingebetteten
  * Prologinterpreter. Der Controler beinhaltet zudem den {@link PrologHamster},
- * repräsentativ für den Standard-Hamster des Hamstersimulators, und die
+ * reprÃ¤sentativ fÃ¼r den Standard-Hamster des Hamstersimulators, und die
  * {@link PrologKonsole}. Die {@link PrologKonsole} bietet eine alternative
- * Möglichkeit zur Kommunikation mit dem Prologinterpreter sowie weitere, für
- * das Debugging(Tracing) hilfreichen, unterstützenden Werkzeuge.
+ * MÃ¶glichkeit zur Kommunikation mit dem Prologinterpreter sowie weitere, fÃ¼r
+ * das Debugging(Tracing) hilfreichen, unterstÃ¼tzenden Werkzeuge.
  * 
- * @author Andreas Schäfer
+ * @author Andreas SchÃ¤fer
  */
 public class PrologController {
 	/**
@@ -45,7 +45,7 @@ public class PrologController {
 
 	/**
 	 * Externer Prozess zur Verwaltung einern zentralen konsolenbasierten
-	 * Prolog-Sitzung. Die Kommunikation mit dem Prolog-Interpreter erfolgt über
+	 * Prolog-Sitzung. Die Kommunikation mit dem Prolog-Interpreter erfolgt Ã¼ber
 	 * die Input- und Outputstreams des Prozesses.
 	 */
 	private Process prologProcess;
@@ -63,7 +63,7 @@ public class PrologController {
 	/**
 	 * Gibt an, ob die aktuellen Prolog-Ausgaben direkt an den Java-Standard-
 	 * Ausgabestream sowie PrologKonsole weitergeleitet werden sollen.
-	 * Unwichtige/redundante Ausgaben des Interpreters können dadurch
+	 * Unwichtige/redundante Ausgaben des Interpreters kÃ¶nnen dadurch
 	 * ausgeblendet werden.
 	 */
 	private boolean showOutput;
@@ -115,9 +115,9 @@ public class PrologController {
 	private int prologEngineRestartCount;
 
 	/**
-	 * Nach dem Ausführen (Abschicken) einer einzelnen Anweisung (im trace
-	 * Modus) sollte man Richtigerweise erst auf die Rückmeldung von Prolog
-	 * warten, bevor man die nächste Anweisung annimt und abschickt.
+	 * Nach dem AusfÃ¼hren (Abschicken) einer einzelnen Anweisung (im trace
+	 * Modus) sollte man Richtigerweise erst auf die RÃ¼ckmeldung von Prolog
+	 * warten, bevor man die nÃ¤chste Anweisung annimt und abschickt.
 	 */
 	private boolean waitingForPrologAnswer;
 
@@ -160,7 +160,7 @@ public class PrologController {
 
 	/**
 	 * Startet einen neuen konsolenbasierten Prolog-Prozess, falls nicht bereits
-	 * gestartet, mit zusätzlichen Initialisierungsparametern.
+	 * gestartet, mit zusÃ¤tzlichen Initialisierungsparametern.
 	 */
 	public synchronized boolean startPrologEngine() {
 		if (prologProcess != null) {
@@ -183,7 +183,7 @@ public class PrologController {
 				 * Verwendeten Initialisierungsparameter des SWI-Prolog
 				 * Interpreters. -s <file> Angabe der Datei zur Initialisierung
 				 * des Interperters. -q (auch -quiet) unterbindet Ausgabe
-				 * zusätzlicher Informationen -f none -> verwende keine
+				 * zusÃ¤tzlicher Informationen -f none -> verwende keine
 				 * -default-Initialisierungsdatei beim Start des Interpreters.
 				 */
 				String initArgs = " -s " + s + " -q -f none -nosignals -tty";
@@ -281,16 +281,16 @@ public class PrologController {
 		}
 
 		/*
-		 * Falls die Prolog-Engine nicht mehr läuft, starte diese neu und
-		 * initialisiere auch die übrigen Komponenten..
+		 * Falls die Prolog-Engine nicht mehr lÃ¤uft, starte diese neu und
+		 * initialisiere auch die Ã¼brigen Komponenten..
 		 */
 		if (!isRunning) {
 			prologEngineStarted = false;
 			boolean engineStarted = startPrologEngine();
 			if (engineStarted) {
-				// Initialisiere bzw. setze zurück die PrologKonsole.
+				// Initialisiere bzw. setze zurÃ¼ck die PrologKonsole.
 				PrologKonsole.get().reset();
-				// Warte bis der SWIProlog-Banner vollständig eingeblendet ist.
+				// Warte bis der SWIProlog-Banner vollstÃ¤ndig eingeblendet ist.
 				PrologKonsole.get().getHelperThread().waitForBunner();
 				// Importiere die Basis-Befehle des Hamsters.
 				PrologHamster.get().initPrologHamster();
@@ -303,7 +303,7 @@ public class PrologController {
 	}
 
 	/**
-	 * Vor der Auführung einer jeden neuen Query, sollte gewartet werden bis die
+	 * Vor der AufÃ¼hrung einer jeden neuen Query, sollte gewartet werden bis die
 	 * bisherige Query, falls vorhanden, beendet ist.
 	 */
 	public HashMap<String, String> execute(String command) {
@@ -331,7 +331,7 @@ public class PrologController {
 			return resultMap;
 		}
 
-		// Warte bis diese Query ausgeführt ist.
+		// Warte bis diese Query ausgefÃ¼hrt ist.
 		try {
 			synchronized (prologQuery) {
 				// System.out.println("PC: warte auf die querry " +
@@ -359,10 +359,10 @@ public class PrologController {
 
 	/**
 	 * Behandelt die Ausgaben des Prologinterpreters. Dies wird dadurch
-	 * unterstützt dass die Ausgabezeilen von Prolog je nach aktuellem Kontext
-	 * mit entsprechenden Zeilenpräfixen versehen sind. Danach kann der
+	 * unterstÃ¼tzt dass die Ausgabezeilen von Prolog je nach aktuellem Kontext
+	 * mit entsprechenden ZeilenprÃ¤fixen versehen sind. Danach kann der
 	 * Controller die Ausgabe leichter interpretieren und entsprechende Aktionen
-	 * ausführen..
+	 * ausfÃ¼hren..
 	 */
 	public void handlePrologOutput(String line,
 			boolean putLineBreakAtEndOfLine, String nextLine) {
@@ -372,10 +372,10 @@ public class PrologController {
 
 		/*
 		 * Reagiere auf die Prolog-Ausgaben anhand den zuvor in der
-		 * 'message_hook.pl' definierten Schlüsselwörtern. Reagiere aber nicht
+		 * 'message_hook.pl' definierten SchlÃ¼sselwÃ¶rtern. Reagiere aber nicht
 		 * darauf, wenn gerade der Inhalt der 'message_hook.pl'-Datei, bei einem
 		 * 'listing'-Befehl beispielsweise, selbst auf den user_output geleitet
-		 * wurde. In der 'message_hook.pl' ist vor jedem Schlüsselwort der
+		 * wurde. In der 'message_hook.pl' ist vor jedem SchlÃ¼sselwort der
 		 * String "severity_prefix" plaziert. Dies kann nachfolgend abgefangen
 		 * werden.
 		 */
@@ -387,14 +387,14 @@ public class PrologController {
 				PrologKonsole.get().showPrologKonsole();
 			}
 		}
-		// Verarbeite aktuelle Zeile anhand der vordefinierten Präfixe.
+		// Verarbeite aktuelle Zeile anhand der vordefinierten PrÃ¤fixe.
 		else {
 			if (line.startsWith("SILENT:")) {
 				line = line.substring(line.indexOf("SILENT: ") + 8);
 				// System.out.println("betrete block SILENT");
 
 				/*
-				 * Prüfe nach, ob der'trace'- oder 'debug'-Modus sich geändert
+				 * PrÃ¼fe nach, ob der'trace'- oder 'debug'-Modus sich geÃ¤ndert
 				 * hat.
 				 */
 				if (line.contains("Trace mode")) {
@@ -432,7 +432,7 @@ public class PrologController {
 				// System.out.println("betrete block INFO");
 
 				/*
-				 * Solle die Ausführung der Query abgebrochen sein, muss dies an
+				 * Solle die AusfÃ¼hrung der Query abgebrochen sein, muss dies an
 				 * den PrologController-Thread weitergereicht werden.
 				 */
 				if (line.contains("Execution Aborted")) {
@@ -446,7 +446,7 @@ public class PrologController {
 				}
 				/*
 				 * Mit dem Kommando 'break' kann der break-level in der
-				 * PrologEngine erhöht werden. Für die entsprechend korrekte
+				 * PrologEngine erhÃ¶ht werden. FÃ¼r die entsprechend korrekte
 				 * Darstellung in der PrologKonsole muss die break-level
 				 * Variable inkrementiert werden.
 				 */
@@ -505,7 +505,7 @@ public class PrologController {
 
 				if (showOutput && showBanner) {
 					// Blende die Hinweise auf die Hilfe aus, da diese nicht
-					// verfügbar sind.
+					// verfÃ¼gbar sind.
 					// if(!line.contains("help") && !line.equals(lastAddedLine))
 					// if( !line.contains("help") && line.length() != 0 &&
 					// !line.equals("BANNER:"))
@@ -553,7 +553,7 @@ public class PrologController {
 				 * sich dabei bei der aktuellen Query um eine aus dem
 				 * Hamstersimulator (und nicht durch die PrologKonsole)
 				 * gesendete Abfrage. In diesem Fall ist es notwendig eine
-				 * entsprechende Fehlermeldung für den Benutzer einzublenden.
+				 * entsprechende Fehlermeldung fÃ¼r den Benutzer einzublenden.
 				 */
 				if (prologQuery != null) {
 					// Konvertiere den absoluten Pfad zur Datei in einen
@@ -583,7 +583,7 @@ public class PrologController {
 
 				/*
 				 * Fehlermeldungen sollten immer auf der Konsole ausgegeben
-				 * werden, unabhänging davon, welchen Wert die
+				 * werden, unabhÃ¤nging davon, welchen Wert die
 				 * 'showOutput'-Variable hat.
 				 */
 				// System.out.println(line);
@@ -607,7 +607,7 @@ public class PrologController {
 				}
 			}
 			/*
-			 * Sonstige Ausgaben: Dazu gehören auch die Statusmeldungen zur
+			 * Sonstige Ausgaben: Dazu gehÃ¶ren auch die Statusmeldungen zur
 			 * einer Query ('true.', 'false.')
 			 */
 			else if (line.contains("OTHER:")) {
@@ -633,7 +633,7 @@ public class PrologController {
 				}
 
 				/*
-				 * Im Trace-Mode macht plcon merkwürdigerweise hin und wieder
+				 * Im Trace-Mode macht plcon merkwÃ¼rdigerweise hin und wieder
 				 * '^'-Zeichen der Ausgabe hinzu. Bei plwin sind die aber nicht
 				 * dabei. An dieser Stelle sollen diese ausgefiltert werden.
 				 */
@@ -643,17 +643,17 @@ public class PrologController {
 
 				if (showOutput) {
 					/*
-					 * Führe nachfolgend einige Umformatierungen der
-					 * Prolog-Ausgaben durch und leite diese anschließend an die
+					 * FÃ¼hre nachfolgend einige Umformatierungen der
+					 * Prolog-Ausgaben durch und leite diese anschlieÃŸend an die
 					 * PrologKonsole weiter.
 					 */
 					String preLineBreak = "", lineBreak = "", questionMark = "";
 
 					/*
 					 * Sollte eine Zeile ein "=", ein 'true' oder 'false' (ohne
-					 * einen abschließenden Punkt) oder ein '?' aufweisen, so
+					 * einen abschlieÃŸenden Punkt) oder ein '?' aufweisen, so
 					 * handelt es sich hierbei um eine Frage seitens der
-					 * Prolog-Engine. Füge nachfolgend, zur Verdeutlichung
+					 * Prolog-Engine. FÃ¼ge nachfolgend, zur Verdeutlichung
 					 * diesen Umstands, falls notwendig, ein Fragezeichen am
 					 * Ende der aktuellen Zeile hinzu.
 					 */
@@ -668,7 +668,7 @@ public class PrologController {
 					 * runden Klammer abgeschlossen sein, so handelt es sich
 					 * hier um eine normale, in sich abgeschlossene,
 					 * Ausgabe-Zeile. Am Ende der aktuellen Zeile wird daher ein
-					 * LineBreak hinzugefügt.
+					 * LineBreak hinzugefÃ¼gt.
 					 */
 					else if (line.endsWith(".") || line.endsWith(")")
 							|| (line.contains("[") && line.contains("]")) // alternatives
@@ -746,10 +746,10 @@ public class PrologController {
 			}
 			/*
 			 * Reagiere nachfolgend auf die Prolog-Ausgaben OHNE einen explizit
-			 * vorangestellten Schlüsselwort.
+			 * vorangestellten SchlÃ¼sselwort.
 			 */
 			else {
-				// System.out.println("betrete block OHNE PRÄFIX..");
+				// System.out.println("betrete block OHNE PRÃ„FIX..");
 
 				/*
 				 * Handelt es sich dabei um ein Hamsterbefehl?
@@ -757,11 +757,11 @@ public class PrologController {
 				if (line.startsWith("prologhamster:")
 						&& !line.contains("write")) {
 					/*
-					 * Nach der Ausführung eines jeden Hamsterbefehls erwartet
-					 * der Prolog- Interpreter ein Rückgabewert (bzw. ein Term).
+					 * Nach der AusfÃ¼hrung eines jeden Hamsterbefehls erwartet
+					 * der Prolog- Interpreter ein RÃ¼ckgabewert (bzw. ein Term).
 					 * In unseren Fall wird dies entweder ein 'true.' oder ein
 					 * 'false.' sein. Ein 'true.' sollte signalisieren, dass die
-					 * Ausführung des Hamsterbefehls ohne eine Exception
+					 * AusfÃ¼hrung des Hamsterbefehls ohne eine Exception
 					 * erfolgte. Ein 'false.' signalisiert wiederum die Tatsache
 					 * einer im Nachhinein abgefangener Exception.
 					 */
@@ -784,10 +784,10 @@ public class PrologController {
 					}
 				}
 				/*
-				 * Zum Warten auf die Ausführung eines Hamsterbefehls wird auf
+				 * Zum Warten auf die AusfÃ¼hrung eines Hamsterbefehls wird auf
 				 * Prolog-Seite das 'read(Term)'-Kommando verwendet. Dieses
 				 * macht aber automatisch eine "|:"-Ausgabe auf die Konsole.
-				 * Damit der Benutzer zuvor erwähnte Ausgabe an dieser Stelle
+				 * Damit der Benutzer zuvor erwÃ¤hnte Ausgabe an dieser Stelle
 				 * nicht sieht, wird diese nachfolgend abgefangen.
 				 */
 				else if (line.contains("|:")) {
@@ -796,14 +796,14 @@ public class PrologController {
 					 * handelt es sich um ein hamsterbefehl, worauf PrologEngine
 					 * eine Eingabe auf die in der Implementierung des
 					 * Hamsterbefehls integriertes read(status). Das "|:" sollte
-					 * in diesem Fall bei der Aktionsausführung nicht auf der
+					 * in diesem Fall bei der AktionsausfÃ¼hrung nicht auf der
 					 * Konsole eingeblendet werden, da die Eingabe automatisch
 					 * vom PrologController geschieht und der Benutzer in diesem
 					 * Fall ganz unbeteiligt ist.. Anderenfalls hat die
 					 * PrologEngine offensichtlich in den inter- aktiven Modus
 					 * geschaltet. Dann muss nachfolgend die PrologKonsole in
 					 * den Vorder- grund geschafft werden, damit der Benutzer
-					 * seine Eingaben tätigen kann.
+					 * seine Eingaben tÃ¤tigen kann.
 					 */
 					if (lastHandledOutputLine.startsWith("prologhamster:")
 							&& !lastHandledOutputLine.contains("write")) {
@@ -811,7 +811,7 @@ public class PrologController {
 					}
 					/*
 					 * Andernfalls wird mit diesem Token der interaktive Modus
-					 * eingeleitet, worauf die PrologKonsole für
+					 * eingeleitet, worauf die PrologKonsole fÃ¼r
 					 * Benutzereingaben in den Vordergrund gelegt werden sollte.
 					 */
 					else {
@@ -822,7 +822,7 @@ public class PrologController {
 					}
 				}
 				/*
-				 * Alle übrigen Ausgaben sollten einfach direkt an die
+				 * Alle Ã¼brigen Ausgaben sollten einfach direkt an die
 				 * PrologKonsole weitergereicht werden.
 				 */
 				else {
@@ -850,7 +850,7 @@ public class PrologController {
 								PrologKonsole.get().addLine(tab + line);
 							}
 
-							// Nach einem Fehler lasse am Ende den Query-Präfix
+							// Nach einem Fehler lasse am Ende den Query-PrÃ¤fix
 							// einblenden..
 							if (errorOccured && nextLine == null) {
 								PrologKonsole.get().getHelperThread()
@@ -874,7 +874,7 @@ public class PrologController {
 
 	private void updateSettings() {
 		/*
-		 * Nach einer abgeschlossenen Querry soll der Error-Flag zurückgesetzt
+		 * Nach einer abgeschlossenen Querry soll der Error-Flag zurÃ¼ckgesetzt
 		 * werden.
 		 */
 		if (PrologKonsole.get().getLastAddedLine().contains("?-")) {
@@ -883,7 +883,7 @@ public class PrologController {
 	}
 
 	/**
-	 * Erstellt eine temporäre Datei zur initialisierung des
+	 * Erstellt eine temporÃ¤re Datei zur initialisierung des
 	 * Prolog-Interpreters.
 	 * 
 	 * @return Pfad zur erstellten Initialisierungs-Datei.
@@ -988,7 +988,7 @@ public class PrologController {
 	}
 
 	/**
-	 * Liefert die die Referenz auf den Prolog-Prozess zurück.
+	 * Liefert die die Referenz auf den Prolog-Prozess zurÃ¼ck.
 	 */
 	public Process getPrologProcess() {
 		return prologProcess;

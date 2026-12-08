@@ -3,7 +3,7 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /**
  * @author chris 
  * 
- * Animationsdaten für Objekte.
+ * Animationsdaten fÃ¼r Objekte.
  */
 
 
@@ -29,7 +29,7 @@ public class Animation {
 		
 		this(a.getName());
 		
-		this.obj = a.getObj(); // das wird übernommen
+		this.obj = a.getObj(); // das wird Ã¼bernommen
 		
 		this.successor = a.getSuccessorID();
 		this.switchNextTo = a.getSwitchNextTo();
@@ -83,7 +83,7 @@ public class Animation {
 	}
 	
 	public int getNextKeyFrame() {
-		// schwerer, denn hier müssen ggf. aniwechsel betrachtet werden:
+		// schwerer, denn hier mÃ¼ssen ggf. aniwechsel betrachtet werden:
 
 		// falls wir als nextes hier rausspringen werden, liefern wir den ersten
 		// frame
@@ -102,7 +102,7 @@ public class Animation {
 			if (this.successor == -1) { // aha, wir loopen.
 				tempNewKeyframeID = 0;	
 			} else { 
-				// aha, wir sind zuende und springen zum planmäßigen
+				// aha, wir sind zuende und springen zum planmÃ¤ÃŸigen
 				// nachfolger:
 				Animation s = this.obj.getAnimation(this.successor);			
 				

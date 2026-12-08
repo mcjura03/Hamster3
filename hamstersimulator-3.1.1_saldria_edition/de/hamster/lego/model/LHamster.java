@@ -5,7 +5,7 @@ import de.hamster.workbench.Workbench;
 
 
 /**
- * Diese Klasse ermöglicht es, Lego-Hamster Programme auch im Simulator zu 
+ * Diese Klasse ermÃ¶glicht es, Lego-Hamster Programme auch im Simulator zu 
  * starten. 
  * Ist identisch mit der Klasse IHamster, bis auf die Ein- und Ausgabemethoden.
  * Sie erbt aber nicht von dieser, da sie die Methoden im Simulationsmodel selbst 

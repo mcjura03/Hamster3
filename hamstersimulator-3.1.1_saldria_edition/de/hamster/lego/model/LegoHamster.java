@@ -11,9 +11,9 @@
 //
 ///**
 // * Von dieser Klasse erbt das Hamster-Programm, das auf den NXT-Baustein geladen
-// * werden soll. Da leJOS NXJ zum gegenw�rtigen Zeitpunkt (0.4 Beta) noch keine
-// * GarbageCollection unterst�tzt und um das Datenvolumen m�glichst gering zu
-// * halten, sind alle Variablen, die f�r den Betrieb unerl�sslich sind, global
+// * werden soll. Da leJOS NXJ zum gegenwärtigen Zeitpunkt (0.4 Beta) noch keine
+// * GarbageCollection unterstützt und um das Datenvolumen möglichst gering zu
+// * halten, sind alle Variablen, die für den Betrieb unerlässlich sind, global
 // * definiert.
 // * 
 // * @author Christian
@@ -21,7 +21,7 @@
 //public class LegoHamster {
 //
 //	/*
-//	 * Der Ber�hrungssensor.
+//	 * Der Berührungssensor.
 //	 */
 //	TouchSensor touch = new TouchSensor(SensorPort.S1);
 //
@@ -41,12 +41,12 @@
 //	Pilot pilot = new Pilot(54, 115, Motor.B, Motor.A);
 //
 //	/*
-//	 * Wert f�r den Mittelpunkt
+//	 * Wert für den Mittelpunkt
 //	 */
 //	final int BLACK = 39;
 //
 //	/*
-//	 * Wert f�r die Hintergrundsfl�che
+//	 * Wert für die Hintergrundsfläche
 //	 */
 //	final int WHITE = 52;
 //
@@ -285,7 +285,7 @@
 //		}
 //		pilot.stop();
 //		pilot.travel(-70);
-//		Motor.C.rotate(70); // Greifer �ffnen
+//		Motor.C.rotate(70); // Greifer Öffnen
 //		pilot.travel(-80);
 //		// Greifer schliessen
 //		Motor.C.setSpeed(300);
@@ -309,7 +309,7 @@
 //	}
 //
 //	public void _intern_take_corn_003() {
-//		Motor.C.rotate(70); // Greifer �ffnen
+//		Motor.C.rotate(70); // Greifer Öffnen
 //		pilot.setSpeed(300);
 //		pilot.forward();
 //		while (!touch.isPressed()) {

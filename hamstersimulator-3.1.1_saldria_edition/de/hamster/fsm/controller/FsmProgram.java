@@ -29,7 +29,7 @@ import de.hamster.fsm.view.NoTransitionFoundException;
 import de.hamster.workbench.Workbench;
 
 /**
- * Ein FSMProgramm stellt eine interne Repräsentation eines endlichen Automaten
+ * Ein FSMProgramm stellt eine interne ReprÃ¤sentation eines endlichen Automaten
  * dar
  * 
  * @author dibo
@@ -71,7 +71,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des übergebenen
+	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des Ã¼bergebenen
 	 * FSM-Programms
 	 * 
 	 * @param p
@@ -96,7 +96,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des übergebenen
+	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des Ã¼bergebenen
 	 * FSM-Programms
 	 * 
 	 * @param p
@@ -109,7 +109,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Ausführung des Programms
+	 * AusfÃ¼hrung des Programms
 	 */
 	@Override
 	public void run() {
@@ -134,7 +134,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * wird aufgerufen, wenn der Nutzer den Stopp-Button gedrückt hat
+	 * wird aufgerufen, wenn der Nutzer den Stopp-Button gedrÃ¼ckt hat
 	 */
 	public synchronized void stopProgram() {
 		this.notify();
@@ -142,14 +142,14 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * wird aufgerufen, wenn der Nutzer den Pause-Button gedrückt hat
+	 * wird aufgerufen, wenn der Nutzer den Pause-Button gedrÃ¼ckt hat
 	 */
 	public synchronized void pauseProgram() {
 		isPaused = true;
 	}
 
 	/**
-	 * wird aufgerufen, wenn der Nutzer den Resume-Button gedrückt hat
+	 * wird aufgerufen, wenn der Nutzer den Resume-Button gedrÃ¼ckt hat
 	 */
 	public synchronized void resumeProgram() {
 		isPaused = false;
@@ -157,7 +157,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * wird aufgerufen, wenn der Nutzer den Step-Button gedrückt hat
+	 * wird aufgerufen, wenn der Nutzer den Step-Button gedrÃ¼ckt hat
 	 */
 	public synchronized void stepInto() {
 		this.notify();
@@ -165,7 +165,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * muss in allen Fällen aufgerufen werden, in denen das Programm beendet
+	 * muss in allen FÃ¤llen aufgerufen werden, in denen das Programm beendet
 	 * wird
 	 * 
 	 * @param hamster
@@ -197,7 +197,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Gibt zurück, ob das Programm gestoppt wurde
+	 * Gibt zurÃ¼ck, ob das Programm gestoppt wurde
 	 * @return
 	 */
 	public synchronized boolean isStopped() {
@@ -205,10 +205,10 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Konvertiert das FSM-Programm in ein äquivalentes imperatives
+	 * Konvertiert das FSM-Programm in ein Ã¤quivalentes imperatives
 	 * Java-Hamster-Programm und liefert hierzu den Quellcode
 	 * 
-	 * @return Quellcode des äquivalenten imperativen Java-Hamster-Programms
+	 * @return Quellcode des Ã¤quivalenten imperativen Java-Hamster-Programms
 	 */
 	public String getSourceCode() {
 		
@@ -217,7 +217,7 @@ public class FsmProgram extends Thread {
 
 		StringBuffer buffer = new StringBuffer();
 		
-		//Zustände definieren
+		//ZustÃ¤nde definieren
 		buffer.append("int[] zustaende = {");
 		for(StateObject state : this.states) {
 			buffer.append(this.states.indexOf(state) + 1);
@@ -233,7 +233,7 @@ public class FsmProgram extends Thread {
 		}
 		buffer.append("};" + NEWLINE);
 		
-		//Endzustände definieren
+		//EndzustÃ¤nde definieren
 		buffer.append("int[] endZustaende = {");
 		for(Integer stateName : finalStateList) {
 			buffer.append(stateName);
@@ -253,7 +253,7 @@ public class FsmProgram extends Thread {
 		buffer.append("boolean istNichtdeterministisch = " + this.isNondeterministic + ";" + 
 		    NEWLINE + NEWLINE);
 		
-		//Variablen zur temporären Speicherung von Zuständen
+		//Variablen zur temporÃ¤ren Speicherung von ZustÃ¤nden
 		buffer.append("int[] zustandsUebergaenge;" + NEWLINE);
 		buffer.append("int anzahlMoeglicherUebergaenge = 0;" + NEWLINE);
 		buffer.append("int aktuellerUebergang = 0;" + NEWLINE + NEWLINE);
@@ -265,7 +265,7 @@ public class FsmProgram extends Thread {
 		buffer.append(LINEFEED + LINEFEED + "schreib(\"kein Startzustand definiert\");" + NEWLINE);
 		buffer.append(LINEFEED + "}" + NEWLINE);
 		
-		//Zustandsübergänge definieren
+		//ZustandsÃ¼bergÃ¤nge definieren
 		buffer.append(LINEFEED + "while (aktuellerUebergang != -1) {" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + "anzahlMoeglicherUebergaenge = 0;" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + "switch (aktuellerZustand) {" + NEWLINE);
@@ -299,14 +299,14 @@ public class FsmProgram extends Thread {
 		buffer.append(LINEFEED + LINEFEED +
 				"} else {" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + LINEFEED +
-				"schreib(\"Fehler: keinen �bergang gefunden!\");" + NEWLINE);
+				"schreib(\"Fehler: keinen Übergang gefunden!\");" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + "}" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + "aktuellerUebergang = -1;" + NEWLINE);
 		buffer.append(LINEFEED + "} else if (anzahlMoeglicherUebergaenge > 1) {" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED +
 				"if (!istNichtdeterministisch) {" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + LINEFEED +
-				"schreib(\"Es wurden mehrere ausf�hrbare Transitionen" +
+				"schreib(\"Es wurden mehrere ausführbare Transitionen" +
 				" gefunden, obwohl der Automat als deterministisch eingestellt ist.\");" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED + LINEFEED + "aktuellerUebergang = -1;" + NEWLINE);
 		buffer.append(LINEFEED + LINEFEED +
@@ -326,7 +326,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Erstellt aus der übergebenen Datei ein FSM-Programm
+	 * Erstellt aus der Ã¼bergebenen Datei ein FSM-Programm
 	 * 
 	 * @param xmlFile
 	 *            eine XML-Datei mit einem abgespeicherten FSM-Programm
@@ -360,7 +360,7 @@ public class FsmProgram extends Thread {
 				this.isNondeterministic = Boolean.parseBoolean(typeOfFsmElement.getTextContent());
 			}
 			
-			//Zustände parsen
+			//ZustÃ¤nde parsen
 			NodeList statesList = doc.getElementsByTagName("state");
 			for (int i=0; i<statesList.getLength(); i++) {
 				Element stateElement = (Element)statesList.item(i);
@@ -413,7 +413,7 @@ public class FsmProgram extends Thread {
 					= (Element) transistionElement.getElementsByTagName("descriptions").item(0);
 				transistion.loadProgramm(descriptionsElement);
 
-				//zum Zustand hinzufügen
+				//zum Zustand hinzufÃ¼gen
 				if(fromState != null) {
 					fromState.addTransition(transistion);
 				}
@@ -453,8 +453,8 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Interne Generierung der XML-Tags für den endlichen Automaten
-	 * sowie dessen Zustände und Transistionen
+	 * Interne Generierung der XML-Tags fÃ¼r den endlichen Automaten
+	 * sowie dessen ZustÃ¤nde und Transistionen
 	 * @param writer der XMLStreamWriter, indem die XML Datei aufbereitet wird
 	 * @throws XMLStreamException 
 	 * @throws NoTransistionInputDefinedException 
@@ -477,7 +477,7 @@ public class FsmProgram extends Thread {
 		writer.writeCharacters(NEWLINE);
 		writer.writeCharacters(LINEFEED);
 		
-		//Nun werden die einzelnen Zustände und dazugehörige Transistionen eingefügt
+		//Nun werden die einzelnen ZustÃ¤nde und dazugehÃ¶rige Transistionen eingefÃ¼gt
 		Iterator<StateObject> statesIterator = this.states.iterator();
 		StateObject temp = null;
 		while(statesIterator.hasNext()) {
@@ -485,7 +485,7 @@ public class FsmProgram extends Thread {
 			temp.toXML(writer);
 		}
 
-		//Nun werden die einzelnen Kommentare eingefügt
+		//Nun werden die einzelnen Kommentare eingefÃ¼gt
 		Iterator<CommentObject> commentsIterator = this.comments.iterator();
 		CommentObject tempComment = null;
 		while(commentsIterator.hasNext()) {
@@ -495,12 +495,12 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Ab hier folgen Methoden für den endlichen Automaten.
+	 * Ab hier folgen Methoden fÃ¼r den endlichen Automaten.
 	 */
 
 	/**
-	 * Fügt einen neuen Zustand hinzu und vergibt dabei einen Default-Namen.
-	 * @param state Zustand, der hinzugefügt werden soll.
+	 * FÃ¼gt einen neuen Zustand hinzu und vergibt dabei einen Default-Namen.
+	 * @param state Zustand, der hinzugefÃ¼gt werden soll.
 	 */
 	public void addState(StateObject state) {
 		state.setName("z" + this.numberingOfStates);
@@ -513,7 +513,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Gibt alle Zustände zurück, die der Automat beinhaltet.
+	 * Gibt alle ZustÃ¤nde zurÃ¼ck, die der Automat beinhaltet.
 	 * @return
 	 */
 	public CopyOnWriteArrayList<StateObject> getAllStates() {
@@ -521,8 +521,8 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Löscht einen Zustand, sofern er nicht der Initial-Zustand ist.
-	 * @param state Zustand, der gelöscht werden soll.
+	 * LÃ¶scht einen Zustand, sofern er nicht der Initial-Zustand ist.
+	 * @param state Zustand, der gelÃ¶scht werden soll.
 	 */
 	public void removeState(StateObject state) {
 		if(!this.startState.equals(state) && !state.isInitial()) {
@@ -531,7 +531,7 @@ public class FsmProgram extends Thread {
 			SwingUtilities.invokeLater(new Runnable() {
 				public void run() {
 					JOptionPane.showMessageDialog(null, "Der Startzustand kann nicht"
-							+ " gel�scht werden!","Endlicher Automat-Exception", 
+							+ " gelöscht werden!","Endlicher Automat-Exception", 
 							JOptionPane.ERROR_MESSAGE, null);
 				}
 			});
@@ -539,8 +539,8 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Setzt die Position in der Liste neu für einen State
-	 * @param state State, für den die Position neu gesetzt werden soll.
+	 * Setzt die Position in der Liste neu fÃ¼r einen State
+	 * @param state State, fÃ¼r den die Position neu gesetzt werden soll.
 	 */
 	public void updateStatePositionInStateList(StateObject state) {
 		int index = this.states.lastIndexOf(state);
@@ -551,7 +551,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Gibt den Startzustand zurück.
+	 * Gibt den Startzustand zurÃ¼ck.
 	 * @return
 	 */
 	public StateObject getStartState() {
@@ -567,15 +567,15 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Fügt einen neuen Kommentar dem Automaten hinzu.
-	 * @param newComment Kommentar, der hinzugefügt werden soll.
+	 * FÃ¼gt einen neuen Kommentar dem Automaten hinzu.
+	 * @param newComment Kommentar, der hinzugefÃ¼gt werden soll.
 	 */
 	public void addComment(CommentObject newComment) {
 		this.comments.add(newComment);	
 	}
 
 	/**
-	 * Gibt alle Kommentare des Automaten zurück.
+	 * Gibt alle Kommentare des Automaten zurÃ¼ck.
 	 * @return
 	 */
 	public CopyOnWriteArrayList<CommentObject> getAllComments() {
@@ -583,16 +583,16 @@ public class FsmProgram extends Thread {
 	}
 	
 	/**
-	 * Löscht einen Kommentar.
-	 * @param comment Kommentar, der gelöscht werden soll.
+	 * LÃ¶scht einen Kommentar.
+	 * @param comment Kommentar, der gelÃ¶scht werden soll.
 	 */
 	public void removeComment(CommentObject comment) {
 		this.comments.remove(comment);
 	}
 
 	/**
-	 * Setzt die Position in der Liste neu für einen Comment
-	 * @param comment Comment, für den die Position neu gesetzt werden soll.
+	 * Setzt die Position in der Liste neu fÃ¼r einen Comment
+	 * @param comment Comment, fÃ¼r den die Position neu gesetzt werden soll.
 	 */
 	public void updateStatePositionInCommentList(CommentObject comment) {
 		int index = this.comments.lastIndexOf(comment);
@@ -603,7 +603,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Gibt den momentanen Zustand zurück.
+	 * Gibt den momentanen Zustand zurÃ¼ck.
 	 * @return
 	 */
 	public StateObject getCurrentState() {
@@ -642,7 +642,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Gibt zurück, ob es sich um einen nichtdeterministischen Automaten handelt.
+	 * Gibt zurÃ¼ck, ob es sich um einen nichtdeterministischen Automaten handelt.
 	 * @return true, wenn der Automat nichtdeterministisch ist.
 	 */
 	public boolean isNondeterministic() {
@@ -650,7 +650,7 @@ public class FsmProgram extends Thread {
 	}
 
 	/**
-	 * Setzt ein Object als UpdateHandler für dieses FsmProgramm
+	 * Setzt ein Object als UpdateHandler fÃ¼r dieses FsmProgramm
 	 * @param object
 	 */
 	public void setUpdateHandler(UpdateHandler object) {
@@ -658,7 +658,7 @@ public class FsmProgram extends Thread {
 	}
 	
 	/**
-	 * Der UpdateHandler wird davon informatiert, dass sich etwas verändert hat.
+	 * Der UpdateHandler wird davon informatiert, dass sich etwas verÃ¤ndert hat.
 	 */
 	public void updateUpdateHandler() {
 		this.updateHandler.updateObject();

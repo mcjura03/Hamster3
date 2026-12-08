@@ -36,7 +36,7 @@ public class WhileObject extends ControlObject {
 			if (!bool)
 				break;
 
-			// Schleife ausführen
+			// Schleife ausfÃ¼hren
 			if (childs.get(1) != null)
 				childs.get(1).perform(program);
 		}

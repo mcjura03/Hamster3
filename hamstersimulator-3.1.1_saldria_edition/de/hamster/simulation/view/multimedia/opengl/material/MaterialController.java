@@ -11,10 +11,10 @@ import com.jogamp.opengl.util.texture.*;
 /**
  * @author chris
  *
- * Verwaltet die Materialien. Wichtig für das Laden der Texturen, 
+ * Verwaltet die Materialien. Wichtig fÃ¼r das Laden der Texturen, 
  * das nicht zu jedem Zeitpunkt, sondern nur innerhalb eines GL-Kontextes 
  * geschehen darf. Darum werden Materialien mit ihren Texturen erst nur
- * "angefordert" und später dann von der korrekten Stelle aus geladen
+ * "angefordert" und spÃ¤ter dann von der korrekten Stelle aus geladen
  */
 public class MaterialController {
 
@@ -64,7 +64,7 @@ public class MaterialController {
 		return this.textures.size()-1;
 	}
 	
-	// wir können die texturen nicht an beliebigen zeitpunkten laden,
+	// wir kÃ¶nnen die texturen nicht an beliebigen zeitpunkten laden,
 	// daher markieren wir zu ladende texturen und erledigen es dann
 	// sobald wie ein opengl-handle haben, innerhalb eines draw-callbacks:
 	public void requestMaterial(Material m) {
@@ -132,11 +132,11 @@ public class MaterialController {
 
         GL gl = gld.getGL();
         
-        // das kümmert sich darum, und schaltet auch nur die benötigte Anzahl an Units an:
+        // das kÃ¼mmert sich darum, und schaltet auch nur die benÃ¶tigte Anzahl an Units an:
         
         if (this.useVeryOldGraphicMode) {
         	
-            // falls der index gültig ist:
+            // falls der index gÃ¼ltig ist:
         	if (mainTex < set.length) {
         		gl.glEnable(GL.GL_TEXTURE_2D);
         		this.textures.get(set[mainTex]).useTexture(gld);
@@ -164,7 +164,7 @@ public class MaterialController {
     
     
     
-    // durch umstellung auf vertex array so nicht mehr benötigt:
+    // durch umstellung auf vertex array so nicht mehr benÃ¶tigt:
     public void setTextureCoordinates(GL2 gl2, int textureUnit, int mainTextureID, float s, float t) {
     	   	
     	if (this.useVeryOldGraphicMode) {

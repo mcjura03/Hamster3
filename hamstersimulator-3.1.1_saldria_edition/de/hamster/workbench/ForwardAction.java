@@ -26,7 +26,7 @@ public class ForwardAction extends AbstractAction {
 
 	/**
 	 * Mit diesem Konstructor wird eine ForwardAction erzeugt. Ihr wird der
-	 * Schluessel aus dem ResourceBundle und ein commandKey uebergeben. Über den
+	 * Schluessel aus dem ResourceBundle und ein commandKey uebergeben. Ãœber den
 	 * commandKey kann eine ausgeloeste Action nachher vom ActionListener
 	 * identifiziert werden.
 	 * 

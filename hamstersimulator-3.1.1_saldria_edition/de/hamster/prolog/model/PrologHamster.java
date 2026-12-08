@@ -13,9 +13,9 @@ import de.hamster.simulation.model.Terrain;
 import de.hamster.workbench.Workbench;
 
 /**
- * Diese Klasse repräsentiert einen Prolog-Hamster. Sie implementiert alle 
- * Basisbefehle des Hamsters und stellt diese dem Programmierer zur Verfügung.
- * Es kann ausschließlich nur ein einziger Prolog-Hamster (Instanz) zur selben
+ * Diese Klasse reprÃ¤sentiert einen Prolog-Hamster. Sie implementiert alle 
+ * Basisbefehle des Hamsters und stellt diese dem Programmierer zur VerfÃ¼gung.
+ * Es kann ausschlieÃŸlich nur ein einziger Prolog-Hamster (Instanz) zur selben
  * Zeit existieren. 
  */
 public class PrologHamster extends Hamster
@@ -47,8 +47,8 @@ public class PrologHamster extends Hamster
 	
 	/**
 	 * Initialisiert den Prolog-Hamster. Nach dem Laden der Prologbasierten Implementierungen der
-	 * Hamsterbefehle und dem Aufrähmen in der Prolog-Datenbank erfolgt der Export des aktuellen
-	 * Hamster-Territoriums ins Prolog. Jegliche Konsolen-Ausgaben während der Export-Aktion
+	 * Hamsterbefehle und dem AufrÃ¤hmen in der Prolog-Datenbank erfolgt der Export des aktuellen
+	 * Hamster-Territoriums ins Prolog. Jegliche Konsolen-Ausgaben wÃ¤hrend der Export-Aktion
 	 * werden ausgeblendet.
 	 */
 	public void initPrologHamster()
@@ -78,7 +78,7 @@ public class PrologHamster extends Hamster
 	 * Termen zur Prolog-Engine. Darauffolgend wird das Prolog-Programm des
 	 * Nutzers eingelesen und die main-Klausel des Programms aufgerufen. 
 	 * 
-	 * @param file Hamsterfile vom Typ 'PROLOGPROGRAMM', welches ausgeführt werden soll.
+	 * @param file Hamsterfile vom Typ 'PROLOGPROGRAMM', welches ausgefÃ¼hrt werden soll.
 	 */
 	public void start(HamsterFile file)
 	{	
@@ -112,10 +112,10 @@ public class PrologHamster extends Hamster
 	}
 	
 	/**
-	 * Ermöglicht von der Prolog-Engine aus ein Hamsterbefehl mit Exception-Handling
-	 * auszuführen. Die eventuell Aufgetretenen exceptions werden selbst nicht weiter 
+	 * ErmÃ¶glicht von der Prolog-Engine aus ein Hamsterbefehl mit Exception-Handling
+	 * auszufÃ¼hren. Die eventuell Aufgetretenen exceptions werden selbst nicht weiter 
 	 * an Prolog gereicht. Es wird lediglich ein boolean, als Statuswert der Aktions-
-	 * ausführung zurückgegeben.
+	 * ausfÃ¼hrung zurÃ¼ckgegeben.
 	 * 
 	 * @param befehl Stringdarstellung des Hamsterbefehls: (vor,nimm,gibm,linksUm,kornDa,maulLeer).
 	 */
@@ -171,8 +171,8 @@ public class PrologHamster extends Hamster
 	
 	/**
 	 * Exportiert das im Hamster-Simulator angezeiges Territorium ins Prolog. 
-	 * Dabei werden werden unterschiedliche Prädikate der Prolog-Datenbank
-	 * hinzugefügt.
+	 * Dabei werden werden unterschiedliche PrÃ¤dikate der Prolog-Datenbank
+	 * hinzugefÃ¼gt.
 	 */
 	public void exportTerrain() {
 		
@@ -214,7 +214,7 @@ public class PrologHamster extends Hamster
 	}
 	
 	/**
-	 * Entfernt alle hamsterrelevante Prädikate aus der Prolog-Datenbank.
+	 * Entfernt alle hamsterrelevante PrÃ¤dikate aus der Prolog-Datenbank.
 	 */
 	public void cleanUp() 
 	{
@@ -265,8 +265,8 @@ public class PrologHamster extends Hamster
 		}		
 		PrologController.get().execute(ladeAnweisung+".");
 		/*
-		 * Aufgrund dessen, dass Wände auch Körner "überschreiben,
-		 * 0üssen die Koerner ebenfalls aktualisiert werden.
+		 * Aufgrund dessen, dass WÃ¤nde auch KÃ¶rner "Ã¼berschreiben,
+		 * 0Ã¼ssen die Koerner ebenfalls aktualisiert werden.
 		 */
 		updateKoerner();
 	}

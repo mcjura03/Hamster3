@@ -15,9 +15,9 @@ import de.hamster.scratch.ScratchUtils;
 
 /**
  * Ein ScrollBalken, mit dem der sichtbare Bereich
- * anderer Komponenten verändert werden kann. Dafür 
+ * anderer Komponenten verÃ¤ndert werden kann. DafÃ¼r 
  * muss dem ScratchScrollBar ein LocationChangedHandler
- * hinzugefügt werden, dessen Methode onLocationChanged()
+ * hinzugefÃ¼gt werden, dessen Methode onLocationChanged()
  * aufgerufen wird, sobald der Scrollbalken bewegt wird.
  * @author HackZ
  *
@@ -65,7 +65,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	 * Erzeugt einen neuen ScrollBalken mit der Ausrichtung
 	 * <tt>orientation</tt>. Dieser Parameter kann nur die
 	 * Werte der Konstanten <tt>VERTICAL</tt> oder <tt>HORIZONTAL</tt>
-	 * annehmen. Beim ersten Erstellen werden die dazugehörigen
+	 * annehmen. Beim ersten Erstellen werden die dazugehÃ¶rigen
 	 * Bilder geladen.
 	 * @param orientation
 	 * <tt>VERTICAL</tt> oder <tt>HORIZONTAL</tt>
@@ -81,8 +81,8 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Wird im Konstruktor aufgerufen und lädt LookAndFeel Bilder.
-	 * Diese Methode wird nur einmalig ausgeführt, da die Bilder
+	 * Wird im Konstruktor aufgerufen und lÃ¤dt LookAndFeel Bilder.
+	 * Diese Methode wird nur einmalig ausgefÃ¼hrt, da die Bilder
 	 * statisch in der Klasse sind.
 	 */
 	private void loadImages() {
@@ -109,8 +109,8 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Zeichnet den Hintergrund des Scrollbalkens abhängig
-	 * von der im Konstruktor ausgewählten Ausrichtung.
+	 * Zeichnet den Hintergrund des Scrollbalkens abhÃ¤ngig
+	 * von der im Konstruktor ausgewÃ¤hlten Ausrichtung.
 	 * Ein semitransparenter, grauer Hintergrund, mit
 	 * abgerundeten Kanten.
 	 * @param g
@@ -145,8 +145,8 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Zeichnet den Scrollbalken  abhängig von der im Konstruktor
-	 * ausgewählten Ausrichtung und der internen grössen.
+	 * Zeichnet den Scrollbalken  abhÃ¤ngig von der im Konstruktor
+	 * ausgewÃ¤hlten Ausrichtung und der internen grÃ¶ssen.
 	 * @param g
 	 * Das Graphics-Objekt, auf dem gezeichnet werden soll
 	 */
@@ -177,7 +177,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Updatet die internen Größenvariablen des Scrollbalken.
+	 * Updatet die internen GrÃ¶ÃŸenvariablen des Scrollbalken.
 	 */
 	private void updateBarSize() {
 		this.barSize = calcBarSize();
@@ -186,10 +186,10 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Liefert die Höhe (bei vertikalem) oder die Breite (bei
-	 * horizontalem) Scrollbalken in Abhängigkeit der Größe
-	 * des sichtbaren Bereichs und des maximal möglichen Bereichs
-	 * und der Höhe des Scroll-Balken-Hintergrunds. 
+	 * Liefert die HÃ¶he (bei vertikalem) oder die Breite (bei
+	 * horizontalem) Scrollbalken in AbhÃ¤ngigkeit der GrÃ¶ÃŸe
+	 * des sichtbaren Bereichs und des maximal mÃ¶glichen Bereichs
+	 * und der HÃ¶he des Scroll-Balken-Hintergrunds. 
 	 * @return
 	 */
 	private int calcBarSize() {
@@ -228,7 +228,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	 * @param y
 	 * y-Koordinate.
 	 * @return
-	 * true, wenn die Koordinate über dem Scrollbalken liegt.
+	 * true, wenn die Koordinate Ã¼ber dem Scrollbalken liegt.
 	 */
 	private boolean hitTest(int x, int y) {
 		if (orientation == VERTICAL) {
@@ -249,7 +249,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Setzt die Position des Scrollbalkens und führt
+	 * Setzt die Position des Scrollbalkens und fÃ¼hrt
 	 * den registrierten LocationChangedHandler aus.
 	 * @param position
 	 * Neue Position des ScrollBalkens.
@@ -293,7 +293,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 
 	/**
-	 * Lifert den minimal möglichen Einstellungswert
+	 * Lifert den minimal mÃ¶glichen Einstellungswert
 	 * des Scrollbalkens
 	 * @return
 	 */
@@ -302,7 +302,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 
 	/**
-	 * Setzt den maximal möglichen Einstellungswert
+	 * Setzt den maximal mÃ¶glichen Einstellungswert
 	 * des Scrollbalkens
 	 * @param maximum
 	 */
@@ -318,7 +318,7 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 
 	/**
-	 * Liefert den maximal möglichen Einstellungswert
+	 * Liefert den maximal mÃ¶glichen Einstellungswert
 	 * des Scrollbalkens
 	 * @return
 	 */
@@ -344,9 +344,9 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 
 	/**
-	 * Setzt die gesamte Größe des übergeordneten Panels
-	 * in dem Bereich verschoben werden kann. Diese Größen
-	 * geben den Ausschlag für die Größe der Scrollbalken.
+	 * Setzt die gesamte GrÃ¶ÃŸe des Ã¼bergeordneten Panels
+	 * in dem Bereich verschoben werden kann. Diese GrÃ¶ÃŸen
+	 * geben den Ausschlag fÃ¼r die GrÃ¶ÃŸe der Scrollbalken.
 	 * @param width
 	 * @param height
 	 */
@@ -356,9 +356,9 @@ public class ScratchScrollBar extends JComponent implements MouseListener, Mouse
 	}
 	
 	/**
-	 * Registriert den übergebenen LocationChangeHandler an
+	 * Registriert den Ã¼bergebenen LocationChangeHandler an
 	 * diesem ScrollBalken. Sobald die Position des Balkens
-	 * geändert wird, wird die darin enthaltene Methode
+	 * geÃ¤ndert wird, wird die darin enthaltene Methode
 	 * onLocationChanged() aufgerufen.
 	 * @param handler
 	 */

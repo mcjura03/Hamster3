@@ -14,8 +14,8 @@ import org.w3c.dom.NodeList;
 import de.hamster.scratch.elements.voids.FunctionResultException;
 
 /**
- * Die Klasse Renderable ist das Herzstück des Programms, denn diese beschreibt
- * die einzelnen Elemente, die verschoben und zusammengesteckt werden können.
+ * Die Klasse Renderable ist das HerzstÃ¼ck des Programms, denn diese beschreibt
+ * die einzelnen Elemente, die verschoben und zusammengesteckt werden kÃ¶nnen.
  * Die Klasse bietet hilfreiche Methoden, um erfolgreich zu entscheiden, ob bei
  * einem Mausklick dieses Objekt getroffen wurde, oder beim verschieben dieses
  * Objekt an ein anderes angedockt werden kann. Desweiteren bietet es
@@ -29,8 +29,8 @@ public abstract class Renderable {
 	/**
 	 * Der Typ beschreibt, von welchem Typ eine Methode ist. Boolean, Numeric
 	 * oder Void. Dies ist hilfreich, da void-Methoden nur an void-Methoden
-	 * angehängt werden können und boolsche Ausdrücke nur in die dafür
-	 * vorgesehenen Plätze passen müssen
+	 * angehÃ¤ngt werden kÃ¶nnen und boolsche AusdrÃ¼cke nur in die dafÃ¼r
+	 * vorgesehenen PlÃ¤tze passen mÃ¼ssen
 	 * 
 	 * @author HackZ
 	 * 
@@ -132,7 +132,7 @@ public abstract class Renderable {
 		abstract public int getWidth();
 
 		/**
-		 * Liefert die Höhe des leeren Parameterfeldes
+		 * Liefert die HÃ¶he des leeren Parameterfeldes
 		 * 
 		 * @return
 		 */
@@ -226,10 +226,10 @@ public abstract class Renderable {
 
 	/**
 	 * Liefert den Namen des Renderables ACHTUNG: Im Normallfall wird das
-	 * Attribut name zurückgeliefert. Dieser wird auch verwendet, um das Objekt
+	 * Attribut name zurÃ¼ckgeliefert. Dieser wird auch verwendet, um das Objekt
 	 * zu speichern. Sollte man etwas anderes anzeigen wollen, als gespeichert
-	 * werden soll, so muss diese Methode überschrieben werden und einen festen
-	 * Wert zurückliefern.
+	 * werden soll, so muss diese Methode Ã¼berschrieben werden und einen festen
+	 * Wert zurÃ¼ckliefern.
 	 * 
 	 * @return
 	 */
@@ -238,7 +238,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Liefert das nächste Element. Nur void-Elemente haben ein nächstes
+	 * Liefert das nÃ¤chste Element. Nur void-Elemente haben ein nÃ¤chstes
 	 * Element, was im Normallfall auch ein void-Element ist. Dies ist das
 	 * Element, was am unteren Ende angedockt wird.
 	 * 
@@ -249,7 +249,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Liefert den Typ des Renderables, das über die Andockmöglichkeiten
+	 * Liefert den Typ des Renderables, das Ã¼ber die AndockmÃ¶glichkeiten
 	 * entscheidet
 	 * 
 	 * @return
@@ -257,7 +257,7 @@ public abstract class Renderable {
 	abstract public RType getType();
 
 	/**
-	 * Rendert das Renderable auf das übergebene Graphics Objekt
+	 * Rendert das Renderable auf das Ã¼bergebene Graphics Objekt
 	 * 
 	 * @param g
 	 *            Graphics, auf dem gerendert werden soll
@@ -332,22 +332,22 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Testet, ob das übergebene Renderable an dieses Renderable angedockt
-	 * werden kann und gibt den Dockingindex zurück. Dabei wird outDocking auf
-	 * dieses Renderable gesetzt (dies muss vom Renderer als Referenz übergeben
+	 * Testet, ob das Ã¼bergebene Renderable an dieses Renderable angedockt
+	 * werden kann und gibt den Dockingindex zurÃ¼ck. Dabei wird outDocking auf
+	 * dieses Renderable gesetzt (dies muss vom Renderer als Referenz Ã¼bergeben
 	 * werden)
 	 * 
 	 * @param r
 	 *            Renderable, das angedockt werden soll
 	 * @param outDocking
 	 *            Renderable, an das angedockt wird. Eine lokale Variable im
-	 *            Renderer, die als Referenz übergeben wird
+	 *            Renderer, die als Referenz Ã¼bergeben wird
 	 * @return <ol>
-	 *         <li>-3: Das übergebene Renderable kann als als nächster
-	 *         Nachfolger (unterstes Objekt) eingefügt werden.</li>
-	 *         <li>-2: Das übergebene Renderable kann als Parent an das aktuelle
+	 *         <li>-3: Das Ã¼bergebene Renderable kann als als nÃ¤chster
+	 *         Nachfolger (unterstes Objekt) eingefÃ¼gt werden.</li>
+	 *         <li>-2: Das Ã¼bergebene Renderable kann als Parent an das aktuelle
 	 *         angebunden werden</li>
-	 *         <li>-1: Wenn das übergebene Renderable keine Position zum
+	 *         <li>-1: Wenn das Ã¼bergebene Renderable keine Position zum
 	 *         andocken hat.</li>
 	 *         <li>Index des Andockpunktes.</li>
 	 *         </ol>
@@ -356,7 +356,7 @@ public abstract class Renderable {
 		if (r == this)
 			return -1;
 
-		// ParentDock zuerst prüfen, nur wenn kein parent gesetzt ist
+		// ParentDock zuerst prÃ¼fen, nur wenn kein parent gesetzt ist
 		if (r.getType() != RType.BOOLEAN && parent == null && parentDock != null
 				&& r.isParentable()) {
 			BoundingBox globalDockTemp = new BoundingBox(parentDock.getX(),
@@ -369,7 +369,7 @@ public abstract class Renderable {
 			}
 		}
 
-		// Prüfe die Parameter
+		// PrÃ¼fe die Parameter
 		for (int i = 0; i < dockings.size(); i++) {
 			if (childs.get(i) != null && r.getType() == RType.BOOLEAN) {
 				int dockIndex = childs.get(i).dockingTest(r, renderer);
@@ -405,7 +405,7 @@ public abstract class Renderable {
 				}
 			}
 
-		// Prüfe den NextDock
+		// PrÃ¼fe den NextDock
 		if (r.getType() != RType.BOOLEAN && nextDock != null) {
 			BoundingBox globalDockTemp = new BoundingBox(nextDock.getX(),
 					nextDock.getY(), nextDock.getWidth(), nextDock.getHeight());
@@ -418,7 +418,7 @@ public abstract class Renderable {
 			}
 		}
 
-		// Nächsten prüfen
+		// NÃ¤chsten prÃ¼fen
 		if (next != null) {
 			int dockIndex = next.dockingTest(r, renderer);
 			if (dockIndex >= 0 || dockIndex == -3)
@@ -451,8 +451,8 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Testet ob die Position (x, y) zu dem Renderable Objekt gehört (Für
-	 * Picking). Es werden auch alle childs überprüft und das selectierte object
+	 * Testet ob die Position (x, y) zu dem Renderable Objekt gehÃ¶rt (FÃ¼r
+	 * Picking). Es werden auch alle childs Ã¼berprÃ¼ft und das selectierte object
 	 * returnt
 	 * 
 	 * @param x
@@ -498,7 +498,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Bewegt das Renderable auf die übergebenen Koordinaten
+	 * Bewegt das Renderable auf die Ã¼bergebenen Koordinaten
 	 * 
 	 * @param x
 	 *            x Koordinate
@@ -512,10 +512,10 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Das übergebene child wird in dieses Renderable am Andockpunkt hinzugefügt
+	 * Das Ã¼bergebene child wird in dieses Renderable am Andockpunkt hinzugefÃ¼gt
 	 * 
 	 * @param child
-	 *            das Renderable, das hinzugefügt werden soll
+	 *            das Renderable, das hinzugefÃ¼gt werden soll
 	 * @param dockingIndex
 	 *            index an dem angedockt werden soll
 	 */
@@ -544,7 +544,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Dockt das übergebene Renderable als Parent an. Dabei wird das tiefste
+	 * Dockt das Ã¼bergebene Renderable als Parent an. Dabei wird das tiefste
 	 * VOID Objekt von p als parent angedockt
 	 * 
 	 * @param p
@@ -559,8 +559,8 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Fügt das übergebene Renderable-Objekt als next-Element an dieses Objekt
-	 * an. Sollte dieses Element einen Nachfolger haben, so wird das übergebene
+	 * FÃ¼gt das Ã¼bergebene Renderable-Objekt als next-Element an dieses Objekt
+	 * an. Sollte dieses Element einen Nachfolger haben, so wird das Ã¼bergebene
 	 * Renderable dazwischen geschaltet.
 	 * 
 	 * @param child
@@ -583,9 +583,9 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * liefert für dieses Renderable das Kindelement, was am tiefsten
+	 * liefert fÃ¼r dieses Renderable das Kindelement, was am tiefsten
 	 * hineinreicht. Jedoch gelten die Abzweigungen der if-Abfragen nicht,
-	 * sondern bei if wird das nächstfolgende Element genommen.
+	 * sondern bei if wird das nÃ¤chstfolgende Element genommen.
 	 * 
 	 * @return
 	 */
@@ -597,7 +597,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Liefert für dieses Renderable das Wurzelelement, an dem alles hängt, oder
+	 * Liefert fÃ¼r dieses Renderable das Wurzelelement, an dem alles hÃ¤ngt, oder
 	 * dieses Element, wenn es kein Vaterelement besitzt (und somit das
 	 * Wurzelelement ist).
 	 * 
@@ -625,7 +625,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Sucht in diesem Renderable den übergebenen child und entfernt diesen als
+	 * Sucht in diesem Renderable den Ã¼bergebenen child und entfernt diesen als
 	 * Referenz
 	 * 
 	 * @param child
@@ -645,7 +645,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * updatet die Position abhängig vom Parent
+	 * updatet die Position abhÃ¤ngig vom Parent
 	 */
 	protected void updatePosition() {
 		DockingBox dockBox = getParentDockingBox();
@@ -657,7 +657,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Liefert für dieses Renderable die DockingBox des übergeordneten
+	 * Liefert fÃ¼r dieses Renderable die DockingBox des Ã¼bergeordneten
 	 * Parentrenderables
 	 * 
 	 * @return
@@ -694,17 +694,17 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Updatet die BoundingBoxen für dieses Element, abhängig von den Parametern
-	 * und den Kinderelementen. Da dies für jedes Element unterschiedlich ist,
-	 * muss jedes abgeleitete Element selbst dafür sorgen, dass die
-	 * größenverhältnisse richtig angepasst werden.
+	 * Updatet die BoundingBoxen fÃ¼r dieses Element, abhÃ¤ngig von den Parametern
+	 * und den Kinderelementen. Da dies fÃ¼r jedes Element unterschiedlich ist,
+	 * muss jedes abgeleitete Element selbst dafÃ¼r sorgen, dass die
+	 * grÃ¶ÃŸenverhÃ¤ltnisse richtig angepasst werden.
 	 */
 	abstract public void updateBounds();
 
 	/**
-	 * Updatet die Positionen und Größen für das Vaterelement. Dies ist
+	 * Updatet die Positionen und GrÃ¶ÃŸen fÃ¼r das Vaterelement. Dies ist
 	 * notwendig, wenn dieses Element vom Vaterelement entfernt wurde und sich
-	 * somit die größe des Vaterelement geändert haben könnte.
+	 * somit die grÃ¶ÃŸe des Vaterelement geÃ¤ndert haben kÃ¶nnte.
 	 */
 	public void updateParent() {
 		if (parent == null)
@@ -715,9 +715,9 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Setzt fest, ob dieses Element bewegt werden kann. Dies ist nur für die
+	 * Setzt fest, ob dieses Element bewegt werden kann. Dies ist nur fÃ¼r die
 	 * ElementList erforderlich, da dort die Element in einer Liste angeordnet
-	 * werden und nicht vom Benutzer bewegt werden können.
+	 * werden und nicht vom Benutzer bewegt werden kÃ¶nnen.
 	 * 
 	 * @param value
 	 */
@@ -735,7 +735,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Liefert true zurück, wenn das aktuelle Renderable samt Kindern als Parent
+	 * Liefert true zurÃ¼ck, wenn das aktuelle Renderable samt Kindern als Parent
 	 * angedockt werden kann
 	 * 
 	 * @return
@@ -760,7 +760,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Liefert die DockingBox für das next-Element. Im Normalfall ist diese
+	 * Liefert die DockingBox fÃ¼r das next-Element. Im Normalfall ist diese
 	 * direkt unterhalb des Elements.
 	 * 
 	 * @return
@@ -770,18 +770,18 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Führt die interne Coderepräsentation dieses Renderables aus. Dabei wird
+	 * FÃ¼hrt die interne CodereprÃ¤sentation dieses Renderables aus. Dabei wird
 	 * darauf geachtet, ob das Programm gestoppt oder pausiert wurde.
 	 * 
 	 * @param program
 	 *            Das ScratchProgramm, in derm auch der StorageController samt
-	 *            Methoden enthalten ist. Dieser ist zuständig für Stopp und
+	 *            Methoden enthalten ist. Dieser ist zustÃ¤ndig fÃ¼r Stopp und
 	 *            Pause.
 	 * @return Liefert null bei void Methoden oder den entsprechenden boolschen
 	 *         Wert.
 	 * @throws FunctionResultException
 	 *             Damit "return" in einer Methode auch sofort die Methode
-	 *             verlässt, wird das Ergebnis in einer Exception übergeben, die
+	 *             verlÃ¤sst, wird das Ergebnis in einer Exception Ã¼bergeben, die
 	 *             beim Aufruf jeder Methode aufgefangen wird.
 	 */
 	public Object perform(ScratchProgram program)
@@ -795,19 +795,19 @@ public abstract class Renderable {
 		}
 		program.checkPause();
 
-		// während einer Pause wird stop gedrückt (dibo)
+		// wÃ¤hrend einer Pause wird stop gedrÃ¼ckt (dibo)
 		if (program.checkStop()) {
 			return false;
 		}
 
 		Object temp = performImplementation(program);
 
-		// Pause und Stopp überprüfen
+		// Pause und Stopp Ã¼berprÃ¼fen
 		if (program.checkStop()) {
 			return false;
 		}
 
-		// Nächstes Element ausführen
+		// NÃ¤chstes Element ausfÃ¼hren
 		if (next != null)
 			next.perform(program);
 
@@ -815,8 +815,8 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Führt den Befehl von diesem Renderable aus. Jedes Objekt ist selbst
-	 * zuständig für die richtige Ausführung der Funktion.
+	 * FÃ¼hrt den Befehl von diesem Renderable aus. Jedes Objekt ist selbst
+	 * zustÃ¤ndig fÃ¼r die richtige AusfÃ¼hrung der Funktion.
 	 * 
 	 * @return
 	 */
@@ -824,8 +824,8 @@ public abstract class Renderable {
 			throws FunctionResultException;
 
 	/**
-	 * Gibt an, ob das Renderable mit dem übergebenen Namen bereits verwendet
-	 * wird. Dies ist notwendig, wenn man ein Renderable löschen will, so darf
+	 * Gibt an, ob das Renderable mit dem Ã¼bergebenen Namen bereits verwendet
+	 * wird. Dies ist notwendig, wenn man ein Renderable lÃ¶schen will, so darf
 	 * dieses Renderable nirgends vorkommen. Rekursiv werden alle Kinder nach
 	 * diesem Element durchsucht.
 	 * 
@@ -876,7 +876,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Beschreibt den übergebenen XMLStreamWriter. Somit wird das Renderable
+	 * Beschreibt den Ã¼bergebenen XMLStreamWriter. Somit wird das Renderable
 	 * gespeichert. Aufgrund der hierarchischen Struktur, wird dies rekursiv auf
 	 * die Kinderelemente angewandt.
 	 * 
@@ -910,7 +910,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Lädt die Attribute dieses Renderables abhängig von der übergebenen
+	 * LÃ¤dt die Attribute dieses Renderables abhÃ¤ngig von der Ã¼bergebenen
 	 * NodeList.
 	 * 
 	 * @param childNodes
@@ -929,7 +929,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Lädt die Kinderelemente
+	 * LÃ¤dt die Kinderelemente
 	 * 
 	 * @param child
 	 *            Das Element <tt>CHILD</tt> aus <tt>RENDERABLE</tt>
@@ -947,7 +947,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Lädt das next-Element
+	 * LÃ¤dt das next-Element
 	 * 
 	 * @param child
 	 *            das Element <tt>NEXT</tt> aus <tt>RENDERABLE</tt>
@@ -964,7 +964,7 @@ public abstract class Renderable {
 	}
 
 	/**
-	 * Schreibt den Inhalt dieses Elements auf den übergebenen buffer als
+	 * Schreibt den Inhalt dieses Elements auf den Ã¼bergebenen buffer als
 	 * Programmcode in Hamster-Simulator Convention.
 	 * 
 	 * @param buffer
@@ -974,16 +974,16 @@ public abstract class Renderable {
 	 * @param comment
 	 *            Ist der Code Auskommentiert?
 	 * @param needsReturn
-	 *            Es ist eine Boolean Methode, die am Ende ein return benötigt.
+	 *            Es ist eine Boolean Methode, die am Ende ein return benÃ¶tigt.
 	 */
 	public abstract void writeSourceCode(StringBuffer buffer, int layer,
 			boolean comment, boolean needsReturn)
 			throws FunctionResultException;
 
 	/**
-	 * Schreibt in dem übergebenen buffer abhängig von den Parametern den Anfang
+	 * Schreibt in dem Ã¼bergebenen buffer abhÃ¤ngig von den Parametern den Anfang
 	 * einer Zeile. Schreibt den Kommentarstring und die Anzahl an Tabs (KEINE
-	 * Zeilenübergänge!!!).
+	 * ZeilenÃ¼bergÃ¤nge!!!).
 	 * 
 	 * @param buffer
 	 * @param layer

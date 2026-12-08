@@ -151,7 +151,7 @@ public class IfElseObject extends Renderable {
 	}
 
 	/**
-	 * Fügt in einem if-Statement ein Kindobjekt an
+	 * FÃ¼gt in einem if-Statement ein Kindobjekt an
 	 * 
 	 * @param child
 	 */
@@ -457,11 +457,11 @@ public class IfElseObject extends Renderable {
 		if (childs.get(0) != null)
 			bool = (Boolean) childs.get(0).perform(program);
 
-		// If ausführen
+		// If ausfÃ¼hren
 		if (bool && childs.get(1) != null)
 			childs.get(1).perform(program);
 
-		// Else ausführen
+		// Else ausfÃ¼hren
 		if (!bool && childs.get(2) != null)
 			childs.get(2).perform(program);
 

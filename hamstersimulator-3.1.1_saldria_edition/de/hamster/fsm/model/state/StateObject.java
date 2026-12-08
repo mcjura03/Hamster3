@@ -30,7 +30,7 @@ import de.hamster.fsm.view.ContextMenuPanel;
 import de.hamster.fsm.view.FsmPanel;
 
 /**
- * Klasse, die einen Zustand eines endlichen Automaten repräsentiert.
+ * Klasse, die einen Zustand eines endlichen Automaten reprÃ¤sentiert.
  * @author Raffaela Ferrari
  *
  */
@@ -90,16 +90,16 @@ public class StateObject extends FsmObject {
 	}
 
 	/**
-	 * Fügt eine Transition zum StateObjekt hinzu.
-	 * @param transition Transition, die hinzugefügt werden soll.
+	 * FÃ¼gt eine Transition zum StateObjekt hinzu.
+	 * @param transition Transition, die hinzugefÃ¼gt werden soll.
 	 */
 	public void addTransition(TransitionObject transition) {
 		this.childs.add(transition);
 	}
 
 	/**
-	 * Gibt die Anzahl aller Transitionen zurück. Dabei werden mehrere Beschriftungen für eine
-	 * Transition nicht als eine Transition gezählt, sondern jede Beschriftung wird aufaddiert.
+	 * Gibt die Anzahl aller Transitionen zurÃ¼ck. Dabei werden mehrere Beschriftungen fÃ¼r eine
+	 * Transition nicht als eine Transition gezÃ¤hlt, sondern jede Beschriftung wird aufaddiert.
 	 * @return Anzahl aller Transitionen.
 	 */
 	public int getNumberOfTransistions() {
@@ -114,9 +114,9 @@ public class StateObject extends FsmObject {
 	}
 
 	/**
-	 * Gibt an, ob dieser Zustand eine Transition besitzt, die als toState den übergebenen Parameter
-	 * enthält.
-	 * @param isDeletedState Zustand, der als toState für die Transition eingetragen sein müsste.
+	 * Gibt an, ob dieser Zustand eine Transition besitzt, die als toState den Ã¼bergebenen Parameter
+	 * enthÃ¤lt.
+	 * @param isDeletedState Zustand, der als toState fÃ¼r die Transition eingetragen sein mÃ¼sste.
 	 * @return die entsprechende Transition oder null, wenn es keine passende Transition gibt.
 	 */
 	public TransitionObject getTransitionWithToState(StateObject isDeletedState) {
@@ -141,7 +141,7 @@ public class StateObject extends FsmObject {
 				((FsmPanel)panel).getAutomataPanel(), this.getXCoordinate(), this.getYCoordinate()));
 		menuItemList.add(renameState);
 
-		JMenuItem deleteState = new JMenuItem("Zustand l�schen");
+		JMenuItem deleteState = new JMenuItem("Zustand löschen");
 		deleteState.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteState);
 
@@ -191,7 +191,7 @@ public class StateObject extends FsmObject {
 	}
 
 	/**
-	 * Überprüft für das Hover, ob eine ihrer TransitionDescription einen entsprechenden
+	 * ÃœberprÃ¼ft fÃ¼r das Hover, ob eine ihrer TransitionDescription einen entsprechenden
 	 * Input oder Output hat.
 	 * @param x X-Koordinate des Klicks
 	 * @param y Y-Koordinate des Klicks
@@ -317,15 +317,15 @@ public class StateObject extends FsmObject {
 	}
 
 	/**
-	 * Methode für die Transformation des Endlichen Automaten in ein imperatives Java-Program.
+	 * Methode fÃ¼r die Transformation des Endlichen Automaten in ein imperatives Java-Program.
 	 * @param buffer Buffer, indem der SourceCode geschrieben wird.
-	 * @param indentation Einrückfaktor
-	 * @param states Zustände-Liste, die an die Unterobjekte weitergegeben werden.
+	 * @param indentation EinrÃ¼ckfaktor
+	 * @param states ZustÃ¤nde-Liste, die an die Unterobjekte weitergegeben werden.
 	 */
 	public void writeSourceCode(StringBuffer buffer, int indentation, 
 			CopyOnWriteArrayList<StateObject> states) {
 		int numbering = 0;
-		//Übergänge anhand der Inputs herausfinden, die benutzt werden können
+		//ÃœbergÃ¤nge anhand der Inputs herausfinden, die benutzt werden kÃ¶nnen
 		FsmObject child;
 		Iterator<FsmObject> transitionsIterator = this.childs.iterator();
 		while (transitionsIterator.hasNext()) {
@@ -334,18 +334,18 @@ public class StateObject extends FsmObject {
 			numbering = childTO.writeSourceCode(buffer, indentation, numbering, true, states);
 		}
 
- 		//suche den passenden Übergang
+ 		//suche den passenden Ãœbergang
 		startLine(buffer, indentation);
 		buffer.append("waehleTransitionAus();" + NEWLINE);
 		
 		//Setze auf 0
 		numbering = 0;
 		
-		//Führe den Output aus und gebe den nächsten Zustand zurück
+		//FÃ¼hre den Output aus und gebe den nÃ¤chsten Zustand zurÃ¼ck
 		startLine(buffer, indentation);
 		buffer.append("switch (aktuellerUebergang) {" + NEWLINE);
 		
-		// Übergänge hinschreiben
+		// ÃœbergÃ¤nge hinschreiben
 		transitionsIterator = this.childs.iterator();
 		while (transitionsIterator.hasNext()) {
 			child = transitionsIterator.next();
@@ -379,7 +379,7 @@ public class StateObject extends FsmObject {
 	}
 	
 	/**
-	 * Gibt nicht das Objekt als String zurück, sondern nur den Namen des Objekts,
+	 * Gibt nicht das Objekt als String zurÃ¼ck, sondern nur den Namen des Objekts,
 	 * der durch das Feld <Code>name</Code> festgelegt wird.
 	 */
 	@Override

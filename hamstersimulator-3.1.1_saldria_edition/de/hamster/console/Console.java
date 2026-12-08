@@ -53,7 +53,7 @@ import de.hamster.workbench.Workbench;
 
 /**
  * Realisiert eine Thread-sichere Console, auf die System.in, System.out und
- * System.err umgeleitet werden können. Genutzt werden kann die Console auf
+ * System.err umgeleitet werden kÃ¶nnen. Genutzt werden kann die Console auf
  * folgende Art und Weise:
  * 
  * Console console = new Console();<br>

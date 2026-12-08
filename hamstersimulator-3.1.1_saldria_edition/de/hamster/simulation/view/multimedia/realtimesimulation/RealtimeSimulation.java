@@ -16,7 +16,7 @@ import de.hamster.simulation.view.multimedia.sound.SoundManager;
  * @author chris
  * 
  * Die Echtzeitsimulationskomponente, die aus den diskreten Hamsterpositionen
- * einen Satz an Pixelgenauen Positionen für die Darstellung in 3D generiert.
+ * einen Satz an Pixelgenauen Positionen fÃ¼r die Darstellung in 3D generiert.
  * 
  */
 public class RealtimeSimulation {
@@ -90,8 +90,8 @@ public class RealtimeSimulation {
 
 		long delta = time - this.lastInterpolateTime;
 
-		// weil die OO-Hamster zur laufzeit erstellt und gelöscht werden,
-		// müssen wir zwangsläufig mit änderungen in der anzahl rehcnen.
+		// weil die OO-Hamster zur laufzeit erstellt und gelÃ¶scht werden,
+		// mÃ¼ssen wir zwangslÃ¤ufig mit Ã¤nderungen in der anzahl rehcnen.
 		// das muss sich in der anzahl der interpolierten hamster
 		// wiederspiegeln:
 		if (interpolatedPositions.size() < this.sim.getHamsterIDs().size()) {
@@ -117,8 +117,8 @@ public class RealtimeSimulation {
 		// einfachster Fall: es liegen gar keine gecachten Events vor:
 		if (this.entries.size() == 0) {
 
-			// in diesem status läuft keine Simulation, aber die Positionen des
-			// Hamsters können sich durch Usereingaben verändern. also setzen
+			// in diesem status lÃ¤uft keine Simulation, aber die Positionen des
+			// Hamsters kÃ¶nnen sich durch Usereingaben verÃ¤ndern. also setzen
 			// wir die interpolierten positionen auf die werte in der simulation
 			// zuallererst schauen, ob das feld der interpolierten hamster
 			// korrekt ist:
@@ -164,14 +164,14 @@ public class RealtimeSimulation {
 				}
 
 				// ok, dann sehen wir mal:
-				if (moving == false) { // && keine änderung an den körnern!
+				if (moving == false) { // && keine Ã¤nderung an den kÃ¶rnern!
 
 					// es wurde kein Hamster bewegt oder gedreht. also ist dies
-					// ein leer-event oder zeigt, daß ein neuer OO-Hamster
+					// ein leer-event oder zeigt, daÃŸ ein neuer OO-Hamster
 					// erstellt wurde
-					// in jedem Fall müssen wir hier nichts extra tun, sondern
-					// löschen
-					// das event und nehmen uns einfacc mal das nächste vor,
+					// in jedem Fall mÃ¼ssen wir hier nichts extra tun, sondern
+					// lÃ¶schen
+					// das event und nehmen uns einfacc mal das nÃ¤chste vor,
 					// sofern vorhanden.
 
 					entries.remove(0);
@@ -183,20 +183,20 @@ public class RealtimeSimulation {
 
 					// ok, es wird ernster, es hat sich mindestens ein hamster
 					// bewegt,
-					// und wir müssen dieses event abarbeiten. danach loopen wir
+					// und wir mÃ¼ssen dieses event abarbeiten. danach loopen wir
 					// auch nicht
-					// weiter zum nächsten event.
+					// weiter zum nÃ¤chsten event.
 
 					if (this.playSound)
 						this.soundManager.start(SoundManager.SOUND_WALK);
 
 					// anhand von delta feststellen, wieviele einheiten die
 					// hamster
-					// bewegt werden müssen:
+					// bewegt werden mÃ¼ssen:
 					float dist = this.speed * (float) delta / 1000f;
 
-					// prüfen, ob so viel zeit vergangen ist, daß wir das event
-					// ganz abhaken können:
+					// prÃ¼fen, ob so viel zeit vergangen ist, daÃŸ wir das event
+					// ganz abhaken kÃ¶nnen:
 					if (dist + this.movedSinceLastStage >= 1f) {
 
 						float restDistanz = 1f - this.movedSinceLastStage;
@@ -211,7 +211,7 @@ public class RealtimeSimulation {
 									h.dir, false, h.color);
 						}
 
-						// die stage aus der liste löschen. falls bereits eine
+						// die stage aus der liste lÃ¶schen. falls bereits eine
 						// weitere
 						// darin ist, wird diese das neue ziel
 						entries.remove(0);
@@ -231,14 +231,14 @@ public class RealtimeSimulation {
 
 						// mit dem schritt werden wir keine stage komplett
 						// erreichen
-						// also überspringen wir sie nicht, sondern latschen
+						// also Ã¼berspringen wir sie nicht, sondern latschen
 						// mutig los.
 
 						// alle hamster durchlaufen und ihre positionen anhand
 						// der
 						// richtung aktualisieren:
-						// (wir wissen ja genau, daß mindests (und vermutlich
-						// genau) einer läuft)
+						// (wir wissen ja genau, daÃŸ mindests (und vermutlich
+						// genau) einer lÃ¤uft)
 						for (int i = 0; i < this.entries.get(0)
 								.numberOfHamsters(); i++) {
 
@@ -318,7 +318,7 @@ public class RealtimeSimulation {
 		this.sim = sim;
 	}
 
-	// einschließlich des -1er default hamsters:
+	// einschlieÃŸlich des -1er default hamsters:
 	public int getNumberOfHamsters() {
 		return interpolatedPositions.size();
 	}

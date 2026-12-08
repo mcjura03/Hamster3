@@ -294,7 +294,7 @@ public class DoWhileObject extends ControlObject {
 				return false;
 			}
 
-			// Schleife ausführen
+			// Schleife ausfÃ¼hren
 			if (childs.get(1) != null)
 				childs.get(1).perform(program);
 

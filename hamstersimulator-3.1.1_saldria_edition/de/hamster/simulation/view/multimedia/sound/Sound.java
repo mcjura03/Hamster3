@@ -3,9 +3,9 @@ package de.hamster.simulation.view.multimedia.sound;
 /**
  * @author chris
  * 
- * Basisklasse für Sounds,so midifiziert, daß sie wave daten im raw-format (also ohne .wav header)
+ * Basisklasse fÃ¼r Sounds,so midifiziert, daÃŸ sie wave daten im raw-format (also ohne .wav header)
  * einliest und dabei die abspielgeschwindigkeit variabel einsellt. dieser hack ist zur umgehung der
- * fehlenden controller für die abspielfrequenz in dieser java-version.
+ * fehlenden controller fÃ¼r die abspielfrequenz in dieser java-version.
  * 
  */
 

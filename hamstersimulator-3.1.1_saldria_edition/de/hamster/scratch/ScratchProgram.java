@@ -58,7 +58,7 @@ public class ScratchProgram extends Thread {
 	}
 	
 	/**
-	 * Liefert den Quellcode für das gesamte Programm, in Convention zum
+	 * Liefert den Quellcode fÃ¼r das gesamte Programm, in Convention zum
 	 * Hamster-Simulator, so dass dieser direkt als imperatives Programm
 	 * verwendet werden darf.
 	 * 
@@ -169,7 +169,7 @@ public class ScratchProgram extends Thread {
 	}
 
 	public synchronized void stopProgram() {
-		this.notify(); // für den Fall, dass das Programm gerade pausiert ist
+		this.notify(); // fÃ¼r den Fall, dass das Programm gerade pausiert ist
 		this.setStopped = true;
 	}
 
