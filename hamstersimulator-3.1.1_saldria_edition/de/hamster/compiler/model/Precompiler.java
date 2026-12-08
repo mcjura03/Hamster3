@@ -34,7 +34,7 @@ public class Precompiler {
 		if (javaName == null) {
 			return false;
 		}
-		PrintWriter out = new PrintWriter(new FileWriter(javaName));
+		PrintWriter out = new PrintWriter(javaName, "UTF-8");
 		HamsterLexer lexer = new HamsterLexer();
 		lexer.init(0, 0, text);
 		int pos = 0;

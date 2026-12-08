@@ -122,7 +122,7 @@ public class JavaCompiler {
 				+ classpath
 				+ Utils.PSEP
 				+ Workbench.getWorkbench().getProperty("classpath", "");
-		String[] args = { "-g", "-classpath", newClasspath, javaFile }; 
+		String[] args = { "-g", "-encoding", "UTF-8", "-classpath", newClasspath, javaFile };
 		// String[] args = { "-source", "7", "-target", "7", "-g", "-classpath", newClasspath, javaFile };
 		List javaErrors = null;
 
