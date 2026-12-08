@@ -1,0 +1,25 @@
+# Build-Ausgaben
+out/
+build/
+dist/
+bin/
+*.class
+manifest-check/
+
+# Laufzeitdateien des Simulators
+**/lib/cachedir/
+sysout.txt
+syserr.txt
+compiler.tmp
+message_hook.tmp
+**/Programme/settings.properties
+**/Programme/NeuerHamster*
+
+# Programme, die beim Start aus dem Repo-Wurzelverzeichnis entstehen
+/Programme/
+
+# IDE / Betriebssystem
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

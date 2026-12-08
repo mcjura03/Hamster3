@@ -22,3 +22,7 @@ Dieses Projekt wurde konkret für den Unterrichtseinsatz am vSG angepasst, so si
 - Hinzufügen einer Skalierungs-Option für die Menüleiste in der hamster.properties um das Anleiten durch Lehrkräfte zu vereifachen (Bessere Sichbarkeit am Beamer)
 
 Ziel ist die weitere Verfügbarkeit für SchülerInnen und Lehrkräfte auf neueren Systemen sicherzustellen, da die Nutzung im Browser in Prüfungssituationen nicht umsetzbar ist und auch Legacy-JREs langsam aus dem Support-Zeitraum fallen
+
+## Automatischer Funktionstest
+
+`tests/run-smoke-test.sh` baut den Simulator (JDK 21 oder neuer) und prüft Java-, Python- (auch mit Schul-Befehlen), Ruby- und Scheme-Programme, Stopp/Pause/Einzelschritt sowie Umlaute in Programmdateien. Unter Linux ohne Bildschirm wird `xvfb-run` verwendet.
