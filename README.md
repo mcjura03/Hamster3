@@ -1,4 +1,4 @@
-# Hamster-Simulator 3.1.0 Saldria-Edition
+# Hamster-Simulator 3.2.0 Saldria-Edition
 ---------------------------------
 
 (1)
