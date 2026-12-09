@@ -1,0 +1,127 @@
+name: Release erstellen
+
+# Wird manuell gestartet: GitHub > Actions > "Release erstellen" > "Run workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release-Version (z. B. 3.2.0)"
+        required: true
+        type: string
+      draft:
+        description: "Release nur als Entwurf anlegen (vor dem Veröffentlichen prüfen)"
+        required: false
+        default: false
+        type: boolean
+      prerelease:
+        description: "Als Vorabversion (Pre-release) markieren"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  JAVA_VERSION: "25"
+  EDITION: "Saldria-Edition"
+
+jobs:
+  test:
+    name: Funktionstest (Linux, JDK 25)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Version prüfen
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version muss die Form X.Y.Z haben, z. B. 3.2.0 (eingegeben: '$VERSION')"
+            exit 1
+          fi
+          TAG="${VERSION}_${EDITION}"
+          if git ls-remote --exit-code --tags "https://github.com/${GITHUB_REPOSITORY}.git" "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Das Tag $TAG existiert bereits. Bitte eine neue Versionsnummer wählen."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Xvfb installieren
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb
+
+      - name: Funktionstest ausführen
+        run: tests/run-smoke-test.sh
+
+  release:
+    name: Release bauen (Windows)
+    needs: test
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Programm bauen und Java-Laufzeit erzeugen
+        run: scripts/build-release.sh "$VERSION" --runtime
+
+      - name: NSIS bereitstellen
+        run: |
+          if ! command -v makensis >/dev/null && [ ! -x "/c/Program Files (x86)/NSIS/makensis.exe" ]; then
+            choco install nsis -y --no-progress
+          fi
+
+      - name: Windows-Installer bauen
+        run: |
+          mkdir -p build/release/out
+          MAKENSIS="$(command -v makensis || echo "/c/Program Files (x86)/NSIS/makensis.exe")"
+          cd installer/windows
+          "$MAKENSIS" -V3 "-DAPPVERSION=$VERSION" hamstersimulator.nsi
+
+      - name: Portable Varianten packen
+        run: |
+          NAME="Hamstersimulator-${VERSION}-${EDITION}"
+          cd build/release/portable/mit-java
+          7z a -tzip -mx=7 "../../out/${NAME}-portable-mit-Java.zip" "$NAME" >/dev/null
+          cd ../ohne-java
+          7z a -tzip -mx=7 "../../out/${NAME}-portable-ohne-Java.zip" "$NAME" >/dev/null
+          cd ../../out
+          sha256sum * > SHA256SUMS.txt
+          ls -la
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT: ${{ inputs.draft }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          TAG="${VERSION}_${EDITION}"
+          NAME="Hamstersimulator-${VERSION}-${EDITION}"
+          cat > notes.md <<NOTES
+          ## Downloads
+
+          | Datei | Für wen |
+          | --- | --- |
+          | \`${NAME}-Setup.exe\` | **Windows-Installer** (64-Bit, Windows 10+). Java ist enthalten. Installation für alle Benutzer oder nur für mich, stille Installation mit \`/S\` möglich. |
+          | \`${NAME}-portable-mit-Java.zip\` | **Portabel mit Java** für Windows x64: entpacken und \`Hamstersimulator starten.cmd\` ausführen, z. B. vom USB-Stick. |
+          | \`${NAME}-portable-ohne-Java.zip\` | **Portabel ohne Java** für Windows, Linux und macOS: benötigt ein installiertes **JDK 21 oder neuer** (ein JRE reicht nicht). Start über \`Hamstersimulator starten.cmd\` bzw. \`hamstersimulator.sh\`. |
+
+          Mitgelieferte Java-Laufzeit: Eclipse Temurin OpenJDK ${JAVA_VERSION}.
+          NOTES
+          ARGS=(--target "$GITHUB_SHA" --title "Hamstersimulator ${VERSION} \"${EDITION}\"" --notes-file notes.md --generate-notes)
+          [ "$DRAFT" = "true" ] && ARGS+=(--draft)
+          [ "$PRERELEASE" = "true" ] && ARGS+=(--prerelease)
+          gh release create "$TAG" "${ARGS[@]}" build/release/out/*

@@ -26,3 +26,13 @@ Ziel ist die weitere Verfügbarkeit für SchülerInnen und Lehrkräfte auf neuer
 ## Automatischer Funktionstest
 
 `tests/run-smoke-test.sh` baut den Simulator (JDK 21 oder neuer) und prüft Java-, Python- (auch mit Schul-Befehlen), Ruby- und Scheme-Programme, Stopp/Pause/Einzelschritt sowie Umlaute in Programmdateien. Unter Linux ohne Bildschirm wird `xvfb-run` verwendet.
+
+## Release erstellen
+
+Unter **Actions > Release erstellen > Run workflow** die Versionsnummer (z. B. `3.2.0`) eingeben. Der Workflow führt zuerst den Funktionstest unter JDK 25 aus und erstellt dann einen GitHub-Release mit:
+
+- `Hamstersimulator-<Version>-Saldria-Edition-Setup.exe`: Windows-Installer (NSIS, Quelle `installer/windows/hamstersimulator.nsi`) mit mitgelieferter Java-Laufzeit
+- `…-portable-mit-Java.zip`: portable Windows-Variante inkl. Java-Laufzeit
+- `…-portable-ohne-Java.zip`: portable Variante für ein installiertes JDK 21+ (Windows, Linux, macOS)
+
+Lokal lässt sich der Programmordner mit `scripts/build-release.sh <Version> [--runtime]` bauen.
