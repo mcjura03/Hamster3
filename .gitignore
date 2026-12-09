@@ -23,3 +23,6 @@ message_hook.tmp
 *.iml
 .DS_Store
 Thumbs.db
+
+# NSIS-Installer
+installer/**/*.exe
