@@ -9,7 +9,7 @@ import javax.swing.JFrame;
  * @author chris
  * 
  * ein einfacher, abgeleiteter Frame: Wir brauchen Zugriff auf die setVisible-Methode
- * um eigene Aktionen damit zu verknüpfen.
+ * um eigene Aktionen damit zu verknÃ¼pfen.
  *
  */
 public class J3DFrame extends JFrame {
@@ -21,9 +21,9 @@ public class J3DFrame extends JFrame {
 		// TODO Auto-generated constructor stub
 	}
 
-	// nur dafür haben wir diese klasse abgeleitet:
-	// wir müssen den OpenGLController starten und stoppen können.
-	// während es beim alten SImulator reichte, das Fenster zu verstecken:
+	// nur dafÃ¼r haben wir diese klasse abgeleitet:
+	// wir mÃ¼ssen den OpenGLController starten und stoppen kÃ¶nnen.
+	// wÃ¤hrend es beim alten SImulator reichte, das Fenster zu verstecken:
 	public void setVisible(boolean b) {
 		super.setVisible(b);
 		OpenGLController.getInstance().setRunning(b);

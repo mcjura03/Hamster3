@@ -34,7 +34,7 @@ import com.jogamp.opengl.glu.gl2.GLUgl2;
 /**
  * @author Chris
  * 
- * Textur, über eine Bitmapgrafik definiert. Kann Texturen mit und ohne Alphakanal enthalten.
+ * Textur, Ã¼ber eine Bitmapgrafik definiert. Kann Texturen mit und ohne Alphakanal enthalten.
  * 
  */
 public class Texture {

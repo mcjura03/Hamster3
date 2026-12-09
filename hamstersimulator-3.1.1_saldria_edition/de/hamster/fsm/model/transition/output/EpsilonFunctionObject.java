@@ -17,7 +17,7 @@ import de.hamster.fsm.model.transition.VoidObject;
 import de.hamster.fsm.view.ContextMenuPanel;
 
 /**
- * Klasse, die ein Epsilon-Operand im Output eines endlichen Automaten repräsentiert.
+ * Klasse, die ein Epsilon-Operand im Output eines endlichen Automaten reprÃ¤sentiert.
  * @author Raffaela Ferrari
  *
  */
@@ -58,7 +58,7 @@ public class EpsilonFunctionObject extends VoidObject {
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteVoid = new JMenuItem(renderName + " l�schen");
+		JMenuItem deleteVoid = new JMenuItem(renderName + " löschen");
 		deleteVoid.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteVoid);
 
@@ -101,7 +101,7 @@ public class EpsilonFunctionObject extends VoidObject {
 	}
 
 	/**
-	 * Disabled dieses Objekt für die Eingabefestlegung der Transition
+	 * Disabled dieses Objekt fÃ¼r die Eingabefestlegung der Transition
 	 * @param shouldDisabled true, fall gedisabled werden soll
 	 */
 	public void setDisabled(boolean shouldDisabled) {

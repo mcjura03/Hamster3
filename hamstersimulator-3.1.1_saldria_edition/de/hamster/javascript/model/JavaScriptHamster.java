@@ -47,6 +47,13 @@ public class JavaScriptHamster extends Hamster {
 		try {
 			Hamster._re_init();
 			initJavaScript();
+			if (engine == null) {
+				JOptionPane.showMessageDialog(null,
+						"JavaScript-Programme werden von dieser Java-Version nicht unterstützt\n"
+								+ "(die JavaScript-Engine Nashorn ist ab Java 15 nicht mehr enthalten).",
+						"JavaScript", JOptionPane.ERROR_MESSAGE, null);
+				return;
+			}
 			String command = "";
 			command += "load(\"nashorn:mozilla_compat.js\");\n";
 			command += "importPackage(Packages.de.hamster.interpreter);\n";
@@ -75,7 +82,7 @@ public class JavaScriptHamster extends Hamster {
 			command += string;
 			engine.eval(command);
 		} catch (Throwable e) {
-			if (!de.hamster.debugger.model.DebuggerModel.isStop) {
+			if (!(de.hamster.debugger.model.DebuggerModel.isStop || de.hamster.debugger.model.ScriptControl.isStopRequested())) {
 				JOptionPane
 						.showMessageDialog(null, e.toString(),
 								"JavaScript-Exception",

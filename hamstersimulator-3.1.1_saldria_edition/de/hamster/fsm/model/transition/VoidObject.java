@@ -58,7 +58,7 @@ public abstract class VoidObject extends FsmObject{
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteVoid = new JMenuItem(this.name + " l�schen");
+		JMenuItem deleteVoid = new JMenuItem(this.name + " löschen");
 		deleteVoid.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteVoid);
 
@@ -71,9 +71,9 @@ public abstract class VoidObject extends FsmObject{
 	}
 
 	/**
-	 * Überprüft ob der Punkt im Integrierungsbereich liegt.
-	 * @param x X-Koordinate des zu überprüfenden Punktes
-	 * @param y Y-Koordinate des zu überprüfenden Punktes
+	 * ÃœberprÃ¼ft ob der Punkt im Integrierungsbereich liegt.
+	 * @param x X-Koordinate des zu Ã¼berprÃ¼fenden Punktes
+	 * @param y Y-Koordinate des zu Ã¼berprÃ¼fenden Punktes
 	 * @return true, wenn der Punkt im Integrierungsbereich liegt.
 	 */
 	public boolean isClickedOnIntegrate(int x, int y) {
@@ -85,7 +85,7 @@ public abstract class VoidObject extends FsmObject{
 	}
 
 	/**
-	 * Soll die dazugehörige Variable setzen, damit klar ist ob der Integrierungsbereich
+	 * Soll die dazugehÃ¶rige Variable setzen, damit klar ist ob der Integrierungsbereich
 	 * mitgezeichnet werden soll.
 	 * @param canIntegrate true, wenn der Integrierungsbereich mitgezeichnet werden soll.
 	 */
@@ -133,9 +133,9 @@ public abstract class VoidObject extends FsmObject{
 	abstract public Object performImplementation(FsmProgram program) throws IsNondeterministicException;
 
 	/**
-	 * Methode für die Transformation des Endlichen Automaten in ein imperatives Java-Program.
+	 * Methode fÃ¼r die Transformation des Endlichen Automaten in ein imperatives Java-Program.
 	 * @param buffer Buffer, indem der SourceCode geschrieben wird.
-	 * @param indentation Einrückfaktor
+	 * @param indentation EinrÃ¼ckfaktor
 	 */
 	public void writeSourceCode(StringBuffer buffer, int indentation) {
 		startLine(buffer, indentation);

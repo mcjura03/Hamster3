@@ -3,7 +3,7 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /**
  * @author chris
  * 
- * einfache Objekt-Factory für das alte Meshformat
+ * einfache Objekt-Factory fÃ¼r das alte Meshformat
  * 
  */
 import de.hamster.simulation.view.multimedia.opengl.math.Vector2f;

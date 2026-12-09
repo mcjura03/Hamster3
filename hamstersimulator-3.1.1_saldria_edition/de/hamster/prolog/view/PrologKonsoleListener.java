@@ -213,7 +213,7 @@ public class PrologKonsoleListener implements ActionListener, MouseListener, Key
 				{
 					befehl = PrologKonsole.get().getTextArea().
 						getText(lastComTextPos,befehlsLaenge).trim();
-					// Entferne Zeilenumbrüche..
+					// Entferne ZeilenumbrÃ¼che..
 					befehl = befehl.replace("\n", " ");
 				}
 			}
@@ -305,7 +305,7 @@ public class PrologKonsoleListener implements ActionListener, MouseListener, Key
 			}
 		}
 		/*
-		 * 'Ctrl+D' kann dazu verwendet werden, den PrologProzess über die 
+		 * 'Ctrl+D' kann dazu verwendet werden, den PrologProzess Ã¼ber die 
 		 * Konsole neu zu starten.
 		 */
 		else if(arg0.getKeyCode() == KeyEvent.VK_D && arg0.isControlDown())
@@ -409,7 +409,7 @@ public class PrologKonsoleListener implements ActionListener, MouseListener, Key
 		// ## Bisher alle Tasten einzeln betrachtet, ohne Beachtung der Modien
 		
 		/*
-		 * Schnelle Eingabe der Befehle im Trace-Modus über die Befehls-Kürzel. 
+		 * Schnelle Eingabe der Befehle im Trace-Modus Ã¼ber die Befehls-KÃ¼rzel. 
 		 * (Nur der erste Buchstabe wird gelesen, und falls dieser den Beginn
 		 * eines vordefinierten Befehls darstellt, wird dieser Befehl aufgerufen.)
 		 */

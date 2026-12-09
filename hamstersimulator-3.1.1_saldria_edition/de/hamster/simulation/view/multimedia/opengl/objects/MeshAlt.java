@@ -31,7 +31,7 @@ public class MeshAlt {
 	// das material:
 	Material material = null;
 
-	// die vertexbuffer für opengl, diese enthalten jeweils den aktuell interpolierten keyframe: 
+	// die vertexbuffer fÃ¼r opengl, diese enthalten jeweils den aktuell interpolierten keyframe: 
 	private ByteBuffer currentVertices;
 	private ByteBuffer currentNormals;
 	private ByteBuffer currentTexCoords;
@@ -72,22 +72,22 @@ public class MeshAlt {
 		/// buffer erstellen und anmelden:
 		if (!buffersCreated) this.createBuffers();
 		
-		// interpolieren, oder sichergehen, daß die buffers mit statischen daten gefüllt sind,
+		// interpolieren, oder sichergehen, daÃŸ die buffers mit statischen daten gefÃ¼llt sind,
 		// je nachdem, ob wir animiert sind, oder nicht:
 		if (this.numberOfKeyframes() > 1 ) {			
-			// falls die animation läuft oder noch nix interpoliert wurde:
+			// falls die animation lÃ¤uft oder noch nix interpoliert wurde:
 			if (this.animating) this.interpolate(gl2, time);
 			this.buffersBound = false;			
 		}
 		
-		// prima, nun sind die buffers also mit daten zum darstellen gefüllt,
-		// sichergehen, daß sie auch gebunden sind:
+		// prima, nun sind die buffers also mit daten zum darstellen gefÃ¼llt,
+		// sichergehen, daÃŸ sie auch gebunden sind:
 		if (!this.buffersBound) this.bindBuffers(gl2);
 		
-		// und nun können wir die buffer zeichnen lassen:
+		// und nun kÃ¶nnen wir die buffer zeichnen lassen:
 		
 		// material, farben etc setzen:
-		// die texturkoordinaten werden ja woanders, nämlich in den buffern gesetzt.
+		// die texturkoordinaten werden ja woanders, nÃ¤mlich in den buffern gesetzt.
 		//gl.glEnable(GL.GL_TEXTURE_2D);
 		
 		
@@ -158,16 +158,16 @@ public class MeshAlt {
 		this.numVertices = k.numberOfTriangles()*3;
 		this.buffersCreated = true;
 		
-		// auf jeden fall die buffer initial mit dem ersten keyframe füllen
+		// auf jeden fall die buffer initial mit dem ersten keyframe fÃ¼llen
 		// bei sgtatischen objekten ist dies das einzige mal, das es geschieht,
-		// bei animierten dagegen wird in jedem frame nach dem interpolieren neu gefüllt.
+		// bei animierten dagegen wird in jedem frame nach dem interpolieren neu gefÃ¼llt.
 		fillBuffers();
 
 	}
 	
 	private void fillBuffers() {
 		
-		// übertrage die vertices, die normals und die texturkoords in die buffer:
+		// Ã¼bertrage die vertices, die normals und die texturkoords in die buffer:
 		Vector3f v; 
 		Vector2f v2; 
 
@@ -242,14 +242,14 @@ public class MeshAlt {
 		long timeToInterpolate = time - lastTime;
 		long timeLeftFromLastKeyframe = currentAnimation.getLastDelay() - timeSinceLastKeyframe;
 						
-		// wenn wir mehr zeit darstellen müssen, als der gerade offenen keyframe
-		// dauert, dann müssen wir folglich mindestens einen überspringen:
+		// wenn wir mehr zeit darstellen mÃ¼ssen, als der gerade offenen keyframe
+		// dauert, dann mÃ¼ssen wir folglich mindestens einen Ã¼berspringen:
 		while (timeLeftFromLastKeyframe < timeToInterpolate) {
 			
 //			System.out.println(" Skipping...");
 			
-			// die animation anweisen, zum nächsten Keyframe zu springen:
-			// die gibt uns eine aktualisierte Angabe über die aktuelle Animation.
+			// die animation anweisen, zum nÃ¤chsten Keyframe zu springen:
+			// die gibt uns eine aktualisierte Angabe Ã¼ber die aktuelle Animation.
 			// entweder springen wir zu einer ganz ani, oder zum nachfolger der aktuellen
 			// oder wie bleibn in der gleichen, jedenfalls ist dies hier der aktuelle index:
 			this.currentAnimation = currentAnimation.skipThisKeyframe();
@@ -257,7 +257,7 @@ public class MeshAlt {
 			// da wir dieses keyframe quasi grade erst beginnen, ist keine zeit seitdem verstrichen:
 			this.timeSinceLastKeyframe = 0;
 			
-			// wir haben durch das springen zum nächsten frame gewissermaßen die restzeit des alten
+			// wir haben durch das springen zum nÃ¤chsten frame gewissermaÃŸen die restzeit des alten
 			// abgearbeitet, also ziehen wir sie von der zeit, die noch abzuarbeiten ist, ab:
 			timeToInterpolate -= timeLeftFromLastKeyframe;
 			
@@ -265,16 +265,16 @@ public class MeshAlt {
 			// die dauer des neuen lastKeyframes:
 			timeLeftFromLastKeyframe = currentAnimation.getLastDelay();
 			
-			// wenn die schleife nun von neuem beginnt, wird sie prüfen, ob wir immer 
-			// noch mehr zeit zu überbrücken haben, als der nun aktuelle keyframe dauert.
+			// wenn die schleife nun von neuem beginnt, wird sie prÃ¼fen, ob wir immer 
+			// noch mehr zeit zu Ã¼berbrÃ¼cken haben, als der nun aktuelle keyframe dauert.
 			// wenn nicht, dann ist die schleife zuende und wir haben sowohl den aktuellen
-			// last-keyframe, als auch eine aktuelle zeit, die in diesem keyframe zu überbrücken ist.
+			// last-keyframe, als auch eine aktuelle zeit, die in diesem keyframe zu Ã¼berbrÃ¼cken ist.
 			
 		}
 		
 //		System.out.println(" getting last and next");
 		
-		// so, wenn wir hier sind, ist der teil oder genau der rest eines keyframes zu überbrücken:
+		// so, wenn wir hier sind, ist der teil oder genau der rest eines keyframes zu Ã¼berbrÃ¼cken:
 		
 		// so. nun ist der ausgangskeyframe in lastKeyframeIndex gesichert.
 		// wir holen den ausgangskeyframe:

@@ -10,7 +10,7 @@ import de.hamster.model.HamsterFile;
 
 /**
  * Ob es sich bei einem Programm um ein Scratch-Programm handelt, wird daran
- * erkannt, das die zugrunde liegende XML-Datei den Tag "<SCRATCHPROGRAM>" enth‰lt
+ * erkannt, das die zugrunde liegende XML-Datei den Tag "<SCRATCHPROGRAM>" enth√§lt
  * 
  * @author dibo
  * 
@@ -72,7 +72,7 @@ public class ScratchHamsterFile extends HamsterFile {
 
 	// diese Methode muss angepasst werden
 	/**
-	 * Liest eine XML-Datei ein und liefert das darin repr‰sentierte
+	 * Liest eine XML-Datei ein und liefert das darin repr√§sentierte
 	 * Scratch-Programm
 	 * 
 	 * @param xmlFile
@@ -86,7 +86,7 @@ public class ScratchHamsterFile extends HamsterFile {
 
 	// diese Methode muss angepasst werden
 	/**
-	 * Generiert zu einem Scratch-Programm eine XML-Repr‰sentation und liefert
+	 * Generiert zu einem Scratch-Programm eine XML-Repr√§sentation und liefert
 	 * diese als String
 	 * 
 	 * @param program

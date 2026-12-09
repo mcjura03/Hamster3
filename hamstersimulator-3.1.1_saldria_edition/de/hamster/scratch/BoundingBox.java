@@ -14,7 +14,7 @@ public class BoundingBox {
 	private int height;
 	
 	/**
-	 * Erstellt eine neue BoundingBox mit den übergebenen
+	 * Erstellt eine neue BoundingBox mit den Ã¼bergebenen
 	 * Parametern.
 	 * @param x
 	 * x-Position der Box
@@ -23,7 +23,7 @@ public class BoundingBox {
 	 * @param width
 	 * Breite der Box
 	 * @param height
-	 * Höhe der Box
+	 * HÃ¶he der Box
 	 */
 	public BoundingBox(int x, int y, int width, int height) {
 		this.x = x;
@@ -33,7 +33,7 @@ public class BoundingBox {
 	}
 	
 	/**
-	 * Testet, ob die übergebene Koordinate in dieser
+	 * Testet, ob die Ã¼bergebene Koordinate in dieser
 	 * Bounding Box enthalten ist.
 	 * @param x
 	 * x-Koordinate.
@@ -53,8 +53,8 @@ public class BoundingBox {
 	}
 	
 	/**
-	 * Testet, ob die übergebene BoundingBox diese
-	 * BoundingBox berühr(schneidet).
+	 * Testet, ob die Ã¼bergebene BoundingBox diese
+	 * BoundingBox berÃ¼hr(schneidet).
 	 * @param b
 	 * zweite BoundingBox mit der getestet werden soll.
 	 * @return
@@ -86,7 +86,7 @@ public class BoundingBox {
 	}
 	
 	/**
-	 * Ändert die Position dieser BoundingBox.
+	 * Ã„ndert die Position dieser BoundingBox.
 	 * @param x
 	 * x-Koordinate.
 	 * @param y
@@ -122,12 +122,12 @@ public class BoundingBox {
 	}
 	
 	/**
-	 * Ändert die Größe dieser BoundingBox auf die
-	 * übergebenen Parameter.
+	 * Ã„ndert die GrÃ¶ÃŸe dieser BoundingBox auf die
+	 * Ã¼bergebenen Parameter.
 	 * @param width
 	 * Neue Breite.
 	 * @param height
-	 * Neue Höhe.
+	 * Neue HÃ¶he.
 	 */
 	public void setSize(int width, int height) {
 		this.width = width;
@@ -143,7 +143,7 @@ public class BoundingBox {
 	}
 	
 	/**
-	 * Liefert die Höhe dieser BoundingBox.
+	 * Liefert die HÃ¶he dieser BoundingBox.
 	 * @return
 	 */
 	public int getHeight() {
@@ -151,8 +151,8 @@ public class BoundingBox {
 	}
 	
 	/**
-	 * Ändert (verschiebt) die Koordinate dieser
-	 * BoundingBox um die übergebenen Parameter
+	 * Ã„ndert (verschiebt) die Koordinate dieser
+	 * BoundingBox um die Ã¼bergebenen Parameter
 	 * @param x
 	 * Delta x
 	 * @param y

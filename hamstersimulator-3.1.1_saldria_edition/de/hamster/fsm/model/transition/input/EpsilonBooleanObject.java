@@ -19,7 +19,7 @@ import de.hamster.fsm.model.transition.BooleanMethodObject;
 import de.hamster.fsm.view.ContextMenuPanel;
 
 /**
- * Klasse, die ein Epsilon-Operand im Input eines endlichen Automaten repräsentiert.
+ * Klasse, die ein Epsilon-Operand im Input eines endlichen Automaten reprÃ¤sentiert.
  * @author Raffaela Ferrari
  *
  */
@@ -67,7 +67,7 @@ public class EpsilonBooleanObject extends BooleanMethodObject{
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteVoid = new JMenuItem(renderName + " l�schen");
+		JMenuItem deleteVoid = new JMenuItem(renderName + " löschen");
 		deleteVoid.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteVoid);
 
@@ -109,7 +109,7 @@ public class EpsilonBooleanObject extends BooleanMethodObject{
 	}
 
 	/**
-	 * Disabled dieses Objekt für die Eingabefestlegung der Transition
+	 * Disabled dieses Objekt fÃ¼r die Eingabefestlegung der Transition
 	 * @param shouldDisabled true, fall gedisabled werden soll
 	 */
 	public void setDisabled(boolean shouldDisabled) {

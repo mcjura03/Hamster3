@@ -26,7 +26,7 @@ import de.hamster.fsm.view.ContextMenuPanel;
 import de.hamster.fsm.view.FsmPanel;
 
 /**
- * Klasse, die eine Beschriftung einer Transition repräsentiert.
+ * Klasse, die eine Beschriftung einer Transition reprÃ¤sentiert.
  * @author Raffaela Ferrari
  *
  */
@@ -41,7 +41,7 @@ public class TransitionDescriptionObject extends FsmObject{
 	
 	/**
 	 * Konstruktor
-	 * @param parent TransitionObject, zu dem die Beschriftung gehört.
+	 * @param parent TransitionObject, zu dem die Beschriftung gehÃ¶rt.
 	 */
 	public TransitionDescriptionObject(TransitionObject parent) {
 		super();
@@ -70,11 +70,11 @@ public class TransitionDescriptionObject extends FsmObject{
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteDescription = new JMenuItem("Beschriftung l�schen");
+		JMenuItem deleteDescription = new JMenuItem("Beschriftung löschen");
 		deleteDescription.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteDescription);
 		
-		JMenuItem openDescription = new JMenuItem("Beschriftung �ffnen");
+		JMenuItem openDescription = new JMenuItem("Beschriftung öffnen");
 		openDescription.addActionListener(new OpenTransitionDescriptionDialogInContextMenu(this, 
 				((FsmPanel)panel).getAutomataPanel()));
 		menuItemList.add(openDescription);
@@ -103,7 +103,7 @@ public class TransitionDescriptionObject extends FsmObject{
 
 	/**
 	 * Setzt den Input neu. Ist schon ein InputObject vorhanden, so wird dieses entfernt und
-	 * das übergebene hinzugefügt.
+	 * das Ã¼bergebene hinzugefÃ¼gt.
 	 * @param input Das neue InputObject
 	 */
 	public void setInput(InputObject input) {
@@ -115,7 +115,7 @@ public class TransitionDescriptionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt das InputObject zurück.
+	 * Gibt das InputObject zurÃ¼ck.
 	 * @return
 	 */
 	public InputObject getInput() {
@@ -124,7 +124,7 @@ public class TransitionDescriptionObject extends FsmObject{
 
 	/**
 	 * Setzt den Output neu. Ist schon ein OutputObject vorhanden, so wird dieses entfernt und
-	 * das übergebene hinzugefügt.
+	 * das Ã¼bergebene hinzugefÃ¼gt.
 	 * @param output Das neue OutputObject
 	 */
 	public void setOutput(OutputObject output) {
@@ -136,7 +136,7 @@ public class TransitionDescriptionObject extends FsmObject{
 	}
 
 	/**
-	 * Gibt das OutputObject zurück.
+	 * Gibt das OutputObject zurÃ¼ck.
 	 * @return
 	 */
 	public OutputObject getOutput() {
@@ -193,11 +193,11 @@ public class TransitionDescriptionObject extends FsmObject{
 	}
 
 	/**
-	 * Bestimmt die x und y-Koordinate, wenn die Transition nicht gebogen ist oder zu sich selbst führt.
-	 * @param parent Die Transition von der die x-Koordinate abhängt
+	 * Bestimmt die x und y-Koordinate, wenn die Transition nicht gebogen ist oder zu sich selbst fÃ¼hrt.
+	 * @param parent Die Transition von der die x-Koordinate abhÃ¤ngt
 	 * @param outputWidth Weite des OutputObjects
 	 * @param inputWidth Weite des InputObjects
-	 * @param height Höhe des TransitionDescriptionObjects
+	 * @param height HÃ¶he des TransitionDescriptionObjects
 	 */
 	private void setCoordinatesWhenParentIsLine(TransitionObject parent, 
 			int inputWidth, int outputWidth, int height) {
@@ -233,12 +233,12 @@ public class TransitionDescriptionObject extends FsmObject{
 	}
 
 	/**
-	 * Bestimmt die x und y-Koordinate, wenn die Transition gebogen ist oder nicht zu sich selbst führt.
-	 * @param curve Kurve, die die Transition repräsentiert.
-	 * @param point Punkt auf der Kure, der dem Bend-Punkt am nächsten ist.
+	 * Bestimmt die x und y-Koordinate, wenn die Transition gebogen ist oder nicht zu sich selbst fÃ¼hrt.
+	 * @param curve Kurve, die die Transition reprÃ¤sentiert.
+	 * @param point Punkt auf der Kure, der dem Bend-Punkt am nÃ¤chsten ist.
 	 * @param outputWidth Weite des OutputObjects
 	 * @param inputWidth Weite des InputObjects
-	 * @param height Höhe des TransitionDescriptionObjects
+	 * @param height HÃ¶he des TransitionDescriptionObjects
 	 */
 	private void setCoordinatesWhenParentIsCurve(QuadCurve2D curve,
 			Point point, int inputWidth, int outputWidth, int height) {
@@ -331,8 +331,8 @@ public class TransitionDescriptionObject extends FsmObject{
 	}
 
 	/**
-	 * Methode, um aus der Xml-Repräsentation des endlichen Automaten Objecte zu generieren.
-	 * @param descriptionElement Mit diesem Element können die entsprechenden Xml-Elemente ausgelesen werden,
+	 * Methode, um aus der Xml-ReprÃ¤sentation des endlichen Automaten Objecte zu generieren.
+	 * @param descriptionElement Mit diesem Element kÃ¶nnen die entsprechenden Xml-Elemente ausgelesen werden,
 	 * um das TransitionDescriptionObject zu erstellen.
 	 */
 	public void loadProgramm(Element descriptionElement) {

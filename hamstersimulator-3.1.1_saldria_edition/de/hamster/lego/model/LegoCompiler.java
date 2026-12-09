@@ -17,8 +17,8 @@ import java.util.LinkedList;
 
 /**
  * Mithilfe des LegoCompilers werden aus den Hamsterprogrammen 
- * class-Dateien erstellt, die für die nxj Code-Erstellung 
- * benötigt werden.
+ * class-Dateien erstellt, die fÃ¼r die nxj Code-Erstellung 
+ * benÃ¶tigt werden.
  */
 public class LegoCompiler {
 

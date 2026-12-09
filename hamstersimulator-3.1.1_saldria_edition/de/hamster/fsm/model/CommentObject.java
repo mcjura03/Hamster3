@@ -20,7 +20,7 @@ import de.hamster.fsm.view.ContextMenuPanel;
 import de.hamster.fsm.view.FsmPanel;
 
 /**
- * Klasse, die einen Kommentar repräsentiert.
+ * Klasse, die einen Kommentar reprÃ¤sentiert.
  * @author Raffaela Ferrari
  *
  */
@@ -63,11 +63,11 @@ public class CommentObject extends RenderableObject{
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteComment = new JMenuItem("Kommentar l�schen");
+		JMenuItem deleteComment = new JMenuItem("Kommentar löschen");
 		deleteComment.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteComment);
 		
-		JMenuItem renameComment = new JMenuItem("Kommentartext �ndern");
+		JMenuItem renameComment = new JMenuItem("Kommentartext ändern");
 		renameComment.addActionListener(new RenameObjectInContextMenu(this, 
 				((FsmPanel)panel).getAutomataPanel(), this.getXCoordinate(), this.getYCoordinate()));
 		menuItemList.add(renameComment);

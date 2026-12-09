@@ -36,7 +36,7 @@ import de.hamster.workbench.Utils;
 
 /**
  * Angepasstes JTextField, das ein Popup-Menu mit Unterpunkten bietet: -
- * Ausschneiden (Strg+X) - Kopieren (Strg+C) - Einfügen (Strg+V) - Löschen
+ * Ausschneiden (Strg+X) - Kopieren (Strg+C) - EinfÃ¼gen (Strg+V) - LÃ¶schen
  * (Strg+D) - Alles markieren
  * 
  * @author Timmah
@@ -150,7 +150,7 @@ public class JMyTextArea extends JTextArea implements ActionListener,
 
 	public void caretUpdate(CaretEvent e) {
 		// Dann ist ein Bereich markiert, den man dann Kopieren, Ausschneiden,
-		// Löschen kann
+		// LÃ¶schen kann
 		if (e.getMark() != e.getDot()) {
 			kopieren.setEnabled(true);
 		} else {
@@ -174,8 +174,8 @@ public class JMyTextArea extends JTextArea implements ActionListener,
 
 	public void keyReleased(KeyEvent e) {
 		// Es wird ein Knopf losgelassen. Jetzt hat der Benutzer die gegebene
-		// Zeit die Möglichkeit,
-		// die Eingabe weiter zu tätigen. Die Zeit läuft...
+		// Zeit die MÃ¶glichkeit,
+		// die Eingabe weiter zu tÃ¤tigen. Die Zeit lÃ¤uft...
 		timer.start();
 	}
 

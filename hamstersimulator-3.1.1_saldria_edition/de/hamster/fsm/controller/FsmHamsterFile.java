@@ -56,7 +56,7 @@ public class FsmHamsterFile extends HamsterFile {
 	}
 
 	// nicht veraendern!!!!
-	// �ndert das zugeordnete FSM-Programm
+	// Ändert das zugeordnete FSM-Programm
 	public void setProgram(FsmProgram p) {
 		this.program = p;
 	}

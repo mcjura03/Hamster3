@@ -28,11 +28,11 @@ import de.hamster.simulation.view.multimedia.realtimesimulation.RealtimeSimulati
 import de.hamster.simulation.view.multimedia.sound.*;
 
 /**
- * Diese Klasse enthält die Daten für die Darstellung der Hamsterwelt und die
- * Positionen. Sie enthält die Daten in aufbereiteter Form für die Darstellung
+ * Diese Klasse enthÃ¤lt die Daten fÃ¼r die Darstellung der Hamsterwelt und die
+ * Positionen. Sie enthÃ¤lt die Daten in aufbereiteter Form fÃ¼r die Darstellung
  * in 3D. (Interpolierte Hamsterposition, etc.)
  * 
- * Diese Klasse enthält die technischen Aspekte der Szene (Kamera etc.),
+ * Diese Klasse enthÃ¤lt die technischen Aspekte der Szene (Kamera etc.),
  * inhaltliche sind in der Hamsterworld.
  */
 
@@ -77,7 +77,7 @@ public class Scene implements Observer {
 
 		this.hamsterWorld = new HamsterWorld(materialController);
 
-		// hier haben wir einen gl-kontext, können also die texturen laden
+		// hier haben wir einen gl-kontext, kÃ¶nnen also die texturen laden
 		// lassen:
 		this.materialController.doTextureRefresh(gld);
 
@@ -97,7 +97,7 @@ public class Scene implements Observer {
 
 		this.camera.clearTransformation();
 
-		// diese werte errechnen sich aus der kartengröße und zentrieren die
+		// diese werte errechnen sich aus der kartengrÃ¶ÃŸe und zentrieren die
 		// karte:
 		this.camera.strafeRight(b / 2);
 		this.camera.moveForward(h / 2 * -1);
@@ -134,7 +134,7 @@ public class Scene implements Observer {
 
 	/**
 	 * 
-	 * Zeichnet die Szene. Erhält Systemzeit als Parameter um Animationen zu
+	 * Zeichnet die Szene. ErhÃ¤lt Systemzeit als Parameter um Animationen zu
 	 * interpolieren.
 	 */
 	public void draw(GLAutoDrawable gld, long time) {
@@ -144,7 +144,7 @@ public class Scene implements Observer {
 		// die positionen anhand der verstrichenen Zeit interpolieren:
 		this.positions.interpolatePositions(time);
 
-		// ggf. kamera für firstpeson-view anpassen:
+		// ggf. kamera fÃ¼r firstpeson-view anpassen:
 		if (this.firstPersonView) {
 
 			this.updateFirstPersonCamera();
@@ -159,7 +159,7 @@ public class Scene implements Observer {
 
 		this.light1.disable(gld);
 
-		// und die modelviewmatrix wieder in den ursprünglichen zustand bringen:
+		// und die modelviewmatrix wieder in den ursprÃ¼nglichen zustand bringen:
 		this.camera.restoreTransformation();
 
 	}

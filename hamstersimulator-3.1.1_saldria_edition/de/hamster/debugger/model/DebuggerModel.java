@@ -267,13 +267,18 @@ public class DebuggerModel implements Runnable {
 					} catch (Exception e) {
 						System.out.println(e);
 					} finally {
-						DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
-						DebuggerModel.isStop = false;
+						ScriptControl.finished(Thread.currentThread());
+						if (DebuggerModel.this.hamsterThread == Thread.currentThread()) {
+							DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
+							DebuggerModel.isStop = false;
+						}
 						SchemeHamster.getWorkbench().getEditor().getTabbedTextArea()
 								.propertyChange(DebuggerModel.this.currentFile, false);
 					}
 				}
 			};
+			this.hamsterThread.setDaemon(true);
+			ScriptControl.setPaused(false);
 			this.hamsterThread.start();
 		}
 		// Prolog
@@ -300,32 +305,35 @@ public class DebuggerModel implements Runnable {
 
 						/*
 						 * Merke sich den alten Zustand des Territoriums vor,
-						 * damit die M�glichkeit des Zur�cksetzens genutzt
+						 * damit die Möglichkeit des Zurücksetzens genutzt
 						 * werden kann.
 						 */
 						Workbench.getWorkbench().getSimulation().getSimulationModel().start();
 						/*
-						 * �berpr�fe, ob der Prolog-Prozess noch
-						 * ordnungsgem�� l�uft und starte ihn gegebenfalls
+						 * Überprüfe, ob der Prolog-Prozess noch
+						 * ordnungsgemäß läuft und starte ihn gegebenfalls
 						 * neu..
 						 */
 						PrologController.get().ensurePrologEngineIsRunning();
 						/*
 						 * Initialisiere den PrologHamster neu. Dabei wird die
-						 * Prolog-Datenbank aufger�umt und das aktuelle
+						 * Prolog-Datenbank aufgeräumt und das aktuelle
 						 * Territorium neu importiert.
 						 */
 						PrologHamster.get().initPrologHamster();
 						/*
-						 * L�dt das Benutzerprogramm und startet die
+						 * Lädt das Benutzerprogramm und startet die
 						 * 'main.'-Prozedur.
 						 */
 						PrologHamster.get().start(DebuggerModel.this.currentFile);
 					} catch (Exception e) {
 						System.err.println(e);
 					} finally {
-						DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
-						DebuggerModel.isStop = false;
+						ScriptControl.finished(Thread.currentThread());
+						if (DebuggerModel.this.hamsterThread == Thread.currentThread()) {
+							DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
+							DebuggerModel.isStop = false;
+						}
 						Workbench.getWorkbench().getEditor().getTabbedTextArea()
 								.propertyChange(DebuggerModel.this.currentFile, false);
 						Workbench.getWorkbench().getSimulation().getSimulationTools()
@@ -333,6 +341,8 @@ public class DebuggerModel implements Runnable {
 					}
 				}
 			};
+			this.hamsterThread.setDaemon(true);
+			ScriptControl.setPaused(false);
 			this.hamsterThread.start();
 			// Python
 		} else if (file.getType() == HamsterFile.PYTHONPROGRAM) {
@@ -361,13 +371,18 @@ public class DebuggerModel implements Runnable {
 					} catch (Exception e) {
 						System.out.println(e);
 					} finally {
-						DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
-						DebuggerModel.isStop = false;
+						ScriptControl.finished(Thread.currentThread());
+						if (DebuggerModel.this.hamsterThread == Thread.currentThread()) {
+							DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
+							DebuggerModel.isStop = false;
+						}
 						Workbench.getWorkbench().getEditor().getTabbedTextArea()
 								.propertyChange(DebuggerModel.this.currentFile, false);
 					}
 				}
 			};
+			this.hamsterThread.setDaemon(true);
+			ScriptControl.setPaused(false);
 			this.hamsterThread.start();
 			// JavaScript
 		} else if (file.getType() == HamsterFile.JAVASCRIPTPROGRAM) {
@@ -396,13 +411,18 @@ public class DebuggerModel implements Runnable {
 					} catch (Exception e) {
 						System.out.println(e);
 					} finally {
-						DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
-						DebuggerModel.isStop = false;
+						ScriptControl.finished(Thread.currentThread());
+						if (DebuggerModel.this.hamsterThread == Thread.currentThread()) {
+							DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
+							DebuggerModel.isStop = false;
+						}
 						Workbench.getWorkbench().getEditor().getTabbedTextArea()
 								.propertyChange(DebuggerModel.this.currentFile, false);
 					}
 				}
 			};
+			this.hamsterThread.setDaemon(true);
+			ScriptControl.setPaused(false);
 			this.hamsterThread.start();
 			// Ruby
 		} else if (file.getType() == HamsterFile.RUBYPROGRAM) {
@@ -428,17 +448,22 @@ public class DebuggerModel implements Runnable {
 
 						// Hamster-datei laden und starten
 						RubyHamster.load(DebuggerModel.this.currentFile.load(), true);
-					} catch (ThreadDeath th) {
+					} catch (ProgramStoppedError th) {
 					} catch (Exception e) {
 						// System.out.println(e);
 					} finally {
-						DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
-						DebuggerModel.isStop = false;
+						ScriptControl.finished(Thread.currentThread());
+						if (DebuggerModel.this.hamsterThread == Thread.currentThread()) {
+							DebuggerModel.this.setState(DebuggerModel.NOT_RUNNING);
+							DebuggerModel.isStop = false;
+						}
 						Workbench.getWorkbench().getEditor().getTabbedTextArea()
 								.propertyChange(DebuggerModel.this.currentFile, false);
 					}
 				}
 			};
+			this.hamsterThread.setDaemon(true);
+			ScriptControl.setPaused(false);
 			this.hamsterThread.start();
 			// Scratch
 		} else if (file.getType() == HamsterFile.SCRATCHPROGRAM) {
@@ -505,6 +530,20 @@ public class DebuggerModel implements Runnable {
 
 	public static boolean isStop = false;
 
+	/**
+	 * Liefert true fuer Programme, die im Simulator-Prozess interpretiert
+	 * werden und ueber {@link ScriptControl} gesteuert werden.
+	 */
+	private static boolean isScriptProgram(HamsterFile file) {
+		if (file == null) {
+			return false;
+		}
+		char t = file.getType();
+		return t == HamsterFile.PYTHONPROGRAM || t == HamsterFile.RUBYPROGRAM
+				|| t == HamsterFile.JAVASCRIPTPROGRAM || t == HamsterFile.SCHEMEPROGRAM
+				|| t == HamsterFile.PROLOGPROGRAM;
+	}
+
 	@SuppressWarnings("deprecation")
 	public void stop() {
 		// System.out.println("STOPP");
@@ -514,7 +553,7 @@ public class DebuggerModel implements Runnable {
 		 * anders geschehen als bei Java-Hamstern.
 		 */
 		if (SchemeKonsole.isRunning) {
-			SchemeKonsole.hamsterThread.stop();
+			ScriptControl.requestStop(SchemeKonsole.hamsterThread);
 			this.setState(DebuggerModel.NOT_RUNNING);
 			// Martin + Python + Ruby + JavaScript
 		} else if (this.currentFile != null && (this.currentFile.getType() == HamsterFile.SCHEMEPROGRAM
@@ -522,10 +561,7 @@ public class DebuggerModel implements Runnable {
 				|| this.currentFile.getType() == HamsterFile.RUBYPROGRAM
 				|| this.currentFile.getType() == HamsterFile.JAVASCRIPTPROGRAM)) {
 			DebuggerModel.isStop = true;
-			try {
-				this.hamsterThread.stop();
-			} catch (ThreadDeath td) {
-			}
+			ScriptControl.requestStop(this.hamsterThread);
 			this.setState(DebuggerModel.NOT_RUNNING);
 			// Unlock editor text area for editing..
 			Workbench.getWorkbench().getEditor().getTabbedTextArea().propertyChange(this.currentFile, false);
@@ -550,7 +586,7 @@ public class DebuggerModel implements Runnable {
 		else if (this.currentFile != null && this.currentFile.getType() == HamsterFile.PROLOGPROGRAM) {
 			PrologController.get().stopPrologEngine();
 			DebuggerModel.isStop = false;
-			this.hamsterThread.stop();
+			ScriptControl.requestStop(this.hamsterThread);
 			this.setState(DebuggerModel.NOT_RUNNING);
 			// Unlock editor text area for editing..
 			Workbench.getWorkbench().getEditor().getTabbedTextArea().propertyChange(this.currentFile, false);
@@ -566,7 +602,9 @@ public class DebuggerModel implements Runnable {
 
 	public void resume() {
 		if (this.state == DebuggerModel.PAUSED) {
-			if (this.currentFile != null && this.currentFile.getType() == HamsterFile.SCRATCHPROGRAM) {
+			if (isScriptProgram(this.currentFile)) {
+				ScriptControl.setPaused(false);
+			} else if (this.currentFile != null && this.currentFile.getType() == HamsterFile.SCRATCHPROGRAM) {
 				ScratchHamster.getScratchHamster().resumeProgram();
 			} else if (this.currentFile != null && this.currentFile.getType() == HamsterFile.FSM) {
 				FsmHamster.getFSMHamster().resumeProgram();
@@ -587,7 +625,11 @@ public class DebuggerModel implements Runnable {
 
 	public void stepOver(HamsterFile file) {
 		this.currentFile = file;
-		if (this.currentFile != null && this.currentFile.getType() == HamsterFile.SCRATCHPROGRAM) {
+		if (isScriptProgram(this.currentFile)) {
+			if (this.state == DebuggerModel.PAUSED) {
+				ScriptControl.step();
+			}
+		} else if (this.currentFile != null && this.currentFile.getType() == HamsterFile.SCRATCHPROGRAM) {
 			ScratchHamster.getScratchHamster().stepOver((ScratchHamsterFile) this.currentFile);
 		} else if (this.currentFile != null && (this.currentFile.getType() == HamsterFile.FSM
 				|| this.currentFile.getType() == HamsterFile.FLOWCHART)) {
@@ -599,7 +641,11 @@ public class DebuggerModel implements Runnable {
 
 	public void stepInto(HamsterFile file) {
 		this.currentFile = file;
-		if (this.currentFile != null && this.currentFile.getType() == HamsterFile.SCRATCHPROGRAM) {
+		if (isScriptProgram(this.currentFile)) {
+			if (this.state == DebuggerModel.PAUSED) {
+				ScriptControl.step();
+			}
+		} else if (this.currentFile != null && this.currentFile.getType() == HamsterFile.SCRATCHPROGRAM) {
 			ScratchHamster.getScratchHamster().stepInto((ScratchHamsterFile) this.currentFile);
 		} else if (this.currentFile != null && this.currentFile.getType() == HamsterFile.FSM) {
 			FsmHamster.getFSMHamster().stepInto(((FsmHamsterFile) this.currentFile).getProgram());
@@ -620,6 +666,14 @@ public class DebuggerModel implements Runnable {
 				// TODO: Exceptions
 				return;
 			}
+		}
+		if (isScriptProgram(this.currentFile)) {
+			if (this.state != DebuggerModel.RUNNING) {
+				return;
+			}
+			ScriptControl.setPaused(true);
+			this.setState(DebuggerModel.PAUSED);
+			return;
 		}
 		this.setState(DebuggerModel.PAUSED);
 

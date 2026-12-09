@@ -93,8 +93,8 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Gibt die Stelle zurück, an der das Objekt bei einem anderen
-	 * BooleanObject eingefügt werden soll.
+	 * Gibt die Stelle zurÃ¼ck, an der das Objekt bei einem anderen
+	 * BooleanObject eingefÃ¼gt werden soll.
 	 * 
 	 * @return
 	 */
@@ -103,7 +103,7 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Setzt die Stelle, an der das Objekt eingefügt werden soll bei einem
+	 * Setzt die Stelle, an der das Objekt eingefÃ¼gt werden soll bei einem
 	 * anderen BooleanObject.
 	 * 
 	 * @param positioning
@@ -117,7 +117,7 @@ public class BooleanObject extends FsmObject {
 	public List<JMenuItem> getContextMenuItems(ContextMenuPanel panel) {
 		List<JMenuItem> menuItemList = new LinkedList<JMenuItem>();
 
-		JMenuItem deleteVoid = new JMenuItem(this.name + " l�schen");
+		JMenuItem deleteVoid = new JMenuItem(this.name + " löschen");
 		deleteVoid
 				.addActionListener(new DeleteObjectInContextMenu(this, panel));
 		menuItemList.add(deleteVoid);
@@ -145,7 +145,7 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Überprüft ob das rechte oder linke Rechteck angeklickt wurde oder die
+	 * ÃœberprÃ¼ft ob das rechte oder linke Rechteck angeklickt wurde oder die
 	 * Entsprechenden bei den Kind-Elementen.
 	 * 
 	 * @param x
@@ -169,7 +169,7 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Gibt zurück, ob das rechte oder linke Rechteck angeklickt wurde.
+	 * Gibt zurÃ¼ck, ob das rechte oder linke Rechteck angeklickt wurde.
 	 * 
 	 * @param x
 	 *            X-Koordinate des Klicks.
@@ -189,7 +189,7 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Gibt zurück, ob das rechte Rechteck angeklickt wurde.
+	 * Gibt zurÃ¼ck, ob das rechte Rechteck angeklickt wurde.
 	 * 
 	 * @param x
 	 *            X-Koordinate des Klicks.
@@ -206,7 +206,7 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Soll die dazugehörige Variablen setzen, damit klar ist ob der
+	 * Soll die dazugehÃ¶rige Variablen setzen, damit klar ist ob der
 	 * Integrierungsbereich gehighlightet werden soll.
 	 * 
 	 * @param canIntegrate
@@ -220,7 +220,7 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Fügt ein Element hinzu, wenn nicht schon ein Element an der
+	 * FÃ¼gt ein Element hinzu, wenn nicht schon ein Element an der
 	 * entsprechenden Position vorhanden ist.
 	 */
 	@Override
@@ -327,13 +327,13 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Methode für die Transformation des Endlichen Automaten in ein
+	 * Methode fÃ¼r die Transformation des Endlichen Automaten in ein
 	 * imperatives Java-Program.
 	 * 
 	 * @param buffer
 	 *            Buffer, indem der SourceCode geschrieben wird.
 	 * @param indentation
-	 *            Einrückfaktor
+	 *            EinrÃ¼ckfaktor
 	 */
 	public void writeSourceCode(StringBuffer buffer, int indentation) {
 		// nur die Subklassen haben diese Funktion implementiert
@@ -351,10 +351,10 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Simuliert die Ausführung des booleschen Ausdrucks.
+	 * Simuliert die AusfÃ¼hrung des booleschen Ausdrucks.
 	 * 
 	 * @param program
-	 *            FsmProgram, dass ausgeführt werden soll.
+	 *            FsmProgram, dass ausgefÃ¼hrt werden soll.
 	 * @return
 	 */
 	public Object checkPerform(FsmProgram program) {
@@ -385,11 +385,11 @@ public class BooleanObject extends FsmObject {
 	}
 
 	/**
-	 * Methode, um aus der Xml-Repräsentation des endlichen Automaten Objecte
+	 * Methode, um aus der Xml-ReprÃ¤sentation des endlichen Automaten Objecte
 	 * zu generieren.
 	 * 
 	 * @param booleanElement
-	 *            Mit diesem Element können die entsprechenden Xml-Elemente
+	 *            Mit diesem Element kÃ¶nnen die entsprechenden Xml-Elemente
 	 *            ausgelesen werden, um das BooleanElement zu erstellen.
 	 */
 	public void loadProgramm(Element booleanElement) {

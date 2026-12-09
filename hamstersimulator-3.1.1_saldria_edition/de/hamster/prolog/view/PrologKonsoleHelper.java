@@ -10,14 +10,14 @@ import de.hamster.prolog.controller.PrologController;
 import de.hamster.workbench.Workbench;
 
 /**
- * Diese Klasse hat die Funktion eines "Wächters" über die korekkte
+ * Diese Klasse hat die Funktion eines "WÃ¤chters" Ã¼ber die korekkte
  * Funktionsweise der Prolog-Engine. Sollte die Engine aufgrund einer Exception
  * oder per Benutzerbefehl beendet werden, wird diese automatisch neugestartet,
  * damit alle Konsolen-Eingaben auch eine entsprechende Wirkung haben. Parallel
- * dazu kümmert sich die Klasse um die Aktualisierung des Zeilenpräfixes ([break
+ * dazu kÃ¼mmert sich die Klasse um die Aktualisierung des ZeilenprÃ¤fixes ([break
  * level] [mode] ?-) in der Konsole.
  * 
- * @author Andreas Schäfer
+ * @author Andreas SchÃ¤fer
  */
 public class PrologKonsoleHelper extends Thread {
 	/**
@@ -32,7 +32,7 @@ public class PrologKonsoleHelper extends Thread {
 
 	/**
 	 * Signalisiert das Ende einer Prolog-Anfrage. In diesem Fall geschieht
-	 * darauffolgend die Aktualisierung des Zeilenpräfixes.
+	 * darauffolgend die Aktualisierung des ZeilenprÃ¤fixes.
 	 */
 	private boolean endOfQuery;
 
@@ -90,8 +90,8 @@ public class PrologKonsoleHelper extends Thread {
 								}
 							}
 							/*
-							 * Füge gemäß dem aktuellen Zustand entsprechends
-							 * Query-Präfix hinzu.
+							 * FÃ¼ge gemÃ¤ÃŸ dem aktuellen Zustand entsprechends
+							 * Query-PrÃ¤fix hinzu.
 							 */
 							boolean tracing = PrologKonsole.get().isTracing();
 							boolean debugging = PrologKonsole.get()
@@ -144,8 +144,8 @@ public class PrologKonsoleHelper extends Thread {
 				} // End of synchronized(this)
 
 				/*
-				 * Prüfe zur Sicherheit nach, ob der Prolog-Interpreter-Process
-				 * noch weiterhin ordnungsgemäß ausgeführt wird. Falls nicht,
+				 * PrÃ¼fe zur Sicherheit nach, ob der Prolog-Interpreter-Process
+				 * noch weiterhin ordnungsgemÃ¤ÃŸ ausgefÃ¼hrt wird. Falls nicht,
 				 * schreibe ein Hinweis auf die PrologKonsole und starte ihn
 				 * neu..
 				 */
@@ -161,8 +161,8 @@ public class PrologKonsoleHelper extends Thread {
 				}
 
 				/*
-				 * Nochmals ide Checkbox für die PrologKonsole überprüfen. Dies
-				 * ist notwendig, da PrologKonsole durchaus früher erstellt
+				 * Nochmals ide Checkbox fÃ¼r die PrologKonsole Ã¼berprÃ¼fen. Dies
+				 * ist notwendig, da PrologKonsole durchaus frÃ¼her erstellt
 				 * werden kann als die entsprechende Checkbox.
 				 */
 				if (Workbench.winPKon != null) {

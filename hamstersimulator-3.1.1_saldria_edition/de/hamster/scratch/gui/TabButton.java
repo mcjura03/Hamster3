@@ -48,8 +48,8 @@ public class TabButton implements MouseListener {
 	}
 	
 	/**
-	 * Wird im Konstruktor aufgerufen und lädt LookAndFeel Bilder.
-	 * Diese Methode wird nur einmalig ausgeführt, da die Bilder
+	 * Wird im Konstruktor aufgerufen und lÃ¤dt LookAndFeel Bilder.
+	 * Diese Methode wird nur einmalig ausgefÃ¼hrt, da die Bilder
 	 * statisch in der Klasse sind.
 	 */
 	private void loadImages() {
@@ -146,8 +146,8 @@ public class TabButton implements MouseListener {
 	}
 	
 	/**
-	 * Führt für alle angemeldeten TabClickHandler die darin
-	 * enthaltene Methode onClick(TabButton) aus und übergibt
+	 * FÃ¼hrt fÃ¼r alle angemeldeten TabClickHandler die darin
+	 * enthaltene Methode onClick(TabButton) aus und Ã¼bergibt
 	 * dabei diesen TabButton als Sender und die angeklickte
 	 * Koordinate.
 	 * @param x
@@ -161,7 +161,7 @@ public class TabButton implements MouseListener {
 	}
 	
 	/**
-	 * Fügt diesem TabButton einen TabClickHandler hinzu 
+	 * FÃ¼gt diesem TabButton einen TabClickHandler hinzu 
 	 * @param handler
 	 */
 	public void addTabClickHandler(TabClickHandler handler) {
@@ -173,9 +173,9 @@ public class TabButton implements MouseListener {
 	}
 	
 	/**
-	 * Fügt einen TabChangedHandler zu diesem TabPanel hinzu, dessen
+	 * FÃ¼gt einen TabChangedHandler zu diesem TabPanel hinzu, dessen
 	 * interne Methode tabChanged aufgerufen wird, sobald sich der
-	 * aktive Tab ändert.
+	 * aktive Tab Ã¤ndert.
 	 * @param handler
 	 * Handler, der beim Tabwechsel aufgerufen werden soll
 	 */

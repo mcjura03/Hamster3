@@ -9,8 +9,8 @@ import de.hamster.scratch.ScratchUtils;
 /**
  * Ein MenuItem symbolisiert einen Eintrag im ContextMenu.
  * Dieser besitzt einen Namen, der im Menu angezeigt wird
- * und einen dazugehörigen ClickHandler, dessen Methode
- * onClick() ausgeführt wird, sobald auf diesen Menueintrag
+ * und einen dazugehÃ¶rigen ClickHandler, dessen Methode
+ * onClick() ausgefÃ¼hrt wird, sobald auf diesen Menueintrag
  * geklickt wurde.
  * @author HackZ
  *
@@ -41,7 +41,7 @@ public class MenuItem {
 	}
 	
 	/**
-	 * Zeichnet das MenuItem auf das übergebene Graphics Element
+	 * Zeichnet das MenuItem auf das Ã¼bergebene Graphics Element
 	 * @param g
 	 * Graphics Element, auf dem gerendert werden soll.
 	 */
@@ -55,9 +55,9 @@ public class MenuItem {
 	}
 	
 	/**
-	 * Ändert die Position und die Abmessungen des MenuItems.
+	 * Ã„ndert die Position und die Abmessungen des MenuItems.
 	 * Dies geschieht beim erstellen des ContextMenus, wenn
-	 * die einzelnen Menueeinträge ihre eigenen Positionen
+	 * die einzelnen MenueeintrÃ¤ge ihre eigenen Positionen
 	 * bekommen.
 	 * @param x
 	 * x Koordinate
@@ -66,7 +66,7 @@ public class MenuItem {
 	 * @param width
 	 * Breite des MenuItems
 	 * @param height
-	 * Höhe des MenuItems
+	 * HÃ¶he des MenuItems
 	 */
 	public void setBounds(int x, int y, int width, int height) {
 		this.x = x;
@@ -92,7 +92,7 @@ public class MenuItem {
 	}
 	
 	/**
-	 * Liefert die Höhe des MenuItems.
+	 * Liefert die HÃ¶he des MenuItems.
 	 * @return
 	 */
 	public int getHeight() {
@@ -109,7 +109,7 @@ public class MenuItem {
 	
 	/**
 	 * Setzt die <tt>hovered</tt> Variable fest, die
-	 * über die Hintergrundfarbe bestimmt.
+	 * Ã¼ber die Hintergrundfarbe bestimmt.
 	 * @param value
 	 */
 	public void setHovered(boolean value) {
@@ -117,7 +117,7 @@ public class MenuItem {
 	}
 	
 	/**
-	 * Liefert den boolschen Wert zurück, ob das
+	 * Liefert den boolschen Wert zurÃ¼ck, ob das
 	 * MenuItem aktiv ist und angeklickt werden kann.
 	 * @return
 	 */
@@ -135,7 +135,7 @@ public class MenuItem {
 	}
 	
 	/**
-	 * Liefert abhängig von <tt>hovered</tt>
+	 * Liefert abhÃ¤ngig von <tt>hovered</tt>
 	 * die Hintergrundfarbe des MenuItems.
 	 * @return
 	 */
@@ -147,7 +147,7 @@ public class MenuItem {
 	}
 	
 	/**
-	 * Liefert abhängig von <tt>enabled</tt>
+	 * Liefert abhÃ¤ngig von <tt>enabled</tt>
 	 * die Farbe des Textes.
 	 * @return
 	 */
@@ -185,7 +185,7 @@ public class MenuItem {
 	 * Wird vom ContextMenu aufgerufen, wenn auf
 	 * dieses MenuItem geklickt wurde. Das veranlasst
 	 * den im MenuItem enthaltenen ClickHandler die
-	 * Methode onClick() auszuführen.
+	 * Methode onClick() auszufÃ¼hren.
 	 */
 	public void onClick() {
 		if (!enabled)

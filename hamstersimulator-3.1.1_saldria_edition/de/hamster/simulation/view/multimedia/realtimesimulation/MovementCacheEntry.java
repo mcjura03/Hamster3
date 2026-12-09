@@ -11,7 +11,7 @@ import de.hamster.simulation.model.Terrain;
 /**
  * @author chris
  * 
- * Der Cache für die diskreten Hamsterpositionen
+ * Der Cache fÃ¼r die diskreten Hamsterpositionen
  *
  */
 

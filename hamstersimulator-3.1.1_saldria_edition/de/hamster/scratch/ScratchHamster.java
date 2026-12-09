@@ -5,7 +5,7 @@ import de.hamster.interpreter.Hamster;
 import de.hamster.workbench.Workbench;
 
 /**
- * Repr‰sentation des Standard-Hamsters als Scratch-Hamster
+ * Repr√§sentation des Standard-Hamsters als Scratch-Hamster
  * 
  * @author dibo
  * 
@@ -39,7 +39,7 @@ public class ScratchHamster extends Hamster {
 	 * Wird aufgerufen, wenn der Nutzer den Start-Button klickt
 	 * 
 	 * @param file
-	 *            die auszuf¸hrende Datei/Programm
+	 *            die auszuf√ºhrende Datei/Programm
 	 */
 	public void startProgram(ScratchHamsterFile file) {
 		if (program == null) {
@@ -77,7 +77,7 @@ public class ScratchHamster extends Hamster {
 	}
 
 	/**
-	 * Wird aufgerufen, wenn der Nutzer w‰hrend das Programm pausiert den
+	 * Wird aufgerufen, wenn der Nutzer w√§hrend das Programm pausiert den
 	 * Start-Button klickt
 	 */
 	public void resumeProgram() {

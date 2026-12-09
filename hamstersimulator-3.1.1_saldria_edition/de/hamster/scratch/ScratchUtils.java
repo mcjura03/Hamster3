@@ -35,14 +35,14 @@ import de.hamster.workbench.Utils;
 import de.hamster.workbench.Workbench;
 
 /**
- * Die ScratchUtils bieten einige nütliche statische Funktionen, so
+ * Die ScratchUtils bieten einige nÃ¼tliche statische Funktionen, so
  * dass der Sourcecode minimiert wird.
  * @author HackZ
  *
  */
 public class ScratchUtils {
 	/**
-	 * Lädt die Ressource als Bild von der übergebenen
+	 * LÃ¤dt die Ressource als Bild von der Ã¼bergebenen
 	 * Position <tt>name</tt>.
 	 * @param name
 	 * Lokale Refferenz zu der Ressource.
@@ -66,10 +66,10 @@ public class ScratchUtils {
 	}
 	
 	/**
-	 * Liefert die Breite zu dem übergebenen Text mit der übergebenen
+	 * Liefert die Breite zu dem Ã¼bergebenen Text mit der Ã¼bergebenen
 	 * Schriftart.
 	 * @param text
-	 * Text zu dem die Breite geprüft werden soll.
+	 * Text zu dem die Breite geprÃ¼ft werden soll.
 	 * @param font
 	 * Schriftart, mit der der Text geschrieben wird.
 	 * @return
@@ -83,14 +83,14 @@ public class ScratchUtils {
 	}
 	
 	/**
-	 * Liefert die Höhe zu dem übergebenen Text mit der übergebenen
+	 * Liefert die HÃ¶he zu dem Ã¼bergebenen Text mit der Ã¼bergebenen
 	 * Schriftart.
 	 * @param text
-	 * Text zu dem die Höhe geprüft werden soll.
+	 * Text zu dem die HÃ¶he geprÃ¼ft werden soll.
 	 * @param font
 	 * Schriftart, mit der der Text geschrieben wird.
 	 * @return
-	 * Höhe in Pixeln.
+	 * HÃ¶he in Pixeln.
 	 */
 	public static int getTextHeight(String text, Font font) {
 		BufferedImage temp = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
@@ -108,10 +108,10 @@ public class ScratchUtils {
 	}
 	
 	/**
-	 * Überprüft, ob der übergebene text allen Javaidentifier 
+	 * ÃœberprÃ¼ft, ob der Ã¼bergebene text allen Javaidentifier 
 	 * Konventionen entspricht.
 	 * @param text
-	 * text, der geprüft wird.
+	 * text, der geprÃ¼ft wird.
 	 * @throws InvalidIdentifierException
 	 * Wird geworfen, falls der Bezeichner nicht den
 	 * Javakonventionen entspricht.
@@ -125,13 +125,13 @@ public class ScratchUtils {
 		
 		for (int i = 1; i < text.length(); i++)
 			if (!(isIdentifierChar(text.charAt(i)) || isNumeric(text.charAt(i))))
-				throw new InvalidIdentifierException("Der Bezeichner enthält unzulässige Zeichen!");
+				throw new InvalidIdentifierException("Der Bezeichner enthÃ¤lt unzulÃ¤ssige Zeichen!");
 	}
 	
 	/**
-	 * Überprüft, ob der Buchtabe in einem Javaidentifier vorkommen darf
+	 * ÃœberprÃ¼ft, ob der Buchtabe in einem Javaidentifier vorkommen darf
 	 * @param c
-	 * Zu prüfender Buchstabe.
+	 * Zu prÃ¼fender Buchstabe.
 	 * @return
 	 * true, wenn der Buchtabe verwendet werden darf.
 	 */
@@ -152,9 +152,9 @@ public class ScratchUtils {
 	}
 	
 	/**
-	 * Überprüft, ob der Character numerisch ist
+	 * ÃœberprÃ¼ft, ob der Character numerisch ist
 	 * @param c
-	 * Zu prüfender Character
+	 * Zu prÃ¼fender Character
 	 * @return
 	 * true, wenn der Character numerisch ist (0-9).
 	 */
@@ -166,8 +166,8 @@ public class ScratchUtils {
 	}
 	
 	/**
-	 * Erstellt ein Redenerable, das dem übergebenen Namen entspricht
-	 * und liefert diesen zurück.
+	 * Erstellt ein Redenerable, das dem Ã¼bergebenen Namen entspricht
+	 * und liefert diesen zurÃ¼ck.
 	 * @param name
 	 * Name des Renderables
 	 * @param type

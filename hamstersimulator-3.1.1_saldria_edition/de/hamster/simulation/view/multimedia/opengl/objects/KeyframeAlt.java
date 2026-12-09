@@ -3,7 +3,7 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /**
  * @author chris
  * 
- * Keyframeklase für altes Meshformat. Enthält eine Liste an Dreiecken.
+ * Keyframeklase fÃ¼r altes Meshformat. EnthÃ¤lt eine Liste an Dreiecken.
  */
 
 import java.util.ArrayList;

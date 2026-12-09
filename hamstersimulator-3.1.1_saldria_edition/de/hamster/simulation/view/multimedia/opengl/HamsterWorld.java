@@ -3,7 +3,7 @@ package de.hamster.simulation.view.multimedia.opengl;
 /**
  * @author chris
  * 
- * Enthält die Definition der Hamsterwelt und die Methoden, sie zu zeichnen.
+ * EnthÃ¤lt die Definition der Hamsterwelt und die Methoden, sie zu zeichnen.
  * Hier werden die Objekte, Materialien und Texturen geladen und verwaltet.
  */
 
@@ -48,7 +48,7 @@ public class HamsterWorld {
 			new Color(java.awt.Color.ORANGE), new Color(java.awt.Color.PINK),
 			new Color(java.awt.Color.GRAY), new Color(java.awt.Color.WHITE) };
 
-	// die objekte für den Default- und die Extra-Hamster:
+	// die objekte fÃ¼r den Default- und die Extra-Hamster:
 	private Obj hamster = null;
 	private ArrayList<Obj> hamsters = null;
 
@@ -70,7 +70,7 @@ public class HamsterWorld {
 
 	private void createObjects() {
 
-		// ein körner-material erstellen:
+		// ein kÃ¶rner-material erstellen:
 		Material m1 = new Material();
 		m1.setAmbientAndDiffuse(new Color(0.8f, 0.8f, 0f));
 		mC.defineAndRequestMaterial(m1);
@@ -121,7 +121,7 @@ public class HamsterWorld {
 
 		if (model.getTerrain().getWidth() != this.width
 				|| model.getTerrain().getHeight() != this.height) {
-			// die karte hat sich geändert, es muss gleich ne neue her:
+			// die karte hat sich geÃ¤ndert, es muss gleich ne neue her:
 			this.untergrund = null;
 		}
 
@@ -157,7 +157,7 @@ public class HamsterWorld {
 		}
 		gl.glPopMatrix();
 
-		// körner und mauern zeichnen:
+		// kÃ¶rner und mauern zeichnen:
 		for (int i = 0; i < width; i++) {
 			for (int j = 0; j < height; j++) {
 
@@ -190,15 +190,15 @@ public class HamsterWorld {
 			}
 		}
 
-		// alle hamster im entry durchlaufen. mit -1 für den default hamster
+		// alle hamster im entry durchlaufen. mit -1 fÃ¼r den default hamster
 		// anfagen:
 		Obj h = null;
 		for (int i = -1; i < positions.getNumberOfHamsters() - 1; i++) {
 
-			// den jeweiligen Hamster wählen. Achtung: Im Multi-Hamster-Modus
-			// können zur Laufzeit neue Hamster entstehen. Wenn wir also noch
+			// den jeweiligen Hamster wÃ¤hlen. Achtung: Im Multi-Hamster-Modus
+			// kÃ¶nnen zur Laufzeit neue Hamster entstehen. Wenn wir also noch
 			// nicht genug
-			// Hamsterobjekte erzeugt haben, müssen wir das jetzt tun.
+			// Hamsterobjekte erzeugt haben, mÃ¼ssen wir das jetzt tun.
 			h = this.hamster;
 			if (i >= 0) {
 

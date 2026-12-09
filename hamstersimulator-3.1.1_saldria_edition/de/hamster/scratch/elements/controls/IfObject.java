@@ -27,7 +27,7 @@ public class IfObject extends ControlObject {
 		if (childs.get(0) != null)
 			bool = (Boolean) childs.get(0).perform(program);
 
-		// If ausführen
+		// If ausfÃ¼hren
 		if (bool && childs.get(1) != null)
 			childs.get(1).perform(program);
 

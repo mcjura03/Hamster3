@@ -3,10 +3,10 @@ package de.hamster.simulation.view.multimedia.opengl.objects;
 /**
  * @author chris
  * 
- * Heighmapklasse zur Darstellung zufällig generierter Landschaften.
+ * Heighmapklasse zur Darstellung zufÃ¤llig generierter Landschaften.
  * 
- * Erzeugt erst eine zufällige Hightmap und wandelt diese dann in ein entsprechendes Mesh um.
- * auf Wunsch werden die Kanten der Felder mit Rahmen versehen, was beim SPielfeld für den
+ * Erzeugt erst eine zufÃ¤llige Hightmap und wandelt diese dann in ein entsprechendes Mesh um.
+ * auf Wunsch werden die Kanten der Felder mit Rahmen versehen, was beim SPielfeld fÃ¼r den
  * Hamster benutzt wird.
  * 
  */

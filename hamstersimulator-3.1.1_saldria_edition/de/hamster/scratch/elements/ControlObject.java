@@ -317,7 +317,7 @@ public abstract class ControlObject extends Renderable {
 	}
 	
 	/**
-	 * Fügt in einem if-Statement ein Kindobjekt an
+	 * FÃ¼gt in einem if-Statement ein Kindobjekt an
 	 * @param child
 	 */
 	private void addIntern(Renderable child) {

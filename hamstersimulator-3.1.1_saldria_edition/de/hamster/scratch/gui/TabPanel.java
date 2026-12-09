@@ -66,8 +66,8 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Wird im Konstruktor aufgerufen und lädt LookAndFeel Bilder. Diese Methode
-	 * wird nur einmalig ausgeführt, da die Bilder statisch in der Klasse sind.
+	 * Wird im Konstruktor aufgerufen und lÃ¤dt LookAndFeel Bilder. Diese Methode
+	 * wird nur einmalig ausgefÃ¼hrt, da die Bilder statisch in der Klasse sind.
 	 */
 	private void loadImages() {
 		if (TabPanel.imgTop != null) {
@@ -157,10 +157,10 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Zeichnet die Ränder und Ecken der Komponente mit den dafür geladenen
-	 * Bildern. Die Ränder werden zum Schluss gezeichnet, so dass
-	 * Transparenzeffekte möglich sind und die darin enthaltenen Komponenten
-	 * unter den Rändern erscheinen.
+	 * Zeichnet die RÃ¤nder und Ecken der Komponente mit den dafÃ¼r geladenen
+	 * Bildern. Die RÃ¤nder werden zum Schluss gezeichnet, so dass
+	 * Transparenzeffekte mÃ¶glich sind und die darin enthaltenen Komponenten
+	 * unter den RÃ¤ndern erscheinen.
 	 * 
 	 * @param g
 	 *            Das Graphics-Objekt, auf dem gezeichnet werden soll
@@ -246,8 +246,8 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Fügt einen TabChangedHandler zu diesem TabPanel hinzu, dessen interne
-	 * Methode tabChanged aufgerufen wird, sobald sich der aktive Tab ändert.
+	 * FÃ¼gt einen TabChangedHandler zu diesem TabPanel hinzu, dessen interne
+	 * Methode tabChanged aufgerufen wird, sobald sich der aktive Tab Ã¤ndert.
 	 * 
 	 * @param handler
 	 *            Handler, der beim Tabwechsel aufgerufen werden soll
@@ -257,7 +257,7 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Fügt einen TabOpenedHandler zu diesem TabPanel hinzu, dessen interne
+	 * FÃ¼gt einen TabOpenedHandler zu diesem TabPanel hinzu, dessen interne
 	 * Methode tabChanged aufgerufen wird, sobald ein Tab geschlossen wird
 	 * 
 	 * @param handler
@@ -268,12 +268,12 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Fügt einen MethodChangeHandler zu diesem TabPanel hinzu, dessen interne
+	 * FÃ¼gt einen MethodChangeHandler zu diesem TabPanel hinzu, dessen interne
 	 * Methode onDelete oder onRename aufgerufen werden, sobald sich diese
 	 * Menupunkte aus dem Contextmenu aufgerufen wurden.
 	 * 
 	 * @param handler
-	 *            Handler, der beim Löschen oder Umbenennen aufgerufen werden
+	 *            Handler, der beim LÃ¶schen oder Umbenennen aufgerufen werden
 	 *            soll
 	 */
 	public void addMethodChangeHandler(MethodChangeHandler handler) {
@@ -281,7 +281,7 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Fügt einen ContextMenuHandler zu diesem TabPanel hinzu, dessen interne
+	 * FÃ¼gt einen ContextMenuHandler zu diesem TabPanel hinzu, dessen interne
 	 * Methode openContextMenu aufgerufen wird, sobald ein Menu aufgerufen wird.
 	 * 
 	 * @param handler
@@ -294,12 +294,12 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	private void openContextMenu(TabButton sender, int x, int y) {
 		ArrayList<MenuItem> items = new ArrayList<MenuItem>();
 
-		MenuItem temp = new MenuItem("Schließen", new CloseTabClickHandler(
+		MenuItem temp = new MenuItem("SchlieÃŸen", new CloseTabClickHandler(
 				sender));
 		temp.setEnabled(this.tabs.size() != 1);
 		items.add(temp);
 
-		MenuItem temp2 = new MenuItem("Andere schließen",
+		MenuItem temp2 = new MenuItem("Andere schlieÃŸen",
 				new CloseAllTabsExpectClickHandler(sender));
 		temp2.setEnabled(this.tabs.size() != 1);
 		items.add(temp2);
@@ -311,7 +311,7 @@ public class TabPanel extends JPanel implements RefreshHandler,
 		renameItem.setEnabled(!sender.getName().equals("main"));
 		items.add(renameItem);
 
-		MenuItem deleteItem = new MenuItem("Löschen",
+		MenuItem deleteItem = new MenuItem("LÃ¶schen",
 				new DeleteMethodClickHandler(sender));
 		deleteItem.setEnabled(!sender.getName().equals("main"));
 		items.add(deleteItem);
@@ -340,13 +340,13 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Fügt einen neuen TabButton zu diesem TabPanel hinzu
+	 * FÃ¼gt einen neuen TabButton zu diesem TabPanel hinzu
 	 * 
 	 * @param name
 	 *            Text auf dem Button
 	 */
 	public void addTab(String name) {
-		// Überprüfe, ob dieser Tab bereits existiert
+		// ÃœberprÃ¼fe, ob dieser Tab bereits existiert
 		if (this.existsTab(name)) {
 			this.tabChanged(name);
 			return;
@@ -397,7 +397,7 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Schliesst den übergebenen Tab. Vorausgesetzt es ist nicht der letzte.
+	 * Schliesst den Ã¼bergebenen Tab. Vorausgesetzt es ist nicht der letzte.
 	 * 
 	 * @param button
 	 */
@@ -419,8 +419,8 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Schliesst den übergebenen Tab. Vorausgesetzt es ist nicht der letzte,
-	 * ansonsten wird main geöffnet.
+	 * Schliesst den Ã¼bergebenen Tab. Vorausgesetzt es ist nicht der letzte,
+	 * ansonsten wird main geÃ¶ffnet.
 	 * 
 	 * @param button
 	 */
@@ -444,7 +444,7 @@ public class TabPanel extends JPanel implements RefreshHandler,
 	}
 
 	/**
-	 * Schliesst alle Tabs bis auf den übergebenen Tab.
+	 * Schliesst alle Tabs bis auf den Ã¼bergebenen Tab.
 	 * 
 	 * @param button
 	 */

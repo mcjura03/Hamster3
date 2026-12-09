@@ -47,7 +47,7 @@ import de.hamster.fsm.model.transition.output.EpsilonFunctionObject;
 import de.hamster.workbench.Utils;
 
 /**
- * Diese Klasse repräsentiert die Zeichenfläche für ein FSM-Programm in der GUI
+ * Diese Klasse reprÃ¤sentiert die ZeichenflÃ¤che fÃ¼r ein FSM-Programm in der GUI
  * des Hamster-Simulators
  * 
  * @author dibo, raffaela ferrari
@@ -65,10 +65,10 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	private static ImageIcon zoomOutImg;
 	private static ImageIcon layoutImg;
 
-	// für interne Zwecke
+	// fÃ¼r interne Zwecke
 	private TextArea textArea;
 
-	// das zugeordnete FSM-HamsterFile, über das das aktuelle FSM-Programm
+	// das zugeordnete FSM-HamsterFile, Ã¼ber das das aktuelle FSM-Programm
 	// ermittelt werden kann
 	private FsmHamsterFile file;
 	
@@ -91,12 +91,12 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	private JRadioButton nondeterministic;
 
 	/**
-	 * Erzeugt das FSM-Panel für das übergebene File (inkl. Programm)
+	 * Erzeugt das FSM-Panel fÃ¼r das Ã¼bergebene File (inkl. Programm)
 	 * 
 	 * @param file
 	 */
 	public FsmPanel(FsmHamsterFile file) {
-		this.file = file; // wichtig: nicht ändern!
+		this.file = file; // wichtig: nicht Ã¤ndern!
 		this.automataPanel = new FsmAutomataPanel(this);
 		
 		this.loadImages();
@@ -110,7 +110,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Erstellt das Menü auf der linken Seite
+	 * Erstellt das MenÃ¼ auf der linken Seite
 	 */
 	private JToolBar createFSMMenu() {
 		JToolBar toolbar = new JToolBar();
@@ -124,7 +124,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 		editMode.addMouseListener(new EditModeHandler(this.automataPanel));
 
 		deleteMode = FsmUtils.createToggleButton(deleteImg);
-		deleteMode.setToolTipText("L�schen");
+		deleteMode.setToolTipText("Löschen");
 		deleteMode.addMouseListener(new DeleteModeHandler(this.automataPanel));
 		
 		createState = FsmUtils.createToggleButton(createStateImg);
@@ -177,7 +177,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * kreiert das Menü oben
+	 * kreiert das MenÃ¼ oben
 	 */
 	private JToolBar createMenu() {
 		JToolBar toolbar = new JToolBar();
@@ -187,7 +187,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 		toolbar.setBackground(new Color(219,255,179));
 
 		zoomIn = FsmUtils.createButton(zoomInImg);
-		zoomIn.setToolTipText("Vergr��ern");
+		zoomIn.setToolTipText("Vergrößern");
 		zoomIn.addMouseListener(new ZoomInHandler(this));
 
 		zoomOut = FsmUtils.createButton(zoomOutImg);
@@ -232,8 +232,8 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * lädt alle statischen Bilder, die für das Menü benötigt werden.
-	 * Falls eines schon geladen ist, so müssen die anderen nicht mehr
+	 * lÃ¤dt alle statischen Bilder, die fÃ¼r das MenÃ¼ benÃ¶tigt werden.
+	 * Falls eines schon geladen ist, so mÃ¼ssen die anderen nicht mehr
 	 * geladen werden.
 	 */
 	private void loadImages() {
@@ -253,7 +253,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Setzt die zugeordnete TextArea (nicht verändern)
+	 * Setzt die zugeordnete TextArea (nicht verÃ¤ndern)
 	 */
 	public void setTextArea(TextArea area) {
 		this.textArea = area;
@@ -261,14 +261,14 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Liefert die zugeordnete TextArea (nicht verändern)
+	 * Liefert die zugeordnete TextArea (nicht verÃ¤ndern)
 	 */
 	public TextArea getTextArea() {
 		return this.textArea;
 	}
 
 	/**
-	 * Liefert das zugehörige FsmAutomataPanel
+	 * Liefert das zugehÃ¶rige FsmAutomataPanel
 	 */
 	public FsmAutomataPanel getAutomataPanel() {
 		return automataPanel;
@@ -284,7 +284,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 
 	/**
 	 * Setzt fest, dass das Panel modifiziert wurde, so dass der Speicherbutton
-	 * enabled wird (nicht verändern)
+	 * enabled wird (nicht verÃ¤ndern)
 	 */
 	public void modified() {
 		if (this.textArea == null) {
@@ -295,7 +295,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 
 	/**
 	 * Setzt fest, dass das Panel nicht modifiziert wurde, so dass der
-	 * Speicherbutton disabled wird (nicht verändern)
+	 * Speicherbutton disabled wird (nicht verÃ¤ndern)
 	 */
 	public void unmodified() {
 		if (this.textArea == null) {
@@ -306,8 +306,8 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 
 	/**
 	 * Wird aufgerufen, wenn ein FSM-Programm gestartet bzw. gestoppt wird.
-	 * Während einer Programm-Ausführung sollte das Programm nicht verändert
-	 * werden können (locked == true)
+	 * WÃ¤hrend einer Programm-AusfÃ¼hrung sollte das Programm nicht verÃ¤ndert
+	 * werden kÃ¶nnen (locked == true)
 	 */
 	public void setLocked(boolean locked) {
 		if(locked) {
@@ -344,7 +344,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 *  Für das Drucken; liefert die einzelnen Druckseiten
+	 *  FÃ¼r das Drucken; liefert die einzelnen Druckseiten
 	 *  @return Einzelne Druckseiten
 	 */
 	public BufferedImage[] getImages() {
@@ -383,8 +383,8 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 	
 	/**
-	 * Fügt eine neue Transition hinzu.
-	 * @param transition Transition, die hinzugefügt werden soll.
+	 * FÃ¼gt eine neue Transition hinzu.
+	 * @param transition Transition, die hinzugefÃ¼gt werden soll.
 	 */
 	public void createTransition(TransitionObject transition) {
 		((StateObject) transition.getParentRenderable()).addTransition(transition);
@@ -423,8 +423,8 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Löscht einen Zustand, sowie alle dazugehörigen Transitions.
-	 * @param state Zustand der gelöscht werden soll.
+	 * LÃ¶scht einen Zustand, sowie alle dazugehÃ¶rigen Transitions.
+	 * @param state Zustand der gelÃ¶scht werden soll.
 	 */
 	public void deleteState(StateObject state) {
 		this.getFsmProgram().removeState(state);
@@ -439,8 +439,8 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Löscht einen Kommentar.
-	 * @param comment Kommentar, der gelöscht werden soll.
+	 * LÃ¶scht einen Kommentar.
+	 * @param comment Kommentar, der gelÃ¶scht werden soll.
 	 */
 	public void deleteComment(CommentObject comment) {
 		this.getFsmProgram().removeComment(comment);
@@ -449,8 +449,8 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Löscht ein Objekt und beachtet dabei ggf. Sonderfälle.
-	 * @param object Objekt, welches gelöscht werden soll.
+	 * LÃ¶scht ein Objekt und beachtet dabei ggf. SonderfÃ¤lle.
+	 * @param object Objekt, welches gelÃ¶scht werden soll.
 	 */
 	@Override
 	public void deleteObject(RenderableObject object) {
@@ -517,7 +517,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 
 	/**
 	 * Ordnet den Graphen des endlichen Automaten an.
-	 * Die Zustände werden dabei in einem Kreis angeordnet.
+	 * Die ZustÃ¤nde werden dabei in einem Kreis angeordnet.
 	 */
 	public void layoutGraph() {
 		double height = this.automataPanel.getHeight();
@@ -543,10 +543,10 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Hilfsfunktion für Layout-Funktion um die X-Koordinate des Zustandes zu berechnen.
-	 * @param radius Radius des Kreises auf dem die Zustände angeordnet werden sollen.
+	 * Hilfsfunktion fÃ¼r Layout-Funktion um die X-Koordinate des Zustandes zu berechnen.
+	 * @param radius Radius des Kreises auf dem die ZustÃ¤nde angeordnet werden sollen.
 	 * @param width Breite des Panels.
-	 * @param angle Winkel der für die Berechnung der X-Koordinate wichtig ist.
+	 * @param angle Winkel der fÃ¼r die Berechnung der X-Koordinate wichtig ist.
 	 * @return
 	 */
 	private int xCoordinate(double radius, double width, double angle) {
@@ -554,10 +554,10 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Hilfsfunktion für Layout-Funktion um die Y-Koordinate des Zustandes zu berechnen.
-	 * @param radius Radius des Kreises auf dem die Zustände angeordnet werden sollen.
-	 * @param height Höhe des Panels.
-	 * @param angle Winkel der für die Berechnung der Y-Koordinate wichtig ist.
+	 * Hilfsfunktion fÃ¼r Layout-Funktion um die Y-Koordinate des Zustandes zu berechnen.
+	 * @param radius Radius des Kreises auf dem die ZustÃ¤nde angeordnet werden sollen.
+	 * @param height HÃ¶he des Panels.
+	 * @param angle Winkel der fÃ¼r die Berechnung der Y-Koordinate wichtig ist.
 	 * @return
 	 */
 	private int yCoordinate(double radius, double height, double angle) {
@@ -597,7 +597,7 @@ public class FsmPanel extends JPanel implements ContextMenuPanel{
 	}
 
 	/**
-	 * Gibt die JScrollPane um das AutomataPanel zurück.
+	 * Gibt die JScrollPane um das AutomataPanel zurÃ¼ck.
 	 * @return
 	 */
 	public JScrollPane getScrollPane() {

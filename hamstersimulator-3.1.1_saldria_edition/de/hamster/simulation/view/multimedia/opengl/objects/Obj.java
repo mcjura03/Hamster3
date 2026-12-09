@@ -17,7 +17,7 @@ import de.hamster.simulation.view.multimedia.opengl.material.MaterialController;
 /**
  * @author chris
  * 
- * Das 3D-Objekt. Enthält Meshes und Animationsdaten und kann aus einer Datei
+ * Das 3D-Objekt. EnthÃ¤lt Meshes und Animationsdaten und kann aus einer Datei
  * geladen werden.
  */
 public class Obj {
@@ -88,7 +88,7 @@ public class Obj {
 				
 			if (line.contains("Animation")) {
 				
-				// falls wir eben bereits eine animation eingelesen haben, müssen 
+				// falls wir eben bereits eine animation eingelesen haben, mÃ¼ssen 
 				// wir diese in die objekte eintragen, bevor wir die neue lesen:
 				if (a != null) {
 
@@ -166,7 +166,7 @@ public class Obj {
 		
 		Random rand = new Random(System.currentTimeMillis());
 		
-		// dies müssen wir auch noch setzen:
+		// dies mÃ¼ssen wir auch noch setzen:
 		o.currentAnimation = o.animations.get(0);
 		long v = rand.nextLong() % 1234;
 		o.startAnimating(System.currentTimeMillis() - v);

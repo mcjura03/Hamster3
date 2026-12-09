@@ -5,7 +5,7 @@ package de.hamster.simulation.view.multimedia.opengl;
  * @date 05.2007
  * 
  * Der OpenGLCOntroller ist ein Singleton, der wichtige Funktionen zur Steuerung
- * der OpenGL-Komponente enth‰lt. Diese Funktionen werden aus den bestehenden
+ * der OpenGL-Komponente enth√§lt. Diese Funktionen werden aus den bestehenden
  * Komponenten heraus aufgerufen, zB um das 3D-Fenster zu erstellen. 
  */
 
@@ -77,7 +77,7 @@ public class OpenGLController {
 		// animator erstellen:
 		animator = new Animator(canvas);
 
-		// listener erstellen und anh‰ngen:
+		// listener erstellen und anh√§ngen:
 		canvas.addGLEventListener(listener = new OpenGLEventListener(mainFrame,
 				canvas, animator, simModel, debModel));
 

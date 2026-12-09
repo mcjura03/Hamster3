@@ -45,7 +45,7 @@ import de.hamster.interpreter.HamsterException;
 import de.hamster.workbench.Workbench;
 
 /**
- * eine interne Repräsentation eines Flowchart-Programmes
+ * eine interne ReprÃ¤sentation eines Flowchart-Programmes
  * 
  * @author Gerrit Apeler
  * 
@@ -61,7 +61,7 @@ public class FlowchartProgram extends Thread {
 	private FlowchartObject prevRunningElement;
 
 	/**
-	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des übergebenen
+	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des Ã¼bergebenen
 	 * Flowchart-Programms
 	 * 
 	 * @param p
@@ -83,7 +83,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des übergebenen
+	 * Copy-Konstruktor: erzeugt eine wertegleiche Kopie des Ã¼bergebenen
 	 * Flowchart-Programms
 	 * 
 	 * @param p
@@ -115,7 +115,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Ausführung des Programms
+	 * AusfÃ¼hrung des Programms
 	 */
 	@Override
 	public void run() {
@@ -157,9 +157,9 @@ public class FlowchartProgram extends Thread {
 						// Methode
 						// durch
 						for (FlowchartObject o : m.getElemList()) {
-							// wenn das ausführende Element gefunden
+							// wenn das ausfÃ¼hrende Element gefunden
 							// und der Methoden-Name mit dem Component
-							// übereinstimmt ...
+							// Ã¼bereinstimmt ...
 							if (o.equals(this.runningElement)
 									&& draw.getName().equals(m.name)) {
 								// ... dann aktiviere den Tab
@@ -188,7 +188,7 @@ public class FlowchartProgram extends Thread {
 
 				Object currentExec;
 
-				// Ausführen des Elements
+				// AusfÃ¼hren des Elements
 				if (this.runningElement != null) {
 					currentExec = this.runningElement.execute(this);
 				} else {
@@ -240,7 +240,7 @@ public class FlowchartProgram extends Thread {
 					// this should never happen
 				}
 
-				// holt sich das nächste Elemente
+				// holt sich das nÃ¤chste Elemente
 				if (!recursionStack.isEmpty()) {
 					this.prevRunningElement = this.runningElement;
 					this.runningElement = recursionStack.pop();
@@ -275,22 +275,22 @@ public class FlowchartProgram extends Thread {
 		} catch (Exception exc) {
 			if (recursionStack.isEmpty() && runningElement == null) {
 				JOptionPane.showMessageDialog(null,
-						"Es gibt kein Element mehr zum Ausf�hren.\n"
+						"Es gibt kein Element mehr zum Ausführen.\n"
 								+ "Ein Stop-Element wurde nicht erreicht.",
-						"Ausf�hrung", JOptionPane.ERROR_MESSAGE);
+						"Ausführung", JOptionPane.ERROR_MESSAGE);
 			} else if (exc.getMessage() != null
 					&& exc.getMessage().equals("no_element")) {
 				JOptionPane
 						.showMessageDialog(
 								null,
-								"Es gibt kein n�chstes Element zum Ausf�hren.\n"
-										+ "Bitte �berpr�fen, ob das Stop-Element vorhanden/verbunden ist.",
-								"Ausf�hrung", JOptionPane.ERROR_MESSAGE);
+								"Es gibt kein nächstes Element zum Ausführen.\n"
+										+ "Bitte überprüfen, ob das Stop-Element vorhanden/verbunden ist.",
+								"Ausführung", JOptionPane.ERROR_MESSAGE);
 			} else if (exc.getMessage() != null
 					&& exc.getMessage().equals("no_start_proc")) {
 				JOptionPane.showMessageDialog(null,
 						"Das Start-Element im Unterprogramm fehlt.",
-						"Ausf�hrung", JOptionPane.ERROR_MESSAGE);
+						"Ausführung", JOptionPane.ERROR_MESSAGE);
 			} else if (exc instanceof HamsterException) {
 				JOptionPane.showMessageDialog(null, exc.toString(), "Hamster",
 						JOptionPane.ERROR_MESSAGE);
@@ -331,8 +331,8 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Diese Methode gibt zurück, ob das Programm gestoppt ist, oder gerade
-	 * läuft.
+	 * Diese Methode gibt zurÃ¼ck, ob das Programm gestoppt ist, oder gerade
+	 * lÃ¤uft.
 	 * 
 	 * @return true wenn das Programm gestoppt ist, false sonst
 	 */
@@ -341,7 +341,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Wird aufgerufen, wenn der Nutzer den Stopp-Button gedrückt hat.
+	 * Wird aufgerufen, wenn der Nutzer den Stopp-Button gedrÃ¼ckt hat.
 	 */
 	public synchronized void stopProgram() {
 		if (this.runningElement != null) {
@@ -357,14 +357,14 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Wird aufgerufen, wenn der Nutzer den Pause-Button gedrückt hat.
+	 * Wird aufgerufen, wenn der Nutzer den Pause-Button gedrÃ¼ckt hat.
 	 */
 	public synchronized void pauseProgram() {
 		this.isPaused = true;
 	}
 
 	/**
-	 * Wird aufgerufen, wenn der Nutzer den Resume-Button gedrückt hat.
+	 * Wird aufgerufen, wenn der Nutzer den Resume-Button gedrÃ¼ckt hat.
 	 */
 	public synchronized void resumeProgram() {
 		for (FlowchartObject o : this.getController().getElements()) {
@@ -375,7 +375,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Wird aufgerufen, wenn der Nutzer den Step-Button gedrückt hat.
+	 * Wird aufgerufen, wenn der Nutzer den Step-Button gedrÃ¼ckt hat.
 	 */
 	public synchronized void stepInto() {
 		if (this.prevRunningElement != null) {
@@ -391,7 +391,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * muss in allen Fällen aufgerufen werden, in denen das Programm beendet
+	 * muss in allen FÃ¤llen aufgerufen werden, in denen das Programm beendet
 	 * wird
 	 * 
 	 * @param hamster
@@ -410,10 +410,10 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Konvertiert das Flowchart-Programm in ein äquivalentes imperatives
+	 * Konvertiert das Flowchart-Programm in ein Ã¤quivalentes imperatives
 	 * Java-Hamster-Programm und liefert hierzu den Quellcode
 	 * 
-	 * @return Quellcode des äquivalenten imperativen Java-Hamster-Programms
+	 * @return Quellcode des Ã¤quivalenten imperativen Java-Hamster-Programms
 	 */
 	public String getSourceCode() {
 
@@ -450,7 +450,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Erstellt aus der übergebenen Datei ein Flowchart-Programm
+	 * Erstellt aus der Ã¼bergebenen Datei ein Flowchart-Programm
 	 * 
 	 * @param xmlFile
 	 *            eine XML-Datei mit einem abgespeicherten Flowchart-Programm
@@ -614,7 +614,7 @@ public class FlowchartProgram extends Thread {
 						}
 					}
 
-					// Element zum Controller hinzufügen
+					// Element zum Controller hinzufÃ¼gen
 					this.controller.addElement(element);
 					methodDoc.addElementToList(element);
 				}
@@ -788,7 +788,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Gibt die Elemente zurück Diese Methode ist deprecated. Benutze den
+	 * Gibt die Elemente zurÃ¼ck Diese Methode ist deprecated. Benutze den
 	 * FlowchartController!!!
 	 * 
 	 * @return Liste mit Elementen
@@ -799,7 +799,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Gibt die Methoden zurück Diese Methode ist deprecated. Benutze den
+	 * Gibt die Methoden zurÃ¼ck Diese Methode ist deprecated. Benutze den
 	 * FlowchartController!!!
 	 * 
 	 * @return Liste mit Methoden
@@ -810,7 +810,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Gibt die Methoden zurück Diese Methode ist deprecated. Benutze den
+	 * Gibt die Methoden zurÃ¼ck Diese Methode ist deprecated. Benutze den
 	 * FlowchartController!!!
 	 * 
 	 * @return Liste mit Transitionen
@@ -845,10 +845,10 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Gibt die JTabbedPane des Programms zurück Achtung! Deprecated! Benutze
+	 * Gibt die JTabbedPane des Programms zurÃ¼ck Achtung! Deprecated! Benutze
 	 * den FlowchartController!
 	 * 
-	 * @return die JTabbedPane (enthält die FlowchartDrawPanel)
+	 * @return die JTabbedPane (enthÃ¤lt die FlowchartDrawPanel)
 	 */
 	@Deprecated
 	public synchronized JTabbedPane getDrawPanel() {
@@ -856,7 +856,7 @@ public class FlowchartProgram extends Thread {
 	}
 
 	/**
-	 * Updated eine Methode, die verändert worden ist. Beim Threading müssen
+	 * Updated eine Methode, die verÃ¤ndert worden ist. Beim Threading mÃ¼ssen
 	 * an bestimmten Stellen die Daten aktualisiert werden.
 	 * 
 	 * @param updatedMethod
@@ -873,14 +873,14 @@ public class FlowchartProgram extends Thread {
 				this.controller.addMethod(tmpMethod);
 			}
 		}
-		// evtl. sogar komplett neue Methode hinzufügen
+		// evtl. sogar komplett neue Methode hinzufÃ¼gen
 		if (tmpMethod == null) {
 			this.controller.addMethod(tmpMethod);
 		}
 	}
 
 	/**
-	 * Gibt den Controller dieses Programms zurück
+	 * Gibt den Controller dieses Programms zurÃ¼ck
 	 * 
 	 * @return den Controller
 	 */

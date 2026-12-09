@@ -6,7 +6,7 @@ package de.hamster.simulation.view.multimedia.realtimesimulation;
 /**
  * @author chris
  * 
- * Datensatz für Positionen
+ * Datensatz fÃ¼r Positionen
  *
  */
 public class MovementSet {

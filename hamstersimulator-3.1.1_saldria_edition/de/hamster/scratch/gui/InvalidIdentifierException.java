@@ -2,7 +2,7 @@ package de.hamster.scratch.gui;
 
 /**
  * Die InvalidIdentifierException wird geworfen, wenn eine neue
- * Methode erstellt werden soll, deren Name ungültig in irgendeiner
+ * Methode erstellt werden soll, deren Name ungÃ¼ltig in irgendeiner
  * Form ist. Beispielsweise entspricht der Name nicht den Java
  * Konventionen oder ist bereits vergeben.
  * @author HackZ
@@ -18,7 +18,7 @@ public class InvalidIdentifierException extends Exception {
 	private String message;
 
 	/**
-	 * Erstelle eine neue Exception mit der übergebenen Message
+	 * Erstelle eine neue Exception mit der Ã¼bergebenen Message
 	 * @param message
 	 */
 	public InvalidIdentifierException(String message) {

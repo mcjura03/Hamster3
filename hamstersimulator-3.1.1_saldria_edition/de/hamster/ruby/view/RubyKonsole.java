@@ -29,7 +29,7 @@ import de.hamster.workbench.Utils;
 import de.hamster.workbench.Workbench;
 
 /**
- * Diese Klasse stellt eine JFrame als Konsole für Ruby-Code dar.
+ * Diese Klasse stellt eine JFrame als Konsole fÃ¼r Ruby-Code dar.
  */
 public class RubyKonsole extends JFrame implements ActionListener,
 		MouseListener {
@@ -50,7 +50,7 @@ public class RubyKonsole extends JFrame implements ActionListener,
 	static JScrollPane out;
 
 	// ein Speicher um ausgaben der display-Funktionen am ende wiedergeben zu
-	// können
+	// kÃ¶nnen
 	static String displaySpeicher;
 
 	static JButton submit;
@@ -69,7 +69,7 @@ public class RubyKonsole extends JFrame implements ActionListener,
 	JPopupMenu menu;
 
 	/*
-	 * nicht-öffentlicher Konstruktor
+	 * nicht-Ã¶ffentlicher Konstruktor
 	 */
 	private RubyKonsole() {
 
@@ -139,7 +139,7 @@ public class RubyKonsole extends JFrame implements ActionListener,
 	}
 
 	/**
-	 * Diese Funktion löscht den Inhalt des Eingabe- und Ausgabe-Felds
+	 * Diese Funktion lÃ¶scht den Inhalt des Eingabe- und Ausgabe-Felds
 	 */
 	public static void clear() {
 		input.setText("");
@@ -169,7 +169,7 @@ public class RubyKonsole extends JFrame implements ActionListener,
 	}
 
 	/**
-	 * Fügt dem Speicher die die display-Funktionen text hinzu.
+	 * FÃ¼gt dem Speicher die die display-Funktionen text hinzu.
 	 * 
 	 * @param text
 	 *            Auszugebener Text
@@ -274,7 +274,7 @@ public class RubyKonsole extends JFrame implements ActionListener,
 	public static Thread hamsterThread = null;
 
 	/**
-	 * Führt die entsprechenden Funktion be einer Eingabe aus.
+	 * FÃ¼hrt die entsprechenden Funktion be einer Eingabe aus.
 	 */
 	static void doInput() {
 		hamsterThread = new Thread() {
@@ -286,7 +286,7 @@ public class RubyKonsole extends JFrame implements ActionListener,
 					befehl = RubyKonsole.getInput().getText().trim();
 					// befehl = befehl.replaceAll("\n", "");
 
-					// code ausführen
+					// code ausfÃ¼hren
 					isRunning = true;
 					Workbench.getWorkbench().getDebuggerController()
 							.getDebuggerModel().setState(DebuggerModel.RUNNING);
@@ -340,7 +340,6 @@ public class RubyKonsole extends JFrame implements ActionListener,
 		try {
 			container = new ScriptingContainer(LocalVariableBehavior.PERSISTENT);
 			String command = "include Java\n";
-			command += "require \"hamstersimulator.jar\"\n";
 			command += "include_class \"de.hamster.ruby.model.RubyHamster\"\n";
 			command += "class Hamster < RubyHamster\n";
 			command += "end\n";

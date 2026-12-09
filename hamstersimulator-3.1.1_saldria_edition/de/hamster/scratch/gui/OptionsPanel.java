@@ -35,8 +35,8 @@ import de.hamster.scratch.gui.ScratchButton.ButtonType;
 
 /**
  * Das Optionspanel ist die Auswahl der Kategorien.
- * Es bietet die M�glichkeit die referenzierte
- * ElementListe zu f�llen, abh�ngig von der gew�hlten
+ * Es bietet die Möglichkeit die referenzierte
+ * ElementListe zu füllen, abhängig von der gewählten
  * Kategorie.
  * @author HackZ
  *
@@ -69,13 +69,13 @@ public class OptionsPanel extends JPanel {
 	/**
 	 * Erzeugt ein neues OptionsPanel mit der Referenz
 	 * aud die damit verbundene ElementList. Beim ersten
-	 * Erstellen werden die dazugeh�rigen Bilder geladen.
+	 * Erstellen werden die dazugehörigen Bilder geladen.
 	 * @param elements
-	 * Die ElementListe, mit dem das OptionsPanel verkn�pft
+	 * Die ElementListe, mit dem das OptionsPanel verknüpft
 	 * ist. Beim Laden einer Kategorie werden Elemente in
 	 * diese ElementList gelade.
 	 * @param storageController
-	 * Die Referenz auf den StorageController, f�r den Zugriff
+	 * Die Referenz auf den StorageController, für den Zugriff
 	 * auf die darin enthaltenen Funktionen
 	 */
 	public OptionsPanel(ElementList elements, ScratchPanel scratchPanel) {
@@ -100,8 +100,8 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Wird im Konstruktor aufgerufen und l�dt LookAndFeel Bilder.
-	 * Diese Methode wird nur einmalig ausgef�hrt, da die Bilder
+	 * Wird im Konstruktor aufgerufen und lädt LookAndFeel Bilder.
+	 * Diese Methode wird nur einmalig ausgeführt, da die Bilder
 	 * statisch in der Klasse sind.
 	 */
 	private void loadImages() {
@@ -137,10 +137,10 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Zeichnet die R�nder und Ecken der Komponente mit den daf�r
-	 * geladenen Bildern. Die R�nder werden zum Schluss gezeichnet,
-	 * so dass Transparenzeffekte m�glich sind und die darin
-	 * enthaltenen Komponenten unter den R�ndern erscheinen.
+	 * Zeichnet die Ränder und Ecken der Komponente mit den dafür
+	 * geladenen Bildern. Die Ränder werden zum Schluss gezeichnet,
+	 * so dass Transparenzeffekte möglich sind und die darin
+	 * enthaltenen Komponenten unter den Rändern erscheinen.
 	 * @param g
 	 * Das Graphics-Objekt, auf dem gezeichnet werden soll
 	 */
@@ -178,8 +178,8 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Setzt den �bergebenen Button als aktiv (farbig hervorgehoben)
-	 * und l�scht die alte Einstellung.
+	 * Setzt den übergebenen Button als aktiv (farbig hervorgehoben)
+	 * und löscht die alte Einstellung.
 	 * @param button
 	 */
 	public void setActive(ScratchButton button) {
@@ -220,7 +220,7 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Leert die Elementliste und F�gt alle vorhandenen void Methoden hinzu
+	 * Leert die Elementliste und Fügt alle vorhandenen void Methoden hinzu
 	 */
 	private void loadVoidMethods() {
 		setActive(button1);
@@ -244,7 +244,7 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Leert die Elementliste und F�gt alle vorhandenen boolean Methoden hinzu
+	 * Leert die Elementliste und Fügt alle vorhandenen boolean Methoden hinzu
 	 */
 	private void loadBooleanMethods() {
 		setActive(button2);
@@ -270,7 +270,7 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Leert die Elementliste und F�gt alle vorhandenen Steuerungsfunktionen hinzu
+	 * Leert die Elementliste und Fügt alle vorhandenen Steuerungsfunktionen hinzu
 	 */
 	private void loadControllerMethods() {
 		setActive(button3);
@@ -285,7 +285,7 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Der ClickHandler f�r den ersten Button "Anweisungen". Die
+	 * Der ClickHandler für den ersten Button "Anweisungen". Die
 	 * darin enthaltene Methode actionPerformed(ActionEvent e)
 	 * wird aufgerufen sobald der erste Button geklickt worden ist.
 	 * @author HackZ
@@ -300,7 +300,7 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Der ClickHandler f�r den zweiten Button "Boolsche Ausdr�cke". Die
+	 * Der ClickHandler für den zweiten Button "Boolsche Ausdrücke". Die
 	 * darin enthaltene Methode actionPerformed(ActionEvent e)
 	 * wird aufgerufen sobald der erste Button geklickt worden ist.
 	 * @author HackZ
@@ -315,7 +315,7 @@ public class OptionsPanel extends JPanel {
 	}
 	
 	/**
-	 * Der ClickHandler f�r den dritten Button "Steuerung". Die
+	 * Der ClickHandler für den dritten Button "Steuerung". Die
 	 * darin enthaltene Methode actionPerformed(ActionEvent e)
 	 * wird aufgerufen sobald der erste Button geklickt worden ist.
 	 * @author HackZ

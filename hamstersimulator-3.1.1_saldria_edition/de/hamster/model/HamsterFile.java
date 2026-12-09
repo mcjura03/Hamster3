@@ -130,7 +130,7 @@ public class HamsterFile implements Comparable {
 		this(type);
 		PrintWriter senke = null;
 		try {
-			senke = new PrintWriter(new FileWriter(file));
+			senke = new PrintWriter(file, "UTF-8");
 			senke.println(code);
 			senke.close();
 		} catch (Throwable t) {
@@ -470,17 +470,12 @@ public class HamsterFile implements Comparable {
 				return "";
 			}
 		}
-		byte[] buffer = null;
+		String s = "";
 		try {
-			FileInputStream input = new FileInputStream(file);
-			buffer = new byte[input.available()];
-			input.read(buffer);
-			input.close();
+			s = de.hamster.workbench.TextFiles.read(file);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		String s = new String(buffer);
 		if (isTerrain()) { // dibo 260110
 			type = TERRITORIUM;
 		} else if (isScratchProgram(s)) { // Scratch
@@ -632,9 +627,7 @@ public class HamsterFile implements Comparable {
 		}
 		// }
 		try {
-			FileOutputStream output = new FileOutputStream(file);
-			output.write(text.getBytes());
-			output.close();
+			de.hamster.workbench.TextFiles.write(file, text);
 			setModified(false);
 		} catch (IOException e) {
 			// TODO Auto-generated catch block

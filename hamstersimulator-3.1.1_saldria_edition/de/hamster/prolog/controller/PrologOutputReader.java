@@ -5,11 +5,11 @@ import java.util.Stack;
 
 /**
  * Diese Klasse liest Zeilenweise die Ausgaben des Prolog-Prozesses und leitet
- * diese an den {@link PrologController} weiter. Dabei wird für jede
+ * diese an den {@link PrologController} weiter. Dabei wird fÃ¼r jede
  * Ausgabezeile die Methode {@link PrologController#handlePrologOutput}
  * aufgerufen.
  * 
- * @author Andreas Schäfer
+ * @author Andreas SchÃ¤fer
  */
 public class PrologOutputReader extends Thread
 {
@@ -65,7 +65,7 @@ public class PrologOutputReader extends Thread
 						if(!doppelteZeile)
 						{
 							/*
-							 * Prüfe ob ein HamsterBefehl mit dabei ist. Falls ja, behandle 
+							 * PrÃ¼fe ob ein HamsterBefehl mit dabei ist. Falls ja, behandle 
 							 * ihn gesondert..
 							 */
 							String line = lines[i];
@@ -75,7 +75,7 @@ public class PrologOutputReader extends Thread
 								String part1 = line.substring(0, line.indexOf("prologhamster:"));
 								// Zeichenkette ab dem Hamsterbefehl..
 								String part2 = line.substring(line.indexOf("prologhamster:"));								
-								// Prüfe nach, dass dies keine 'listing'-Ausgabe ist.
+								// PrÃ¼fe nach, dass dies keine 'listing'-Ausgabe ist.
 								if(!part1.contains("write"))
 								{
 									// Nur wenn nicht leer ist es von Bedeutung..
@@ -95,7 +95,7 @@ public class PrologOutputReader extends Thread
 									PrologController.get().setWaitingForPrologAnswer(false);
 								}
 							}
-							// Eine Zeile die defenitiv kein Hamsterbefehl enthält..
+							// Eine Zeile die defenitiv kein Hamsterbefehl enthÃ¤lt..
 							else
 							{
 								String nextLine = ((i + 1) < lines.length) ? lines[i + 1] : null;

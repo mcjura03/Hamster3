@@ -1,8 +1,8 @@
 package de.hamster.fsm.model.state;
 
 /**
- * Exception, die ausgelöst wird, wenn bei der Ausführung mehrere Transitionen für einen Zustand gefunden
- * wurden, die ausführbar sind und der endliche Automat deterministisch.
+ * Exception, die ausgelÃ¶st wird, wenn bei der AusfÃ¼hrung mehrere Transitionen fÃ¼r einen Zustand gefunden
+ * wurden, die ausfÃ¼hrbar sind und der endliche Automat deterministisch.
  * @author Raffaela Ferrari
  *
  */
@@ -15,15 +15,15 @@ public class IsNondeterministicException extends Exception {
 	
 	/**
 	 * Konstruktor
-	 * @param stateName Name des Zustands, für den mehrere ausführbare Transitionen gefunden wurden.
+	 * @param stateName Name des Zustands, fÃ¼r den mehrere ausfÃ¼hrbare Transitionen gefunden wurden.
 	 */
 	public IsNondeterministicException(String stateName) {
-		this.message = "Es wurden f�r den Zustand " + stateName + " mehrere ausf�hrbare Transitionen" +
+		this.message = "Es wurden für den Zustand " + stateName + " mehrere ausführbare Transitionen" +
 				" gefunden, obwohl der Automat als deterministisch eingestellt ist.";
 	}
 
 	/**
-	 * Gibt den Exception-Text zurück
+	 * Gibt den Exception-Text zurÃ¼ck
 	 */
 	public String getMessage() {
 		return this.message;

@@ -8,7 +8,7 @@ import de.hamster.simulation.view.multimedia.opengl.math.Vector3f;
 /**
  * @author chris
  * 
- * Keyframe für neues Objektformat. Enthält Listen mit Vertices, Texturkoordinaten und Normals. 
+ * Keyframe fÃ¼r neues Objektformat. EnthÃ¤lt Listen mit Vertices, Texturkoordinaten und Normals. 
  * Diese werden in den einzelnen Dreiecken (Faces) indiziert.
  *
  */
@@ -85,10 +85,10 @@ public class Keyframe {
 			// zuerst alle face normals berechnen: 
 			this.calcNormals(0);
 
-			// alle unnötig doppelten vertices entfernen:
+			// alle unnÃ¶tig doppelten vertices entfernen:
 			this.trimVertexList();
 			
-			// wir löschen die smooth normals:
+			// wir lÃ¶schen die smooth normals:
 			this.normals = new ArrayList<Vector3f>();
 			
 			// wir setzen leeren normals:
@@ -107,7 +107,7 @@ public class Keyframe {
 				// wir addieren diesen face-normal auf den smoothnormal des betreffenden vertex:
 				this.normals.get(fa.a).add(fn);
 				
-				// auch addieren wir den face-normal auf den normal des nächsten vertex
+				// auch addieren wir den face-normal auf den normal des nÃ¤chsten vertex
 				this.normals.get(fa.b).add(fn);
 
 				// und... genau! 
@@ -118,7 +118,7 @@ public class Keyframe {
 			}
 			
 			// wir sind alle faces durchgegangen und haben die face-normals jeweils auf
-			// die smoothnormnals der vetices aufaddiert. jetzt müssen wür die so entstandenden
+			// die smoothnormnals der vetices aufaddiert. jetzt mÃ¼ssen wÃ¼r die so entstandenden
 			// smooth-normals nur noch normalisieren:
 			
 			for (int n = 0; n < this.normals.size(); n++) { 
@@ -134,7 +134,7 @@ public class Keyframe {
 	
 	 public void replaceVertex(int v1, int v2) {
     	
-    	// v1 löschen
+    	// v1 lÃ¶schen
     	this.vertices.remove(v1);
     	
     	// falls v2 einen nach vorne rutscht...

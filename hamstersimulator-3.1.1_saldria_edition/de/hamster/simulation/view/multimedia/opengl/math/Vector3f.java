@@ -4,7 +4,7 @@ package de.hamster.simulation.view.multimedia.opengl.math;
 /**
  * @author chris
  *
- * 3D-Vector mit einigen nützlichen Methoden
+ * 3D-Vector mit einigen nÃ¼tzlichen Methoden
  */
 public class Vector3f {
 

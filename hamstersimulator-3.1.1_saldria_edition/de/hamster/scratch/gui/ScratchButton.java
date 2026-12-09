@@ -14,8 +14,8 @@ import de.hamster.scratch.ScratchUtils;
 /**
  * Der farbige ScratchButton, der im OptionaPanel
  * vorkommt. Die Klasse ist abgeleitet von dem standard
- * Swing Button <tt>JButton</tt> mit der überschriebenen
- * Methode paint(Graphics g), die dafür sorgt, dass der
+ * Swing Button <tt>JButton</tt> mit der Ã¼berschriebenen
+ * Methode paint(Graphics g), die dafÃ¼r sorgt, dass der
  * Button dem LookAndFeel von Scratch angepasst wird
  * @author HackZ
  *
@@ -53,16 +53,16 @@ public class ScratchButton extends JButton implements MouseListener {
 	/**
 	 * Erzeugt einen neuen ScratchButton an der Position
 	 * <tt>x</tt>, <tt>y</tt> mit dem ButtonType <tt>type</tt>,
-	 * der für die Farbe und Überschrift des Buttons sorgt.
-	 * Beim ersten Erstellen werden die dazugehörigen Bilder
+	 * der fÃ¼r die Farbe und Ãœberschrift des Buttons sorgt.
+	 * Beim ersten Erstellen werden die dazugehÃ¶rigen Bilder
 	 * geladen.
 	 * @param x
 	 * x-Koordinate des Buttons.
 	 * @param y
 	 * y-Koordinate des Buttons.
 	 * @param type
-	 * Ein Typ aus der Enumeration <tt>ButtonType</tt>, der für
-	 * Farbe und Überschrift des Buttons sorgt.
+	 * Ein Typ aus der Enumeration <tt>ButtonType</tt>, der fÃ¼r
+	 * Farbe und Ãœberschrift des Buttons sorgt.
 	 */
 	public ScratchButton(int x, int y, ButtonType type) {
 		loadImages();
@@ -73,8 +73,8 @@ public class ScratchButton extends JButton implements MouseListener {
 	}
 	
 	/**
-	 * Wird im Konstruktor aufgerufen und lädt LookAndFeel Bilder.
-	 * Diese Methode wird nur einmalig ausgeführt, da die Bilder
+	 * Wird im Konstruktor aufgerufen und lÃ¤dt LookAndFeel Bilder.
+	 * Diese Methode wird nur einmalig ausgefÃ¼hrt, da die Bilder
 	 * statisch in der Klasse sind.
 	 */
 	private void loadImages() {
@@ -164,7 +164,7 @@ public class ScratchButton extends JButton implements MouseListener {
 	}
 	
 	/**
-	 * Liefert den boolschen Wert zurück, ob dieser Button
+	 * Liefert den boolschen Wert zurÃ¼ck, ob dieser Button
 	 * als aktiv gekennzeichnet ist.
 	 * @return
 	 */
@@ -173,9 +173,9 @@ public class ScratchButton extends JButton implements MouseListener {
 	}
 	
 	/**
-	 * Enumeration für die Typen der Buttons, die für den
+	 * Enumeration fÃ¼r die Typen der Buttons, die fÃ¼r den
 	 * Konstruktor des ScratchButtons verwendet werden. Diese
-	 * Enthalten die LookAndFeel Bilder und die Überschriften.
+	 * Enthalten die LookAndFeel Bilder und die Ãœberschriften.
 	 * @author HackZ
 	 *
 	 */
@@ -230,7 +230,7 @@ public class ScratchButton extends JButton implements MouseListener {
 
 			@Override
 			public String getButtonText() {
-				return "Boolesche Ausdrücke";
+				return "Boolesche AusdrÃ¼cke";
 			}
 
 			@Override
@@ -251,7 +251,7 @@ public class ScratchButton extends JButton implements MouseListener {
 		abstract public Image getLeftSideImage();
 		
 		/**
-		 * Lifert das Bild für die mittlere Wiederholung
+		 * Lifert das Bild fÃ¼r die mittlere Wiederholung
 		 * @return
 		 */
 		abstract public Image getMiddleClickedImage();
@@ -263,7 +263,7 @@ public class ScratchButton extends JButton implements MouseListener {
 		abstract public Image getRightClickImage();
 		
 		/**
-		 * Text für den Button
+		 * Text fÃ¼r den Button
 		 * @return
 		 */
 		abstract public String getButtonText();

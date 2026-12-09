@@ -39,7 +39,7 @@ public class ContextMenu extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Fügt diesem Menu einen neuen RefreshHandler hinzu, dieser
+	 * FÃ¼gt diesem Menu einen neuen RefreshHandler hinzu, dieser
 	 * wird aufgerufen, sobald das menu neu gezeichnet werden muss
 	 * @param handler
 	 */
@@ -74,7 +74,7 @@ public class ContextMenu extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Erstellt ein Menu mit den übergebenen Einträgen an der
+	 * Erstellt ein Menu mit den Ã¼bergebenen EintrÃ¤gen an der
 	 * Position (x - width; y)
 	 * @param menuItems
 	 * @param x

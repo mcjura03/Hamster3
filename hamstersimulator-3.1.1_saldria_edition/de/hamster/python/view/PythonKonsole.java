@@ -9,7 +9,7 @@ import de.hamster.workbench.Utils;
 import de.hamster.workbench.Workbench;
 
 /**
- * Diese Klasse stellt eine JFrame als Konsole für Python-Code dar.
+ * Diese Klasse stellt eine JFrame als Konsole fÃ¼r Python-Code dar.
  */
 public class PythonKonsole extends de.hamster.console.Console {
 
@@ -19,7 +19,7 @@ public class PythonKonsole extends de.hamster.console.Console {
 	InteractiveConsole interactiveConsole = null;
 
 	/*
-	 * nicht-öffentlicher Konstruktor
+	 * nicht-Ã¶ffentlicher Konstruktor
 	 */
 	private PythonKonsole() {
 

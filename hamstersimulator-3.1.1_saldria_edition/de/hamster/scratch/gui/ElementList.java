@@ -21,10 +21,10 @@ import de.hamster.workbench.Utils;
 /**
  * Eine ElementList dient zur Vorschau von Elementen ener
  * Kategorie. Dabei werden die verschiedenen Elemente durch
- * die Methode addElement(Renderable r) hinzugefügt und
- * automatisch untereinander angezeigt. Wird die Größe
- * der ElementList so weit geändert, dass nicht alle Elemente
- * angezeigt werden können, so erscheinen Scrollbalken, die
+ * die Methode addElement(Renderable r) hinzugefÃ¼gt und
+ * automatisch untereinander angezeigt. Wird die GrÃ¶ÃŸe
+ * der ElementList so weit geÃ¤ndert, dass nicht alle Elemente
+ * angezeigt werden kÃ¶nnen, so erscheinen Scrollbalken, die
  * den sichtbaren Bereich verschieben.
  * @author HackZ
  *
@@ -61,11 +61,11 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	/**
 	 * Erzeugt eine neue ElementList mit der Referenz auf das
 	 * Parent-Objekt, in das neue Elemente, die aus der Liste
-	 * ausgewählt wurden, hinzugefürt werden. Beim ersten
-	 * Erstellen werden die dazugehörigen Bilder geladen.
+	 * ausgewÃ¤hlt wurden, hinzugefÃ¼rt werden. Beim ersten
+	 * Erstellen werden die dazugehÃ¶rigen Bilder geladen.
 	 * @param parent
-	 * Der Renderer, in das gewählte Elemente aus der Liste
-	 * hinzugefügt werden.
+	 * Der Renderer, in das gewÃ¤hlte Elemente aus der Liste
+	 * hinzugefÃ¼gt werden.
 	 */
 	public ElementList(ScratchPanel parent) {
 		this.parent = parent;
@@ -104,8 +104,8 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Wird im Konstruktor aufgerufen und lädt LookAndFeel Bilder.
-	 * Diese Methode wird nur einmalig ausgeführt, da die Bilder
+	 * Wird im Konstruktor aufgerufen und lÃ¤dt LookAndFeel Bilder.
+	 * Diese Methode wird nur einmalig ausgefÃ¼hrt, da die Bilder
 	 * statisch in der Klasse sind.
 	 */
 	private void loadImages() {
@@ -124,8 +124,8 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	
 	/**
 	 * Wird aufgerufen, wenn ein Scratch-Programm gestartet bzw. beendet wird.
-	 * Während einer Programm-Ausführung sollte das Programm nicht verändert
-	 * werden können (locked == true)
+	 * WÃ¤hrend einer Programm-AusfÃ¼hrung sollte das Programm nicht verÃ¤ndert
+	 * werden kÃ¶nnen (locked == true)
 	 */
 	public void setLocked(boolean locked) {
 		if (locked) {
@@ -144,10 +144,10 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Fügt ein neues Element der Liste hinzu. Das übergebene
+	 * FÃ¼gt ein neues Element der Liste hinzu. Das Ã¼bergebene
 	 * Renderable <tt>r</tt> wird dabei ganz unten mit einem
 	 * Abstand <tt>ELEMENT_SPACING</tt> zum vorangegangenen
-	 * Element eingefügt und die Liste wird neu gezeichnet.
+	 * Element eingefÃ¼gt und die Liste wird neu gezeichnet.
 	 * @param r
 	 */
 	public void addElement(Renderable r) {
@@ -176,7 +176,7 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Löscht alle Elemente aus der Liste und zeichnet
+	 * LÃ¶scht alle Elemente aus der Liste und zeichnet
 	 * die Komponente neu.<br />
 	 * Diese Methode sollte verwendet werden, um neue
 	 * Kategorien zu laden (Es wird keine neue ElementList
@@ -219,10 +219,10 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Zeichnet die Ränder und Ecken der Komponente mit den dafür
-	 * geladenen Bildern. Die Ränder werden zum Schluss gezeichnet,
-	 * so dass Transparenzeffekte möglich sind und die Elemente
-	 * der Liste unter den Rändern erscheinen.
+	 * Zeichnet die RÃ¤nder und Ecken der Komponente mit den dafÃ¼r
+	 * geladenen Bildern. Die RÃ¤nder werden zum Schluss gezeichnet,
+	 * so dass Transparenzeffekte mÃ¶glich sind und die Elemente
+	 * der Liste unter den RÃ¤ndern erscheinen.
 	 * @param g
 	 * Das Graphics-Objekt, auf dem gezeichnet werden soll
 	 */
@@ -260,8 +260,8 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Liefert die gesamte Höhe des gesamt möglichen sichtbaren Bereichs.
-	 * Die Höhe aller Elemente untereinander mit den <tt>ELEMENT_SPACING</tt>.
+	 * Liefert die gesamte HÃ¶he des gesamt mÃ¶glichen sichtbaren Bereichs.
+	 * Die HÃ¶he aller Elemente untereinander mit den <tt>ELEMENT_SPACING</tt>.
 	 * @return
 	 */
 	public int getInnerHeight() {
@@ -269,7 +269,7 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Liefert die gesamte Breite des gesamt möglichen sichtbaren Bereichs
+	 * Liefert die gesamte Breite des gesamt mÃ¶glichen sichtbaren Bereichs
 	 * Die Breite des breitesten Elements.
 	 * @return
 	 */
@@ -291,12 +291,12 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Berechnet die notwendige Breite und Höhe für die Darstellung
+	 * Berechnet die notwendige Breite und HÃ¶he fÃ¼r die Darstellung
 	 * aller Elemente und zeigt die Scrollbalken, falls notwendig.
 	 * Diese Methode ruft intern zwei mal updateScrollbarsIntern()
 	 * auf, da diese den horizontalen und den verticalen Balken
 	 * berechnet und dabei sowohl der erste vom zweiten, als auch
-	 * der zweite vom ersten abhängig ist.
+	 * der zweite vom ersten abhÃ¤ngig ist.
 	 */
 	private void updateScrollbars() {
 		updateScrollbarsIntern();
@@ -304,7 +304,7 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Berechnet die notwendige Breite und Höhe für die Darstellung
+	 * Berechnet die notwendige Breite und HÃ¶he fÃ¼r die Darstellung
 	 * aller Elemente und zeigt die Scrollbalken, falls notwendig.
 	 */
 	private void updateScrollbarsIntern() {
@@ -406,11 +406,11 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	public void mouseMoved(MouseEvent e) { }
 	
 	/**
-	 * Diese Klasse ist der LocationChangeHandler für den vertikalen
+	 * Diese Klasse ist der LocationChangeHandler fÃ¼r den vertikalen
 	 * Scrollbalken. Die darin enthaltene Methode onLocationChange()
 	 * wird aufgerufen, sobald sich die Position des vertikalen
-	 * Scrollbalkens verändert. Dabei wird der sichtbare Bereich
-	 * abhängig von der Position des Scrollbakens verschoben.
+	 * Scrollbalkens verÃ¤ndert. Dabei wird der sichtbare Bereich
+	 * abhÃ¤ngig von der Position des Scrollbakens verschoben.
 	 * @author HackZ
 	 *
 	 */
@@ -429,11 +429,11 @@ public class ElementList extends JPanel implements MouseListener, MouseMotionLis
 	}
 	
 	/**
-	 * Diese Klasse ist der LocationChangeHandler für den horizontalen
+	 * Diese Klasse ist der LocationChangeHandler fÃ¼r den horizontalen
 	 * Scrollbalken. Die darin enthaltene Methode onLocationChange()
 	 * wird aufgerufen, sobald sich die Position des horizontalen
-	 * Scrollbalkens verändert. Dabei wird der sichtbare Bereich
-	 * abhängig von der Position des Scrollbakens verschoben.
+	 * Scrollbalkens verÃ¤ndert. Dabei wird der sichtbare Bereich
+	 * abhÃ¤ngig von der Position des Scrollbakens verschoben.
 	 * @author HackZ
 	 *
 	 */

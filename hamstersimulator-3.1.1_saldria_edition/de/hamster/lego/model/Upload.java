@@ -24,7 +24,7 @@ public class Upload {
         }
         
         /**
-         * Überprüft, ob eine Verbindung zu einem NXT aufgebaut werden kann oder nicht.
+         * ÃœberprÃ¼ft, ob eine Verbindung zu einem NXT aufgebaut werden kann oder nicht.
          *
          * @return true 
          *              Falls ein NXT gefunden wurde.
@@ -58,7 +58,7 @@ public class Upload {
         }
         
         /**
-         * Lädt ein nxj Hamsterfile auf den NXT.
+         * LÃ¤dt ein nxj Hamsterfile auf den NXT.
          *
          * @param file 
          *              Das hochzuladene HamsterFile.
@@ -82,7 +82,7 @@ public class Upload {
         /**
          * Erstellt eine nxj-Datei aus dem Hamster-Programm. Dabei wird der 
          * zuvor durch den Precompiler generierte Java-Code in den Zielcode  
-         * des NXT übersetzt.
+         * des NXT Ã¼bersetzt.
          *
          * @param file 
          *              Das hochzuladene HamsterFile.
