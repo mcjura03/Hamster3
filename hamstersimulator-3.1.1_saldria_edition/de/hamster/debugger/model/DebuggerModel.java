@@ -594,8 +594,14 @@ public class DebuggerModel implements Runnable {
 		} else if (this.currentFile != null) {
 			if (Utils.runlocally) {
 				this.localProcessor.stop();
+			} else if (this.machine != null) {
+				try {
+					this.machine.exit(0);
+				} catch (com.sun.jdi.VMDisconnectedException e) {
+					// bereits beendet
+				}
 			} else {
-				this.machine.exit(0);
+				this.setState(DebuggerModel.NOT_RUNNING);
 			}
 		}
 	}
@@ -703,9 +709,12 @@ public class DebuggerModel implements Runnable {
 					break;
 				}
 			}
+		} catch (com.sun.jdi.VMDisconnectedException e) {
+			// Programm-VM wurde beendet
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			// e.printStackTrace();
+			e.printStackTrace();
 		}
 		this.removeTypeLocks();
 		this.suspended = false;
@@ -718,11 +727,22 @@ public class DebuggerModel implements Runnable {
 	public HamsterFile getProgram(ReferenceType ref) {
 		String sourcePath = null;
 		try {
-			sourcePath = ref.sourcePaths(null).get(0);
+			List<String> paths = ref.sourcePaths(null);
+			if (paths == null || paths.isEmpty()) {
+				return null;
+			}
+			sourcePath = paths.get(0);
 		} catch (AbsentInformationException e) {
 			return null;
+		} catch (RuntimeException e) {
+			return null;
 		}
-		sourcePath = sourcePath.substring(0, sourcePath.lastIndexOf('.'));
+		// Neuere JDKs erzeugen Klassen mit Quellnamen ohne Endung (z. B. Lambda-Formen)
+		int dot = sourcePath.lastIndexOf('.');
+		if (dot <= 0) {
+			return null;
+		}
+		sourcePath = sourcePath.substring(0, dot);
 
 		sourcePath += ".ham";
 		String classpath = this.currentFile.getDir() + Utils.PSEP
@@ -751,6 +771,11 @@ public class DebuggerModel implements Runnable {
 	}
 
 	private void lockType(ReferenceType ref) {
+		String name = ref.name();
+		if (name.startsWith("java.") || name.startsWith("javax.") || name.startsWith("jdk.")
+				|| name.startsWith("sun.") || name.startsWith("com.sun.") || name.startsWith("de.hamster.")) {
+			return;
+		}
 		HamsterFile file = this.getProgram(ref);
 		if (file != null) {
 			file.setLocked(true);
