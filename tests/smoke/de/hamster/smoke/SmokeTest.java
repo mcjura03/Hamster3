@@ -86,6 +86,7 @@ public class SmokeTest {
 
     public static void main(String[] args) throws Exception {
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> { uncaught.add(e); System.out.println("UNCAUGHT in " + t.getName() + ": " + e); e.printStackTrace(System.out); });
+        System.out.println("Java " + System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")");
         Workbench.main(new String[0]);
         for (int i = 0; i < 100 && Workbench.getOnlyWorkbench() == null; i++) Thread.sleep(100);
         check(Workbench.getOnlyWorkbench() != null, "Workbench gestartet");
@@ -196,6 +197,15 @@ public class SmokeTest {
             check(waitState(DebuggerModel.NOT_RUNNING, 30000) && std().getX() == 1, "Java-String mit Umlauten korrekt (x=" + std().getX() + ")");
         });
 
+        if (!failures.isEmpty()) {
+            // Ausgaben der Java-Programm-VM (RemoteRunner) zur Fehlersuche
+            for (String n : new String[] { "sysout.txt", "syserr.txt" }) {
+                File f = new File(de.hamster.workbench.Utils.LOGFOLDER + n);
+                if (!f.exists()) f = new File(n);
+                System.out.println("---- " + f.getAbsolutePath() + (f.exists() ? "" : " (fehlt)"));
+                if (f.exists()) System.out.println(new String(Files.readAllBytes(f.toPath()), "UTF-8"));
+            }
+        }
         System.out.println("UNCAUGHT total: " + uncaught.size());
         System.out.println(failures.isEmpty() ? "ALL PASSED" : "FAILURES: " + failures.size());
         System.exit(failures.isEmpty() ? 0 : 1);
